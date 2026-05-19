@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface": "#f7f9fc",
+                        "outline": "#727785",
+                        "surface-container-highest": "#e0e3e6",
+                        "secondary-container": "#adc3ff",
+                        "secondary-fixed": "#dae2ff",
+                        "on-surface-variant": "#414753",
+                        "primary-fixed-dim": "#abc7ff",
+                        "on-tertiary-container": "#fff6f3",
+                        "surface-dim": "#d8dadd",
+                        "on-secondary-fixed-variant": "#2f4579",
+                        "on-primary-container": "#f7f7ff",
+                        "surface-container-high": "#e6e8eb",
+                        "on-primary": "#ffffff",
+                        "secondary-fixed-dim": "#b1c5ff",
+                        "background": "#f7f9fc",
+                        "surface-tint": "#005cbc",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-fixed": "#ffdbcb",
+                        "inverse-primary": "#abc7ff",
+                        "on-error-container": "#93000a",
+                        "error-container": "#ffdad6",
+                        "on-tertiary-fixed": "#341100",
+                        "inverse-on-surface": "#eff1f4",
+                        "error": "#ba1a1a",
+                        "on-tertiary-fixed-variant": "#793000",
+                        "on-primary-fixed": "#001b3f",
+                        "inverse-surface": "#2d3133",
+                        "surface-bright": "#f7f9fc",
+                        "on-surface": "#191c1e",
+                        "secondary": "#475d92",
+                        "surface-container": "#eceef1",
+                        "on-secondary-container": "#394f84",
+                        "on-primary-fixed-variant": "#004590",
+                        "primary": "#0057b3",
+                        "tertiary": "#973e00",
+                        "tertiary-container": "#be5000",
+                        "surface-variant": "#e0e3e6",
+                        "primary-fixed": "#d7e2ff",
+                        "primary-container": "#0f6fde",
+                        "surface-container-low": "#f2f4f7",
+                        "on-secondary-fixed": "#001947",
+                        "on-secondary": "#ffffff",
+                        "outline-variant": "#c1c6d6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xl": "48px",
+                        "gutter": "24px",
+                        "base": "4px",
+                        "sm": "8px",
+                        "xs": "4px",
+                        "container-max": "1440px",
+                        "lg": "24px",
+                        "md": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "code-md": ["monospace"],
+                        "label-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { background-color: #f7f9fc; }
+        .sidebar-item-active {
+            background-color: rgba(171, 199, 255, 0.2);
+            border-left: 4px solid #abc7ff;
+            color: #ffffff;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body class="font-body-md text-on-background">
+<!-- SideNavBar (Authority Source: JSON SideNavBar) -->
+<aside class="fixed left-0 top-0 h-full w-[280px] bg-secondary flex flex-col z-50">
+<div class="px-lg py-xl flex items-center space-x-md">
+<img alt="Logo" class="w-10 h-10 rounded-lg" src="https://lh3.googleusercontent.com/aida/ADBb0ujwR98QxITM5Ap6BofEuVg84CoF8Bb_3tY7aooVm8Chgy3ZEn6tx9ULLB4hR4mx4yHyqG8SHnnjpxwxhprxUhDKIGq8BrpVbgUTo-lNhgmhyC-OgNZHE9MGBAE1oSQbzO5wpW44SeAvrFUqpssFQkyXNq5It7awkmigBjEJQVU5t9eHBC2uWp-4OoNMrF4VSS4WBTFXt1yIGNk_26O6EVv4dGcEH99WQkxIXLvHleXqFK9K8Faydk931RRt"/>
+<span class="text-headline-md font-headline-md font-bold text-on-primary">EnergyCenter</span>
+</div>
+<nav class="flex-1 px-md mt-md">
+<ul class="space-y-sm">
+<!-- Active Item: Dashboard (首页看板) -->
+<li>
+<a class="flex items-center px-md py-sm rounded-r-lg sidebar-item-active transition-all duration-200" href="#">
+<span class="material-symbols-outlined mr-md">dashboard</span>
+<span class="font-body-md">Dashboard</span>
+</a>
+</li>
+<!-- Other Items -->
+<li>
+<a class="flex items-center px-md py-sm rounded-r-lg text-secondary-fixed/70 font-medium hover:text-white hover:bg-on-secondary-fixed-variant/10 transition-colors" href="#">
+<span class="material-symbols-outlined mr-md">bolt</span>
+<span class="font-body-md">Energy Monitoring</span>
+</a>
+</li>
+<li>
+<a class="flex items-center px-md py-sm rounded-r-lg text-secondary-fixed/70 font-medium hover:text-white hover:bg-on-secondary-fixed-variant/10 transition-colors" href="#">
+<span class="material-symbols-outlined mr-md">co2</span>
+<span class="font-body-md">Carbon Footprint</span>
+</a>
+</li>
+<li>
+<a class="flex items-center px-md py-sm rounded-r-lg text-secondary-fixed/70 font-medium hover:text-white hover:bg-on-secondary-fixed-variant/10 transition-colors" href="#">
+<span class="material-symbols-outlined mr-md">water_drop</span>
+<span class="font-body-md">Water Usage</span>
+</a>
+</li>
+<li>
+<a class="flex items-center px-md py-sm rounded-r-lg text-secondary-fixed/70 font-medium hover:text-white hover:bg-on-secondary-fixed-variant/10 transition-colors relative" href="#">
+<span class="material-symbols-outlined mr-md">factory</span>
+<span class="font-body-md">Coal Tracking</span>
+<span class="absolute right-4 top-1/2 -translate-y-1/2 bg-error text-white text-[10px] px-1.5 rounded-full">3</span>
+</a>
+</li>
+<li>
+<a class="flex items-center px-md py-sm rounded-r-lg text-secondary-fixed/70 font-medium hover:text-white hover:bg-on-secondary-fixed-variant/10 transition-colors" href="#">
+<span class="material-symbols-outlined mr-md">leaderboard</span>
+<span class="font-body-md">Organizational Ranking</span>
+</a>
+</li>
+</ul>
+</nav>
+<div class="px-md pb-lg space-y-sm">
+<a class="flex items-center px-md py-sm rounded-lg text-secondary-fixed/70 font-medium hover:text-white hover:bg-on-secondary-fixed-variant/10 transition-colors" href="#">
+<span class="material-symbols-outlined mr-md">settings</span>
+<span class="font-body-md">Settings</span>
+</a>
+<a class="flex items-center px-md py-sm rounded-lg text-secondary-fixed/70 font-medium hover:text-white hover:bg-on-secondary-fixed-variant/10 transition-colors" href="#">
+<span class="material-symbols-outlined mr-md">help</span>
+<span class="font-body-md">Support</span>
+</a>
+<div class="mt-md pt-md border-t border-secondary-fixed/10 flex items-center px-md">
+<div class="w-10 h-10 rounded-full bg-primary-fixed-dim flex items-center justify-center text-on-primary-fixed font-bold">ZM</div>
+<div class="ml-md">
+<div class="text-white font-bold text-body-sm">张明</div>
+<div class="text-secondary-fixed/50 text-[12px]">Admin</div>
+</div>
+</div>
+</div>
+</aside>
+<!-- TopNavBar (Authority Source: JSON TopNavBar) -->
+<header class="fixed top-0 left-[280px] right-0 h-16 bg-surface-container-lowest border-b border-outline-variant z-40 flex items-center justify-between px-lg">
+<div class="flex items-center space-x-sm text-on-surface-variant font-label-md">
+<span class="hover:text-primary cursor-pointer">首页</span>
+<span class="text-outline">/</span>
+<span class="text-primary font-bold">能耗看板</span>
+</div>
+<div class="flex items-center space-x-lg">
+<!-- Filter Tabs -->
+<div class="bg-surface-container rounded-lg p-1 flex items-center space-x-1">
+<button class="px-md py-1 text-body-sm font-medium rounded-md hover:bg-surface-container-highest transition-colors">Year</button>
+<button class="px-md py-1 text-body-sm font-bold bg-white shadow-sm text-primary rounded-md">Month</button>
+<button class="px-md py-1 text-body-sm font-medium rounded-md hover:bg-surface-container-highest transition-colors">Day</button>
+</div>
+<div class="flex items-center bg-surface-container rounded-lg px-md py-1 cursor-pointer">
+<span class="text-body-sm font-medium mr-sm">2024年05月</span>
+<span class="material-symbols-outlined text-[18px]">calendar_today</span>
+</div>
+<button class="bg-primary text-on-primary px-lg py-1.5 rounded-lg flex items-center font-label-md hover:opacity-90 transition-all">
+<span class="material-symbols-outlined mr-xs text-[18px]">download</span>
+                Export Report
+            </button>
+<div class="flex items-center space-x-md text-outline">
+<span class="material-symbols-outlined cursor-pointer hover:text-primary">notifications</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-primary">account_circle</span>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="ml-[280px] pt-24 px-lg pb-xl">
+<!-- Row 1: KPI Cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter mb-lg">
+<!-- Card 1 -->
+<div class="bg-surface-container-lowest border border-outline-variant p-lg rounded-xl flex flex-col space-y-sm">
+<div class="flex justify-between items-center">
+<span class="text-on-surface-variant font-label-md">本月用电量</span>
+<span class="p-2 bg-primary/10 text-primary rounded-lg">
+<span class="material-symbols-outlined text-[20px]">bolt</span>
+</span>
+</div>
+<div class="flex items-baseline space-x-sm">
+<span class="text-headline-md font-bold text-on-surface">2,847,320</span>
+<span class="text-on-surface-variant text-body-sm">kWh</span>
+</div>
+<div class="flex items-center justify-between mt-base">
+<div class="flex items-center text-error text-body-sm font-bold">
+<span class="material-symbols-outlined text-[16px] mr-1">trending_up</span>
+                        12.3%
+                    </div>
+<div class="h-8 w-24 bg-primary/5 rounded flex items-end px-1 pb-1 space-x-[2px]">
+<div class="w-full bg-primary/20 h-[30%]"></div>
+<div class="w-full bg-primary/20 h-[45%]"></div>
+<div class="w-full bg-primary/40 h-[40%]"></div>
+<div class="w-full bg-primary/60 h-[60%]"></div>
+<div class="w-full bg-primary/80 h-[80%]"></div>
+<div class="w-full bg-primary h-[90%]"></div>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-lowest border border-outline-variant p-lg rounded-xl flex flex-col space-y-sm">
+<div class="flex justify-between items-center">
+<span class="text-on-surface-variant font-label-md">本月碳排放</span>
+<span class="p-2 bg-tertiary/10 text-tertiary rounded-lg">
+<span class="material-symbols-outlined text-[20px]">co2</span>
+</span>
+</div>
+<div class="flex items-baseline space-x-sm">
+<span class="text-headline-md font-bold text-on-surface">1,423.6</span>
+<span class="text-on-surface-variant text-body-sm">tCO₂</span>
+</div>
+<div class="flex items-center justify-between mt-base">
+<div class="flex items-center text-error text-body-sm font-bold">
+<span class="material-symbols-outlined text-[16px] mr-1">trending_up</span>
+                        8.7%
+                    </div>
+<div class="h-8 w-24 bg-tertiary/5 rounded flex items-end px-1 pb-1 space-x-[2px]">
+<div class="w-full bg-tertiary/20 h-[20%]"></div>
+<div class="w-full bg-tertiary/20 h-[35%]"></div>
+<div class="w-full bg-tertiary/40 h-[50%]"></div>
+<div class="w-full bg-tertiary/60 h-[40%]"></div>
+<div class="w-full bg-tertiary/80 h-[70%]"></div>
+<div class="w-full bg-tertiary h-[85%]"></div>
+</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container-lowest border border-outline-variant p-lg rounded-xl flex flex-col space-y-sm">
+<div class="flex justify-between items-center">
+<span class="text-on-surface-variant font-label-md">本月用水量</span>
+<span class="p-2 bg-emerald-100 text-emerald-700 rounded-lg">
+<span class="material-symbols-outlined text-[20px]">water_drop</span>
+</span>
+</div>
+<div class="flex items-baseline space-x-sm">
+<span class="text-headline-md font-bold text-on-surface">45,230</span>
+<span class="text-on-surface-variant text-body-sm">m³</span>
+</div>
+<div class="flex items-center justify-between mt-base">
+<div class="flex items-center text-emerald-600 text-body-sm font-bold">
+<span class="material-symbols-outlined text-[16px] mr-1">trending_down</span>
+                        3.2%
+                    </div>
+<div class="h-8 w-24 bg-emerald-50 rounded flex items-end px-1 pb-1 space-x-[2px]">
+<div class="w-full bg-emerald-200 h-[80%]"></div>
+<div class="w-full bg-emerald-200 h-[70%]"></div>
+<div class="w-full bg-emerald-300 h-[65%]"></div>
+<div class="w-full bg-emerald-400 h-[50%]"></div>
+<div class="w-full bg-emerald-500 h-[45%]"></div>
+<div class="w-full bg-emerald-600 h-[35%]"></div>
+</div>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="bg-surface-container-lowest border border-outline-variant p-lg rounded-xl flex flex-col space-y-sm">
+<div class="flex justify-between items-center">
+<span class="text-on-surface-variant font-label-md">折标煤总量</span>
+<span class="p-2 bg-indigo-100 text-indigo-700 rounded-lg">
+<span class="material-symbols-outlined text-[20px]">factory</span>
+</span>
+</div>
+<div class="flex items-baseline space-x-sm">
+<span class="text-headline-md font-bold text-on-surface">350.1</span>
+<span class="text-on-surface-variant text-body-sm">tce</span>
+</div>
+<div class="flex items-center justify-between mt-base">
+<div class="flex items-center text-error text-body-sm font-bold">
+<span class="material-symbols-outlined text-[16px] mr-1">trending_up</span>
+                        5.4%
+                    </div>
+<div class="h-8 w-24 bg-indigo-50 rounded flex items-end px-1 pb-1 space-x-[2px]">
+<div class="w-full bg-indigo-200 h-[30%]"></div>
+<div class="w-full bg-indigo-200 h-[40%]"></div>
+<div class="w-full bg-indigo-300 h-[45%]"></div>
+<div class="w-full bg-indigo-400 h-[60%]"></div>
+<div class="w-full bg-indigo-500 h-[55%]"></div>
+<div class="w-full bg-indigo-600 h-[75%]"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Row 2: Charts -->
+<div class="grid grid-cols-12 gap-gutter mb-lg">
+<!-- Monthly Trends (60%) -->
+<div class="col-span-12 lg:col-span-7 bg-surface-container-lowest border border-outline-variant rounded-xl p-lg">
+<div class="flex justify-between items-center mb-xl">
+<h3 class="text-on-surface font-headline-md text-[18px]">月度能耗趋势</h3>
+<div class="flex items-center space-x-md">
+<div class="flex items-center text-body-sm"><span class="w-3 h-3 bg-primary rounded-full mr-2"></span>Electricity</div>
+<div class="flex items-center text-body-sm"><span class="w-3 h-3 bg-emerald-500 rounded-full mr-2"></span>Water</div>
+<div class="flex items-center text-body-sm"><span class="w-3 h-3 bg-tertiary rounded-full mr-2"></span>Gas</div>
+</div>
+</div>
+<div class="h-[320px] w-full relative">
+<div class="absolute inset-0 flex flex-col justify-between text-outline text-[12px]">
+<div class="border-b border-surface-container-highest w-full pb-1">100%</div>
+<div class="border-b border-surface-container-highest w-full pb-1">75%</div>
+<div class="border-b border-surface-container-highest w-full pb-1">50%</div>
+<div class="border-b border-surface-container-highest w-full pb-1">25%</div>
+<div class="pt-1">0</div>
+</div>
+<!-- Mock Line Chart Path -->
+<div class="absolute inset-x-8 inset-y-0 mt-2 flex items-end justify-between px-2">
+<!-- Simplified representation of trends -->
+<div class="flex-1 flex flex-col items-center group">
+<div class="w-full flex justify-around items-end h-full">
+<div class="w-2 bg-primary rounded-t-sm" style="height: 40%"></div>
+<div class="w-2 bg-emerald-500 rounded-t-sm" style="height: 60%"></div>
+<div class="w-2 bg-tertiary rounded-t-sm" style="height: 30%"></div>
+</div>
+<span class="text-[10px] text-outline mt-2">Jan</span>
+</div>
+<div class="flex-1 flex flex-col items-center group">
+<div class="w-full flex justify-around items-end h-full">
+<div class="w-2 bg-primary rounded-t-sm" style="height: 50%"></div>
+<div class="w-2 bg-emerald-500 rounded-t-sm" style="height: 55%"></div>
+<div class="w-2 bg-tertiary rounded-t-sm" style="height: 35%"></div>
+</div>
+<span class="text-[10px] text-outline mt-2">Feb</span>
+</div>
+<div class="flex-1 flex flex-col items-center group">
+<div class="w-full flex justify-around items-end h-full">
+<div class="w-2 bg-primary rounded-t-sm" style="height: 45%"></div>
+<div class="w-2 bg-emerald-500 rounded-t-sm" style="height: 65%"></div>
+<div class="w-2 bg-tertiary rounded-t-sm" style="height: 40%"></div>
+</div>
+<span class="text-[10px] text-outline mt-2">Mar</span>
+</div>
+<div class="flex-1 flex flex-col items-center group">
+<div class="w-full flex justify-around items-end h-full">
+<div class="w-2 bg-primary rounded-t-sm" style="height: 70%"></div>
+<div class="w-2 bg-emerald-500 rounded-t-sm" style="height: 60%"></div>
+<div class="w-2 bg-tertiary rounded-t-sm" style="height: 55%"></div>
+</div>
+<span class="text-[10px] text-outline mt-2">Apr</span>
+</div>
+<div class="flex-1 flex flex-col items-center group">
+<div class="w-full flex justify-around items-end h-full">
+<div class="w-1.5 h-1.5 rounded-full bg-primary absolute -mt-48"></div>
+<div class="w-2 bg-primary rounded-t-sm" style="height: 85%"></div>
+<div class="w-2 bg-emerald-500 rounded-t-sm" style="height: 50%"></div>
+<div class="w-2 bg-tertiary rounded-t-sm" style="height: 65%"></div>
+</div>
+<span class="text-[10px] text-primary font-bold mt-2">May</span>
+</div>
+<!-- Rest of months... -->
+</div>
+</div>
+</div>
+<!-- Energy Composition (40%) -->
+<div class="col-span-12 lg:col-span-5 bg-surface-container-lowest border border-outline-variant rounded-xl p-lg">
+<h3 class="text-on-surface font-headline-md text-[18px] mb-xl">能源品类占比</h3>
+<div class="flex items-center h-[320px]">
+<div class="relative w-48 h-48 mx-auto flex items-center justify-center">
+<div class="absolute inset-0 rounded-full border-[12px] border-primary" style="clip-path: polygon(50% 50%, 50% 0, 100% 0, 100% 100%, 0 100%, 0 50%);"></div>
+<div class="absolute inset-0 rounded-full border-[12px] border-tertiary" style="clip-path: polygon(50% 50%, 0 50%, 0 10%, 20% 0);"></div>
+<div class="text-center">
+<div class="text-on-surface-variant text-body-sm">Total</div>
+<div class="text-headline-md font-bold text-primary">100%</div>
+</div>
+</div>
+<div class="flex flex-col space-y-md ml-lg flex-1">
+<div class="flex items-center justify-between">
+<div class="flex items-center text-body-sm"><span class="w-3 h-3 bg-primary rounded-sm mr-2"></span>Electricity</div>
+<span class="font-bold">65%</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center text-body-sm"><span class="w-3 h-3 bg-tertiary rounded-sm mr-2"></span>Gas</div>
+<span class="font-bold">20%</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center text-body-sm"><span class="w-3 h-3 bg-emerald-500 rounded-sm mr-2"></span>Water</div>
+<span class="font-bold">10%</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center text-body-sm"><span class="w-3 h-3 bg-outline rounded-sm mr-2"></span>Other</div>
+<span class="font-bold">5%</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Row 3: Organization Table -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden">
+<div class="px-lg py-md border-b border-outline-variant flex justify-between items-center">
+<h3 class="text-on-surface font-headline-md text-[18px]">各组织单元能耗排行榜</h3>
+<div class="flex space-x-md">
+<div class="relative">
+<input class="pl-10 pr-4 py-1.5 text-body-sm bg-surface-container border-none rounded-lg focus:ring-2 focus:ring-primary/20 w-64" placeholder="Search organization..." type="text"/>
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[18px]">search</span>
+</div>
+<button class="text-primary hover:bg-primary/5 px-md py-1.5 rounded-lg text-body-sm font-bold flex items-center">
+                        View All <span class="material-symbols-outlined ml-1">chevron_right</span>
+</button>
+</div>
+</div>
+<table class="w-full text-left">
+<thead class="bg-surface-container-low text-on-surface-variant font-label-md">
+<tr>
+<th class="px-lg py-md">Organization Name</th>
+<th class="px-lg py-md">Electricity (kWh)</th>
+<th class="px-lg py-md">Carbon (tCO₂)</th>
+<th class="px-lg py-md">Energy / 10k Output</th>
+<th class="px-lg py-md w-64">Completion Rate</th>
+<th class="px-lg py-md">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/30 text-body-sm">
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="px-lg py-md font-bold">Production Shop 1</td>
+<td class="px-lg py-md">842,300</td>
+<td class="px-lg py-md">421.2</td>
+<td class="px-lg py-md text-on-surface-variant">42.5</td>
+<td class="px-lg py-md">
+<div class="flex items-center space-x-sm">
+<div class="flex-1 h-2 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 85%"></div>
+</div>
+<span class="font-medium">85%</span>
+</div>
+</td>
+<td class="px-lg py-md">
+<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[12px] font-bold">Normal</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="px-lg py-md font-bold">Production Shop 2</td>
+<td class="px-lg py-md">756,420</td>
+<td class="px-lg py-md">378.1</td>
+<td class="px-lg py-md text-on-surface-variant">48.2</td>
+<td class="px-lg py-md">
+<div class="flex items-center space-x-sm">
+<div class="flex-1 h-2 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="bg-tertiary h-full rounded-full" style="width: 96%"></div>
+</div>
+<span class="font-medium">96%</span>
+</div>
+</td>
+<td class="px-lg py-md">
+<span class="px-2 py-0.5 rounded-full bg-error-container text-on-error-container text-[12px] font-bold">Alert</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="px-lg py-md font-bold">Power Center</td>
+<td class="px-lg py-md">512,000</td>
+<td class="px-lg py-md">256.0</td>
+<td class="px-lg py-md text-on-surface-variant">12.1</td>
+<td class="px-lg py-md">
+<div class="flex items-center space-x-sm">
+<div class="flex-1 h-2 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 72%"></div>
+</div>
+<span class="font-medium">72%</span>
+</div>
+</td>
+<td class="px-lg py-md">
+<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[12px] font-bold">Normal</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="px-lg py-md font-bold">Admin Building</td>
+<td class="px-lg py-md">124,500</td>
+<td class="px-lg py-md">62.3</td>
+<td class="px-lg py-md text-on-surface-variant">5.4</td>
+<td class="px-lg py-md">
+<div class="flex items-center space-x-sm">
+<div class="flex-1 h-2 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 45%"></div>
+</div>
+<span class="font-medium">45%</span>
+</div>
+</td>
+<td class="px-lg py-md">
+<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[12px] font-bold">Normal</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="px-lg py-md font-bold">Warehouse</td>
+<td class="px-lg py-md">98,200</td>
+<td class="px-lg py-md">49.1</td>
+<td class="px-lg py-md text-on-surface-variant">8.9</td>
+<td class="px-lg py-md">
+<div class="flex items-center space-x-sm">
+<div class="flex-1 h-2 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 38%"></div>
+</div>
+<span class="font-medium">38%</span>
+</div>
+</td>
+<td class="px-lg py-md">
+<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[12px] font-bold">Normal</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</main>
+</body></html>

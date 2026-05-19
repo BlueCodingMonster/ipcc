@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>排放因子管理 - 企业能碳管理中心</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-primary": "#abc7ff",
+                        "inverse-on-surface": "#eff1f4",
+                        "surface": "#f7f9fc",
+                        "on-secondary-fixed-variant": "#2f4579",
+                        "on-surface": "#191c1e",
+                        "tertiary-fixed": "#ffdbcb",
+                        "on-error-container": "#93000a",
+                        "on-primary-fixed": "#001b3f",
+                        "on-tertiary-fixed-variant": "#793000",
+                        "on-secondary": "#ffffff",
+                        "primary-fixed-dim": "#abc7ff",
+                        "surface-bright": "#f7f9fc",
+                        "on-primary-fixed-variant": "#004590",
+                        "on-error": "#ffffff",
+                        "surface-variant": "#e0e3e6",
+                        "background": "#f7f9fc",
+                        "surface-container-high": "#e6e8eb",
+                        "secondary-container": "#adc3ff",
+                        "on-primary-container": "#f7f7ff",
+                        "on-secondary-container": "#394f84",
+                        "surface-container-low": "#f2f4f7",
+                        "outline-variant": "#c1c6d6",
+                        "on-surface-variant": "#414753",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-container": "#be5000",
+                        "primary": "#0057b3",
+                        "inverse-surface": "#2d3133",
+                        "on-secondary-fixed": "#001947",
+                        "secondary-fixed": "#dae2ff",
+                        "on-primary": "#ffffff",
+                        "on-background": "#191c1e",
+                        "surface-dim": "#d8dadd",
+                        "on-tertiary-fixed": "#341100",
+                        "tertiary": "#973e00",
+                        "secondary": "#475d92",
+                        "error-container": "#ffdad6",
+                        "outline": "#727785",
+                        "on-tertiary": "#ffffff",
+                        "primary-fixed": "#d7e2ff",
+                        "secondary-fixed-dim": "#b1c5ff",
+                        "on-tertiary-container": "#fff6f3",
+                        "primary-container": "#0f6fde",
+                        "surface-container": "#eceef1",
+                        "surface-tint": "#005cbc",
+                        "error": "#ba1a1a",
+                        "tertiary-fixed-dim": "#ffb692",
+                        "surface-container-highest": "#e0e3e6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "8px",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "base": "4px",
+                        "lg": "24px",
+                        "xl": "48px",
+                        "sm": "8px",
+                        "md": "16px",
+                        "container-max": "1440px",
+                        "gutter": "24px",
+                        "xs": "4px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-sm": ["Inter"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .scrollbar-hide::-webkit-scrollbar { display: none; }
+        .chart-line {
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+            animation: dash 3s linear forwards;
+        }
+        @keyframes dash { to { stroke-dashoffset: 0; } }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md overflow-hidden">
+<!-- Sidebar Navigation -->
+<aside class="fixed left-0 top-0 h-full w-[280px] bg-on-secondary-fixed-variant flex flex-col py-lg px-md z-50">
+<div class="flex items-center gap-md mb-xl px-sm">
+<div class="w-10 h-10 bg-primary-container rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">eco</span>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-white leading-tight">能碳管理中心</h1>
+<p class="font-body-sm text-body-sm text-outline-variant opacity-70">Energy &amp; Carbon Management</p>
+</div>
+</div>
+<nav class="flex-1 space-y-base">
+<a class="flex items-center gap-md p-md rounded-lg text-outline-variant hover:text-white hover:bg-primary-fixed-variant/10 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">综合看板</span>
+</a>
+<a class="flex items-center gap-md p-md rounded-lg text-outline-variant hover:text-white hover:bg-primary-fixed-variant/10 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">energy_savings_leaf</span>
+<span class="font-label-md text-label-md">能耗管理</span>
+</a>
+<!-- Active State -->
+<div class="space-y-base">
+<a class="flex items-center gap-md p-md rounded-lg text-white bg-primary-container/20 border-l-4 border-primary-fixed" href="#">
+<span class="material-symbols-outlined">co2</span>
+<span class="font-label-md text-label-md">碳排管理</span>
+</a>
+<div class="pl-[48px] space-y-base">
+<a class="block py-sm text-outline-variant hover:text-white font-body-sm text-body-sm" href="#">数据核算</a>
+<a class="block py-sm text-white font-body-sm text-body-sm border-r-2 border-primary-fixed pr-base" href="#">排放因子管理</a>
+<a class="block py-sm text-outline-variant hover:text-white font-body-sm text-body-sm" href="#">减排计划</a>
+</div>
+</div>
+<a class="flex items-center gap-md p-md rounded-lg text-outline-variant hover:text-white hover:bg-primary-fixed-variant/10 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">notifications_active</span>
+<span class="font-label-md text-label-md">预警中心</span>
+</a>
+<a class="flex items-center gap-md p-md rounded-lg text-outline-variant hover:text-white hover:bg-primary-fixed-variant/10 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">description</span>
+<span class="font-label-md text-label-md">报表中心</span>
+</a>
+<a class="flex items-center gap-md p-md rounded-lg text-outline-variant hover:text-white hover:bg-primary-fixed-variant/10 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">系统管理</span>
+</a>
+</nav>
+<div class="mt-auto pt-lg border-t border-outline-variant/20">
+<a class="flex items-center gap-md p-md rounded-lg text-outline-variant hover:text-white" href="#">
+<span class="material-symbols-outlined">account_circle</span>
+<span class="font-label-md text-label-md">管理员中心</span>
+</a>
+<a class="flex items-center gap-md p-md rounded-lg text-outline-variant hover:text-white" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-label-md text-label-md">安全退出</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-[280px] h-screen flex flex-col overflow-hidden relative">
+<!-- Top App Bar -->
+<header class="h-16 flex items-center justify-between px-lg bg-surface border-b border-outline-variant shrink-0">
+<div class="flex items-center gap-md">
+<nav class="flex items-center text-on-surface-variant font-body-sm space-x-sm">
+<a class="hover:text-primary" href="#">首页</a>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+<a class="hover:text-primary" href="#">碳排管理</a>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+<span class="text-on-surface font-bold">排放因子管理</span>
+</nav>
+</div>
+<div class="flex items-center gap-lg">
+<div class="relative group">
+<span class="absolute inset-y-0 left-0 flex items-center pl-sm text-outline">
+<span class="material-symbols-outlined">search</span>
+</span>
+<input class="pl-[36px] py-xs bg-surface-container-low border border-outline-variant rounded-lg w-64 focus:ring-2 focus:ring-primary focus:outline-none transition-all" placeholder="搜索排放因子..." type="text"/>
+</div>
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary">notifications</span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary">help_outline</span>
+<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center">
+<img alt="Admin" class="w-full h-full rounded-full" data-alt="A professional close-up headshot of a corporate manager for a profile picture. The lighting is soft and professional, against a neutral office background. The style is clean, modern, and trustworthy, with a subtle blue and white color palette to match the corporate interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuClv9ba3dUCfs6Y5iV5uQUakkYAVdImTzTgZFvq3fn2AfvQAW1oFdj1yI7dj42ZZLUHcrpvkkkTjwr22AzcmJCISy2nofyhCxi8yaJCeKN1N_Qxbznr3g4YADfj8obDvyN-nm3vwzlUtoAj6FgBM98U-yoG1V-YoU2eWq4SJNQDobyfn1ISIfrxBt6MWARYW1P05ek3FgCCmg7yqZA2c-X9AW-vg9Xseq5zo9_0QcRnMGe-5kYHFlGzJzF0Xl9JuJBNjGU0D8e04OPm"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Page Content Scrollable -->
+<div class="flex-1 overflow-y-auto p-lg space-y-lg">
+<!-- Notification Banner -->
+<div class="bg-primary-container/10 border border-primary/20 rounded-lg p-md flex items-center justify-between">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-primary">info</span>
+<p class="font-body-sm text-on-primary-container">
+                        当前使用 <span class="font-bold">2023年度官方因子</span> | 
+                        华东电网：<span class="font-bold">0.5839</span> tCO₂/MWh | 
+                        华南电网：<span class="font-bold">0.5271</span> tCO₂/MWh | 
+                        更新来源：生态环境部
+                    </p>
+</div>
+<div class="flex gap-md">
+<button class="px-md py-xs border border-primary text-primary font-label-md rounded-lg hover:bg-primary/5 transition-colors">
+                        导入最新因子
+                    </button>
+<button class="px-md py-xs bg-primary text-white font-label-md rounded-lg hover:bg-primary-container transition-all flex items-center gap-xs">
+<span class="material-symbols-outlined text-[18px]">add</span> 手动新增
+                    </button>
+</div>
+</div>
+<!-- Tabs & Filters Card -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-lg">
+<!-- Tab Row -->
+<div class="flex border-b border-outline-variant mb-lg">
+<button class="px-lg pb-md text-primary font-bold border-b-2 border-primary">电网排放因子</button>
+<button class="px-lg pb-md text-on-surface-variant hover:text-primary transition-colors">燃料燃烧因子</button>
+<button class="px-lg pb-md text-on-surface-variant hover:text-primary transition-colors">工业过程因子</button>
+<button class="px-lg pb-md text-on-surface-variant hover:text-primary transition-colors">历史版本</button>
+</div>
+<!-- Filters Row -->
+<div class="flex flex-wrap gap-lg items-end">
+<div class="space-y-xs">
+<label class="text-body-sm text-on-surface-variant">所属地区</label>
+<select class="w-48 bg-surface border border-outline-variant rounded-lg px-md py-xs focus:ring-primary focus:border-primary">
+<option>全部地区</option>
+<option>华北地区</option>
+<option>华东地区</option>
+<option>华南地区</option>
+</select>
+</div>
+<div class="space-y-xs">
+<label class="text-body-sm text-on-surface-variant">生效年份</label>
+<select class="w-40 bg-surface border border-outline-variant rounded-lg px-md py-xs focus:ring-primary focus:border-primary">
+<option>2023</option>
+<option>2022</option>
+<option>2021</option>
+</select>
+</div>
+<div class="space-y-xs">
+<label class="text-body-sm text-on-surface-variant">因子状态</label>
+<select class="w-40 bg-surface border border-outline-variant rounded-lg px-md py-xs focus:ring-primary focus:border-primary">
+<option>当前生效</option>
+<option>历史</option>
+<option>废弃</option>
+</select>
+</div>
+<button class="bg-primary text-white px-lg py-[9px] rounded-lg font-label-md hover:bg-primary-container transition-all">查询</button>
+<button class="border border-outline-variant text-on-surface-variant px-lg py-[9px] rounded-lg font-label-md hover:bg-surface-variant transition-all">重置</button>
+</div>
+</div>
+<!-- Data Table Card -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface border-b border-outline-variant">
+<th class="p-md font-label-md text-on-surface-variant">电网名称</th>
+<th class="p-md font-label-md text-on-surface-variant">所在区域</th>
+<th class="p-md font-label-md text-on-surface-variant">排放因子 (tCO₂/MWh)</th>
+<th class="p-md font-label-md text-on-surface-variant">发布年份</th>
+<th class="p-md font-label-md text-on-surface-variant">数据来源</th>
+<th class="p-md font-label-md text-on-surface-variant">生效日期</th>
+<th class="p-md font-label-md text-on-surface-variant">状态</th>
+<th class="p-md font-label-md text-on-surface-variant">操作</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/30">
+<tr class="hover:bg-surface-container transition-colors cursor-pointer" onclick="toggleDetails()">
+<td class="p-md font-bold text-primary">华北区域电网</td>
+<td class="p-md text-on-surface-variant">华北地区</td>
+<td class="p-md font-mono text-on-surface">0.6125</td>
+<td class="p-md">2023</td>
+<td class="p-md">生态环境部</td>
+<td class="p-md">2023-01-01</td>
+<td class="p-md">
+<span class="bg-primary-container/10 text-primary px-sm py-xs rounded-full text-xs flex items-center w-fit gap-xs">
+<span class="w-2 h-2 rounded-full bg-primary"></span> 当前生效
+                                </span>
+</td>
+<td class="p-md flex gap-md text-primary font-label-md">
+<button class="hover:underline">查看</button>
+<button class="hover:underline">对比</button>
+</td>
+</tr>
+<tr class="bg-primary/5 border-l-4 border-primary hover:bg-primary/10 transition-colors cursor-pointer" onclick="toggleDetails()">
+<td class="p-md font-bold text-primary">华东区域电网</td>
+<td class="p-md text-on-surface-variant">华东地区</td>
+<td class="p-md font-mono text-on-surface">0.5839</td>
+<td class="p-md">2023</td>
+<td class="p-md">生态环境部</td>
+<td class="p-md">2023-01-01</td>
+<td class="p-md">
+<span class="bg-primary-container/10 text-primary px-sm py-xs rounded-full text-xs flex items-center w-fit gap-xs">
+<span class="w-2 h-2 rounded-full bg-primary"></span> 当前生效
+                                </span>
+</td>
+<td class="p-md flex gap-md text-primary font-label-md">
+<button class="hover:underline">查看</button>
+<button class="hover:underline">对比</button>
+</td>
+</tr>
+<!-- More Rows -->
+<tr class="hover:bg-surface-container transition-colors cursor-pointer">
+<td class="p-md font-bold text-primary">华南区域电网</td>
+<td class="p-md text-on-surface-variant">华南地区</td>
+<td class="p-md font-mono text-on-surface">0.5271</td>
+<td class="p-md">2023</td>
+<td class="p-md">生态环境部</td>
+<td class="p-md">2023-01-01</td>
+<td class="p-md">
+<span class="bg-primary-container/10 text-primary px-sm py-xs rounded-full text-xs flex items-center w-fit gap-xs">
+<span class="w-2 h-2 rounded-full bg-primary"></span> 当前生效
+                                </span>
+</td>
+<td class="p-md flex gap-md text-primary font-label-md">
+<button class="hover:underline">查看</button>
+<button class="hover:underline">对比</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container transition-colors cursor-pointer">
+<td class="p-md font-bold text-primary">华中区域电网</td>
+<td class="p-md text-on-surface-variant">华中地区</td>
+<td class="p-md font-mono text-on-surface">0.5510</td>
+<td class="p-md">2023</td>
+<td class="p-md">生态环境部</td>
+<td class="p-md">2023-01-01</td>
+<td class="p-md">
+<span class="bg-primary-container/10 text-primary px-sm py-xs rounded-full text-xs flex items-center w-fit gap-xs">
+<span class="w-2 h-2 rounded-full bg-primary"></span> 当前生效
+                                </span>
+</td>
+<td class="p-md flex gap-md text-primary font-label-md">
+<button class="hover:underline">查看</button>
+<button class="hover:underline">对比</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container transition-colors cursor-pointer">
+<td class="p-md font-bold text-primary">西北区域电网</td>
+<td class="p-md text-on-surface-variant">西北地区</td>
+<td class="p-md font-mono text-on-surface">0.6288</td>
+<td class="p-md">2023</td>
+<td class="p-md">生态环境部</td>
+<td class="p-md">2023-01-01</td>
+<td class="p-md">
+<span class="bg-primary-container/10 text-primary px-sm py-xs rounded-full text-xs flex items-center w-fit gap-xs">
+<span class="w-2 h-2 rounded-full bg-primary"></span> 当前生效
+                                </span>
+</td>
+<td class="p-md flex gap-md text-primary font-label-md">
+<button class="hover:underline">查看</button>
+<button class="hover:underline">对比</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container transition-colors cursor-pointer">
+<td class="p-md font-bold text-primary">东北区域电网</td>
+<td class="p-md text-on-surface-variant">东北地区</td>
+<td class="p-md font-mono text-on-surface">0.6542</td>
+<td class="p-md">2023</td>
+<td class="p-md">生态环境部</td>
+<td class="p-md">2023-01-01</td>
+<td class="p-md">
+<span class="bg-primary-container/10 text-primary px-sm py-xs rounded-full text-xs flex items-center w-fit gap-xs">
+<span class="w-2 h-2 rounded-full bg-primary"></span> 当前生效
+                                </span>
+</td>
+<td class="p-md flex gap-md text-primary font-label-md">
+<button class="hover:underline">查看</button>
+<button class="hover:underline">对比</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container transition-colors cursor-pointer opacity-70">
+<td class="p-md font-bold text-on-surface-variant">华东电网 (2022)</td>
+<td class="p-md text-on-surface-variant">华东地区</td>
+<td class="p-md font-mono text-on-surface">0.5921</td>
+<td class="p-md">2022</td>
+<td class="p-md">生态环境部</td>
+<td class="p-md">2022-01-01</td>
+<td class="p-md">
+<span class="bg-secondary-fixed text-on-secondary-container px-sm py-xs rounded-full text-xs flex items-center w-fit gap-xs">
+<span class="w-2 h-2 rounded-full bg-secondary"></span> 历史版本
+                                </span>
+</td>
+<td class="p-md flex gap-md text-primary font-label-md">
+<button class="hover:underline">查看</button>
+<button class="hover:underline">对比</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container transition-colors cursor-pointer opacity-70">
+<td class="p-md font-bold text-on-surface-variant">华南电网 (2022)</td>
+<td class="p-md text-on-surface-variant">华南地区</td>
+<td class="p-md font-mono text-on-surface">0.5342</td>
+<td class="p-md">2022</td>
+<td class="p-md">生态环境部</td>
+<td class="p-md">2022-01-01</td>
+<td class="p-md">
+<span class="bg-secondary-fixed text-on-secondary-container px-sm py-xs rounded-full text-xs flex items-center w-fit gap-xs">
+<span class="w-2 h-2 rounded-full bg-secondary"></span> 历史版本
+                                </span>
+</td>
+<td class="p-md flex gap-md text-primary font-label-md">
+<button class="hover:underline">查看</button>
+<button class="hover:underline">对比</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Details Side Panel -->
+<aside class="absolute right-0 top-16 bottom-0 w-[400px] bg-white border-l border-outline-variant shadow-2xl transform translate-x-full transition-transform duration-300 ease-in-out z-40 flex flex-col" id="details-panel">
+<div class="p-lg border-b border-outline-variant flex items-center justify-between">
+<h2 class="font-headline-md text-headline-md text-on-surface">因子详情 - 华东电网 2023</h2>
+<button class="material-symbols-outlined text-outline hover:text-primary transition-colors" onclick="toggleDetails()">close</button>
+</div>
+<div class="flex-1 overflow-y-auto p-lg space-y-lg">
+<!-- KPI Section -->
+<div class="bg-surface-container rounded-lg p-md">
+<p class="text-body-sm text-on-surface-variant mb-xs">排放因子值</p>
+<div class="flex items-end gap-xs">
+<span class="text-[32px] font-bold text-primary leading-none">0.5839</span>
+<span class="text-on-surface-variant font-label-md mb-xs">tCO₂/MWh</span>
+</div>
+</div>
+<!-- Info Grid -->
+<div class="grid grid-cols-2 gap-lg">
+<div>
+<p class="text-body-sm text-on-surface-variant">计算方法</p>
+<p class="font-label-md">OM &amp; BM 加权</p>
+</div>
+<div>
+<p class="text-body-sm text-on-surface-variant">适用范围</p>
+<p class="font-label-md">华东电网接入企业</p>
+</div>
+<div>
+<p class="text-body-sm text-on-surface-variant">不确定性</p>
+<p class="font-label-md">± 2.5%</p>
+</div>
+<div>
+<p class="text-body-sm text-on-surface-variant">发布年度</p>
+<p class="font-label-md">2023</p>
+</div>
+</div>
+<!-- History Chart -->
+<div class="space-y-md">
+<p class="text-body-sm text-on-surface-variant font-bold">2018~2023 历史趋势对比</p>
+<div class="h-40 w-full bg-surface-container-low rounded-lg p-md relative overflow-hidden">
+<svg class="w-full h-full" viewbox="0 0 400 100">
+<path class="chart-line" d="M0,80 L80,75 L160,65 L240,55 L320,40 L400,35" fill="none" stroke="#0057b3" stroke-width="3"></path>
+<circle cx="0" cy="80" fill="#0057b3" r="3"></circle>
+<circle cx="80" cy="75" fill="#0057b3" r="3"></circle>
+<circle cx="160" cy="65" fill="#0057b3" r="3"></circle>
+<circle cx="240" cy="55" fill="#0057b3" r="3"></circle>
+<circle cx="320" cy="40" fill="#0057b3" r="3"></circle>
+<circle cx="400" cy="35" fill="#0057b3" r="3"></circle>
+</svg>
+<div class="flex justify-between mt-sm text-[10px] text-on-surface-variant">
+<span>2018</span>
+<span>2019</span>
+<span>2020</span>
+<span>2021</span>
+<span>2022</span>
+<span>2023</span>
+</div>
+</div>
+</div>
+<!-- Documentation -->
+<div class="space-y-sm">
+<p class="text-body-sm text-on-surface-variant font-bold">引用来源</p>
+<div class="p-md border border-outline-variant rounded-lg flex items-start gap-md">
+<span class="material-symbols-outlined text-outline">description</span>
+<div class="text-body-sm">
+<p class="font-bold">《2023年度电力系统碳排放因子报告》</p>
+<p class="text-xs text-on-surface-variant mt-xs">生态环境部应对气候变化司</p>
+</div>
+</div>
+</div>
+</div>
+<div class="p-lg border-t border-outline-variant bg-surface-container-lowest">
+<button class="w-full bg-primary text-white py-md rounded-lg font-bold hover:bg-primary-container transition-all active:scale-[0.98]">
+                    应用此因子
+                </button>
+</div>
+</aside>
+</main>
+<script>
+        function toggleDetails() {
+            const panel = document.getElementById('details-panel');
+            panel.classList.toggle('translate-x-full');
+        }
+
+        // Initialize view by showing details for demonstration
+        setTimeout(() => {
+            toggleDetails();
+        }, 800);
+    </script>
+</body></html>

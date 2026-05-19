@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>节能目标考核 - 企业能碳管理中心</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error-container": "#93000a",
+                        "secondary-fixed-dim": "#b1c5ff",
+                        "secondary": "#475d92",
+                        "on-tertiary-fixed-variant": "#793000",
+                        "on-secondary-fixed-variant": "#2f4579",
+                        "on-primary-container": "#f7f7ff",
+                        "surface-tint": "#005cbc",
+                        "secondary-fixed": "#dae2ff",
+                        "on-tertiary": "#ffffff",
+                        "on-surface": "#191c1e",
+                        "surface-container-highest": "#e0e3e6",
+                        "on-secondary-container": "#394f84",
+                        "on-secondary-fixed": "#001947",
+                        "tertiary-container": "#be5000",
+                        "on-secondary": "#ffffff",
+                        "outline": "#727785",
+                        "on-tertiary-fixed": "#341100",
+                        "on-tertiary-container": "#fff6f3",
+                        "error-container": "#ffdad6",
+                        "error": "#ba1a1a",
+                        "tertiary": "#973e00",
+                        "on-primary": "#ffffff",
+                        "primary": "#0057b3",
+                        "tertiary-fixed-dim": "#ffb692",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-fixed-variant": "#004590",
+                        "inverse-primary": "#abc7ff",
+                        "primary-fixed-dim": "#abc7ff",
+                        "inverse-surface": "#2d3133",
+                        "surface-bright": "#f7f9fc",
+                        "surface-variant": "#e0e3e6",
+                        "background": "#f7f9fc",
+                        "surface-dim": "#d8dadd",
+                        "primary-fixed": "#d7e2ff",
+                        "on-background": "#191c1e",
+                        "surface-container-low": "#f2f4f7",
+                        "secondary-container": "#adc3ff",
+                        "surface-container": "#eceef1",
+                        "outline-variant": "#c1c6d6",
+                        "tertiary-fixed": "#ffdbcb",
+                        "on-surface-variant": "#414753",
+                        "primary-container": "#0f6fde",
+                        "on-error": "#ffffff",
+                        "inverse-on-surface": "#eff1f4",
+                        "surface-container-high": "#e6e8eb",
+                        "surface": "#f7f9fc",
+                        "on-primary-fixed": "#001b3f"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "base": "4px",
+                        "sm": "8px",
+                        "gutter": "24px",
+                        "md": "16px",
+                        "lg": "24px",
+                        "container-max": "1440px",
+                        "xl": "48px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Inter"],
+                        "code-md": ["monospace"],
+                        "body-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-md": ["Inter"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .active-nav-border {
+            box-shadow: inset 4px 0 0 0 #0f6fde;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f9fc;
+        }
+        .bento-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 0.5rem;
+            transition: all 0.2s ease-in-out;
+        }
+        .bento-card:hover {
+            box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.05);
+        }
+    </style>
+</head>
+<body class="flex min-h-screen text-on-surface">
+<!-- Sidebar Wrapper -->
+<aside class="fixed left-0 top-0 h-full w-[240px] bg-[#0A2558] text-white flex flex-col py-lg z-50">
+<!-- Logo Section -->
+<div class="px-lg mb-xl">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 bg-primary-container rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">bolt</span>
+</div>
+<div>
+<h1 class="text-label-md font-bold leading-tight">能碳管理中心</h1>
+<p class="text-[10px] opacity-60">XX集团股份有限公司</p>
+</div>
+</div>
+</div>
+<!-- Navigation Menu -->
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-md px-lg py-sm text-secondary-fixed-dim hover:bg-on-secondary-fixed-variant transition-colors" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-label-md">综合看板</span>
+</a>
+<!-- Expanded Submenu -->
+<div class="space-y-1">
+<div class="flex items-center justify-between gap-md px-lg py-sm text-white bg-on-secondary-fixed-variant">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined">analytics</span>
+<span class="text-label-md">能耗管理</span>
+</div>
+<span class="material-symbols-outlined text-sm">keyboard_arrow_down</span>
+</div>
+<div class="pl-[52px] space-y-1">
+<a class="block py-sm text-primary-fixed font-bold border-r-4 border-primary-fixed" href="#">节能目标考核</a>
+<a class="block py-sm text-secondary-fixed-dim hover:text-white transition-colors" href="#">实时耗能监测</a>
+<a class="block py-sm text-secondary-fixed-dim hover:text-white transition-colors" href="#">能耗成本分析</a>
+</div>
+</div>
+<a class="flex items-center gap-md px-lg py-sm text-secondary-fixed-dim hover:bg-on-secondary-fixed-variant transition-colors" href="#">
+<span class="material-symbols-outlined">co2</span>
+<span class="text-label-md">碳排管理</span>
+</a>
+<a class="flex items-center gap-md px-lg py-sm text-secondary-fixed-dim hover:bg-on-secondary-fixed-variant transition-colors" href="#">
+<span class="material-symbols-outlined">notifications</span>
+<span class="text-label-md">预警中心</span>
+</a>
+<a class="flex items-center gap-md px-lg py-sm text-secondary-fixed-dim hover:bg-on-secondary-fixed-variant transition-colors" href="#">
+<span class="material-symbols-outlined">assessment</span>
+<span class="text-label-md">报表中心</span>
+</a>
+<a class="flex items-center gap-md px-lg py-sm text-secondary-fixed-dim hover:bg-on-secondary-fixed-variant transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-label-md">系统管理</span>
+</a>
+</nav>
+<!-- Footer User Profile -->
+<div class="px-lg mt-auto border-t border-white/10 pt-lg">
+<div class="flex items-center gap-sm mb-lg">
+<img alt="张明" class="w-10 h-10 rounded-full object-cover" data-alt="A professional headshot of a mature Chinese man in business casual attire, smiling warmly. He is a system administrator in a clean, modern corporate office setting with soft, high-key natural lighting and a blurred background. The style is professional, sharp, and corporate modern." src="https://lh3.googleusercontent.com/aida-public/AB6AXuATb4U2UMGf2M_QfJsxqvwWSPiPmMrARl7wUF2f1yN5vbwhsv-sq6BprtIt41AAnfaQqwAF4zuJ-dW_ty30irEzgNzzzaamBNe1VrLGoqNmavZGGN5u1h21pyYFBYOgzSxWVwvg26LuQ77C67TFc9Oma6zJq5N-7KEvAOrg46S2al3n9NhnkK9f7We-bGIMBUvJYaPZlbaQztewyzR2tJRaiVKy2OfDde2GnvAeS9H4qgyyfY1pzuuGmdmERBYtIoIARy0PS1Zojkae"/>
+<div>
+<p class="text-label-md font-bold">张明</p>
+<p class="text-[12px] opacity-60">系统管理员</p>
+</div>
+</div>
+<button class="flex items-center gap-sm text-secondary-fixed-dim hover:text-white transition-colors w-full">
+<span class="material-symbols-outlined">logout</span>
+<span class="text-label-md">退出</span>
+</button>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-[240px] flex-1 flex flex-col min-w-0">
+<!-- Top Bar -->
+<header class="h-16 bg-white border-b border-outline-variant px-lg flex items-center justify-between sticky top-0 z-40">
+<h2 class="text-headline-md font-bold text-secondary">节能目标考核</h2>
+<div class="flex items-center gap-lg">
+<button class="relative p-xs hover:bg-surface-container rounded-full transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<div class="flex items-center gap-sm border-l border-outline-variant pl-lg">
+<img alt="User" class="w-8 h-8 rounded-full object-cover" data-alt="Close up profile of a male corporate professional with a subtle smile. High-end business setting, soft focus, sophisticated atmosphere consistent with an executive energy management suite dashboard." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCL6_rava_drQYlxUe3euONSJ9nSv1a50bYUjH4zJZA61-zWBQfK5mhQH3VECgcczlPECTCEgmU09Jjss0i86VnMM4cnq1QlEMkN4_u_wM3UkUH2ZmzDYOozHBykduPrQYckKDKxlcvHbvDI_rxb1A1SHPWMizGLXXskkrSa9WceZmYTKAZB4BMPUuU2hMyVHHg4VZUedUDGvukSuJK3WuWICWOCFWN2SP0ayCm-D-f-wZdVjnpOW5REI3W8tFijn9jkDC7gOf0lo1a"/>
+<span class="text-label-md text-on-surface-variant">张明</span>
+</div>
+</div>
+</header>
+<!-- Page Content -->
+<div class="p-lg space-y-lg max-w-[1440px]">
+<!-- Breadcrumbs & Toolbar -->
+<div class="flex items-center justify-between">
+<nav class="flex text-body-sm text-on-surface-variant gap-xs">
+<span>首页</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+<span>能耗管理</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+<span class="text-primary font-bold">节能目标考核</span>
+</nav>
+<div class="flex items-center gap-sm">
+<select class="bg-white border border-outline-variant rounded-lg px-md py-xs text-body-sm focus:ring-2 focus:ring-primary">
+<option>2024年</option>
+<option>2023年</option>
+</select>
+<button class="bg-primary text-white px-md py-xs rounded-lg text-label-md font-bold hover:opacity-90 transition-opacity flex items-center gap-xs">
+<span class="material-symbols-outlined text-[18px]">add_circle</span>
+                        制定目标
+                    </button>
+<button class="border border-primary text-primary px-md py-xs rounded-lg text-label-md font-bold hover:bg-primary/5 transition-colors flex items-center gap-xs">
+<span class="material-symbols-outlined text-[18px]">download</span>
+                        导出考核报告
+                    </button>
+</div>
+</div>
+<!-- Row 1: KPI Cards -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-lg">
+<!-- KPI 1 -->
+<div class="bento-card p-lg">
+<div class="flex justify-between items-start mb-md">
+<h3 class="text-on-surface-variant text-label-md">综合能耗降低率</h3>
+<span class="px-sm py-xs bg-tertiary-fixed text-tertiary-container text-[12px] font-bold rounded">🟡 未达标</span>
+</div>
+<div class="flex items-baseline gap-sm mb-sm">
+<span class="text-headline-lg font-bold text-on-surface">-3.8%</span>
+<span class="text-body-sm text-outline">目标 -5.0%</span>
+</div>
+<div class="w-full bg-surface-container-highest h-2 rounded-full mb-xs">
+<div class="bg-tertiary h-full rounded-full" style="width: 76%;"></div>
+</div>
+<p class="text-body-sm text-outline">完成进度: 76%</p>
+</div>
+<!-- KPI 2 -->
+<div class="bento-card p-lg">
+<div class="flex justify-between items-start mb-md">
+<h3 class="text-on-surface-variant text-label-md">万元产值能耗</h3>
+<span class="px-sm py-xs bg-secondary-fixed text-on-secondary-container text-[12px] font-bold rounded">🟡 接近达标</span>
+</div>
+<div class="flex items-baseline gap-sm mb-sm">
+<span class="text-headline-lg font-bold text-on-surface">0.42</span>
+<span class="text-body-sm text-outline">目标 0.40</span>
+</div>
+<div class="w-full bg-surface-container-highest h-2 rounded-full mb-xs">
+<div class="bg-primary h-full rounded-full" style="width: 95%;"></div>
+</div>
+<p class="text-body-sm text-outline">完成进度: 95%</p>
+</div>
+<!-- KPI 3 -->
+<div class="bento-card p-lg">
+<div class="flex justify-between items-start mb-md">
+<h3 class="text-on-surface-variant text-label-md">节能量 (tce)</h3>
+<span class="px-sm py-xs bg-error-container text-on-error-container text-[12px] font-bold rounded">🔴 未完成</span>
+</div>
+<div class="flex items-baseline gap-sm mb-sm">
+<span class="text-headline-lg font-bold text-on-surface">542</span>
+<span class="text-body-sm text-outline">目标 800</span>
+</div>
+<div class="w-full bg-surface-container-highest h-2 rounded-full mb-xs">
+<div class="bg-error h-full rounded-full" style="width: 68%;"></div>
+</div>
+<p class="text-body-sm text-outline">完成进度: 68%</p>
+</div>
+</div>
+<!-- Row 2: Charts -->
+<div class="grid grid-cols-1 lg:grid-cols-10 gap-lg">
+<!-- Bar Chart Column -->
+<div class="lg:col-span-6 bento-card p-lg">
+<div class="flex items-center justify-between mb-lg">
+<h3 class="font-bold text-label-md text-secondary">各组织节能完成情况对比 (tce)</h3>
+<div class="flex items-center gap-md">
+<div class="flex items-center gap-xs"><span class="w-3 h-3 bg-primary rounded"></span><span class="text-[12px]">目标</span></div>
+<div class="flex items-center gap-xs"><span class="w-3 h-3 bg-tertiary rounded"></span><span class="text-[12px]">实际</span></div>
+</div>
+</div>
+<div class="h-[280px] flex items-end justify-around gap-lg px-md pb-xl relative border-b border-outline-variant">
+<!-- Chart Mockup with CSS -->
+<div class="flex flex-col items-center flex-1 h-full justify-end gap-xs">
+<div class="flex items-end gap-xs w-full max-w-[60px]">
+<div class="bg-primary/20 border-t-2 border-primary w-full h-[85%]" title="Target: 200"></div>
+<div class="bg-tertiary w-full h-[70%]" title="Actual: 165"></div>
+</div>
+<span class="text-[12px] absolute bottom-[-24px]">华东工厂</span>
+</div>
+<div class="flex flex-col items-center flex-1 h-full justify-end gap-xs">
+<div class="flex items-end gap-xs w-full max-w-[60px]">
+<div class="bg-primary/20 border-t-2 border-primary w-full h-[75%]" title="Target: 180"></div>
+<div class="bg-tertiary w-full h-[80%]" title="Actual: 192"></div>
+</div>
+<span class="text-[12px] absolute bottom-[-24px]">华南工厂</span>
+</div>
+<div class="flex flex-col items-center flex-1 h-full justify-end gap-xs">
+<div class="flex items-end gap-xs w-full max-w-[60px]">
+<div class="bg-primary/20 border-t-2 border-primary w-full h-[60%]" title="Target: 140"></div>
+<div class="bg-tertiary w-full h-[45%]" title="Actual: 105"></div>
+</div>
+<span class="text-[12px] absolute bottom-[-24px]">总部园区</span>
+</div>
+<div class="flex flex-col items-center flex-1 h-full justify-end gap-xs">
+<div class="flex items-end gap-xs w-full max-w-[60px]">
+<div class="bg-primary/20 border-t-2 border-primary w-full h-[90%]" title="Target: 220"></div>
+<div class="bg-tertiary w-full h-[60%]" title="Actual: 145"></div>
+</div>
+<span class="text-[12px] absolute bottom-[-24px]">生产一车间</span>
+</div>
+<div class="flex flex-col items-center flex-1 h-full justify-end gap-xs">
+<div class="flex items-end gap-xs w-full max-w-[60px]">
+<div class="bg-primary/20 border-t-2 border-primary w-full h-[65%]" title="Target: 150"></div>
+<div class="bg-tertiary w-full h-[35%]" title="Actual: 80"></div>
+</div>
+<span class="text-[12px] absolute bottom-[-24px]">动力中心</span>
+</div>
+</div>
+</div>
+<!-- Radar Chart Column -->
+<div class="lg:col-span-4 bento-card p-lg flex flex-col">
+<h3 class="font-bold text-label-md text-secondary mb-lg">综合节能指标完成度</h3>
+<div class="flex-1 flex items-center justify-center relative">
+<!-- CSS Radar Chart Visual -->
+<div class="relative w-48 h-48 rounded-full border border-outline-variant flex items-center justify-center">
+<div class="absolute w-32 h-32 rounded-full border border-outline-variant/50"></div>
+<div class="absolute w-16 h-16 rounded-full border border-outline-variant/30"></div>
+<!-- Spokes -->
+<div class="absolute inset-0 flex items-center justify-center"><div class="w-full h-[1px] bg-outline-variant/30"></div></div>
+<div class="absolute inset-0 flex items-center justify-center rotate-[72deg]"><div class="w-full h-[1px] bg-outline-variant/30"></div></div>
+<div class="absolute inset-0 flex items-center justify-center rotate-[144deg]"><div class="w-full h-[1px] bg-outline-variant/30"></div></div>
+<!-- Data Shape (Simplified) -->
+<svg class="absolute inset-0 w-full h-full" viewbox="0 0 100 100">
+<polygon fill="rgba(15, 111, 222, 0.2)" points="50,15 85,45 70,85 30,85 15,45" stroke="#0f6fde" stroke-width="1"></polygon>
+</svg>
+<!-- Labels -->
+<span class="absolute top-[-24px] text-[10px] font-bold">综合能耗</span>
+<span class="absolute right-[-32px] top-1/3 text-[10px] font-bold">单位产值能耗</span>
+<span class="absolute right-[-10px] bottom-[-10px] text-[10px] font-bold">电力消耗</span>
+<span class="absolute left-[-10px] bottom-[-10px] text-[10px] font-bold">天然气</span>
+<span class="absolute left-[-32px] top-1/3 text-[10px] font-bold">用水量</span>
+</div>
+</div>
+<div class="mt-lg text-center">
+<p class="text-[12px] text-outline">整体指标完成度均衡，气与水管理需加强</p>
+</div>
+</div>
+</div>
+<!-- Row 3: Table -->
+<div class="bento-card overflow-hidden">
+<div class="p-lg border-b border-outline-variant flex justify-between items-center bg-surface-container-lowest">
+<h3 class="font-bold text-label-md text-secondary">各组织节能考核明细（2024年度）</h3>
+<span class="text-body-sm text-outline">最后更新: 2024-05-20 14:30</span>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left text-body-sm border-collapse">
+<thead class="bg-surface-container text-on-surface-variant font-bold">
+<tr>
+<th class="px-lg py-md">组织名称</th>
+<th class="px-lg py-md">考核指标</th>
+<th class="px-lg py-md">目标值</th>
+<th class="px-lg py-md">实际值</th>
+<th class="px-lg py-md w-48">完成率</th>
+<th class="px-lg py-md">考核结论</th>
+<th class="px-lg py-md">得分</th>
+<th class="px-lg py-md">奖惩建议</th>
+<th class="px-lg py-md">操作</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr>
+<td class="px-lg py-md font-bold">华东工厂</td>
+<td class="px-lg py-md text-on-surface-variant">综合能耗</td>
+<td class="px-lg py-md">200.0</td>
+<td class="px-lg py-md">195.2</td>
+<td class="px-lg py-md">
+<div class="flex items-center gap-sm">
+<div class="flex-1 bg-surface-container h-1.5 rounded-full"><div class="bg-primary h-full rounded-full" style="width: 97.6%;"></div></div>
+<span class="text-[12px]">97.6%</span>
+</div>
+</td>
+<td class="px-lg py-md"><span class="px-sm py-xs bg-secondary-fixed text-on-secondary-container text-[12px] rounded">达标</span></td>
+<td class="px-lg py-md font-bold">92</td>
+<td class="px-lg py-md text-secondary">季度奖金</td>
+<td class="px-lg py-md"><button class="text-primary hover:underline">查看</button></td>
+</tr>
+<tr class="bg-surface-container-lowest">
+<td class="px-lg py-md font-bold">华南工厂</td>
+<td class="px-lg py-md text-on-surface-variant">综合能耗</td>
+<td class="px-lg py-md">180.0</td>
+<td class="px-lg py-md">172.5</td>
+<td class="px-lg py-md">
+<div class="flex items-center gap-sm">
+<div class="flex-1 bg-surface-container h-1.5 rounded-full"><div class="bg-primary h-full rounded-full" style="width: 104%;"></div></div>
+<span class="text-[12px]">104%</span>
+</div>
+</td>
+<td class="px-lg py-md"><span class="px-sm py-xs bg-primary-container text-white text-[12px] rounded">优秀</span></td>
+<td class="px-lg py-md font-bold">98</td>
+<td class="px-lg py-md text-primary-container">重点奖励</td>
+<td class="px-lg py-md"><button class="text-primary hover:underline">查看</button></td>
+</tr>
+<tr>
+<td class="px-lg py-md font-bold">生产一车间</td>
+<td class="px-lg py-md text-on-surface-variant">综合能耗</td>
+<td class="px-lg py-md">220.0</td>
+<td class="px-lg py-md">228.4</td>
+<td class="px-lg py-md">
+<div class="flex items-center gap-sm">
+<div class="flex-1 bg-surface-container h-1.5 rounded-full"><div class="bg-tertiary h-full rounded-full" style="width: 65%;"></div></div>
+<span class="text-[12px]">96.1%</span>
+</div>
+</td>
+<td class="px-lg py-md"><span class="px-sm py-xs bg-tertiary-fixed text-tertiary-container text-[12px] rounded">未达标</span></td>
+<td class="px-lg py-md font-bold">72</td>
+<td class="px-lg py-md text-tertiary">提醒整改</td>
+<td class="px-lg py-md"><button class="text-primary hover:underline">查看</button></td>
+</tr>
+<tr class="bg-surface-container-lowest">
+<td class="px-lg py-md font-bold">动力中心</td>
+<td class="px-lg py-md text-on-surface-variant">能效指标</td>
+<td class="px-lg py-md">150.0</td>
+<td class="px-lg py-md">168.0</td>
+<td class="px-lg py-md">
+<div class="flex items-center gap-sm">
+<div class="flex-1 bg-surface-container h-1.5 rounded-full"><div class="bg-error h-full rounded-full" style="width: 55%;"></div></div>
+<span class="text-[12px]">88%</span>
+</div>
+</td>
+<td class="px-lg py-md"><span class="px-sm py-xs bg-error-container text-on-error-container text-[12px] rounded">严重不达标</span></td>
+<td class="px-lg py-md font-bold">54</td>
+<td class="px-lg py-md text-error">扣罚整改</td>
+<td class="px-lg py-md"><button class="text-primary hover:underline">查看</button></td>
+</tr>
+</tbody>
+<tfoot class="bg-surface-container-high font-bold">
+<tr>
+<td class="px-lg py-md">合计/平均</td>
+<td class="px-lg py-md">--</td>
+<td class="px-lg py-md">800.0</td>
+<td class="px-lg py-md">542.0</td>
+<td class="px-lg py-md">
+<div class="flex items-center gap-sm">
+<div class="flex-1 bg-surface-container h-1.5 rounded-full"><div class="bg-secondary h-full rounded-full" style="width: 78%;"></div></div>
+<span class="text-[12px]">78%</span>
+</div>
+</td>
+<td class="px-lg py-md"><span class="px-sm py-xs bg-secondary-container text-on-secondary-container text-[12px] rounded">良好</span></td>
+<td class="px-lg py-md">78</td>
+<td class="px-lg py-md">--</td>
+<td class="px-lg py-md">--</td>
+</tr>
+</tfoot>
+</table>
+</div>
+</div>
+<!-- Summary Footer -->
+<footer class="bg-[#0A2558] text-white p-lg rounded-lg flex flex-col md:flex-row items-center justify-between gap-md shadow-lg">
+<div class="flex items-center gap-xl">
+<div class="flex flex-col">
+<span class="text-secondary-fixed-dim text-[12px]">综合评分</span>
+<span class="text-headline-md font-bold">78分（良好）</span>
+</div>
+<div class="h-10 w-[1px] bg-white/20 hidden md:block"></div>
+<div class="flex flex-col">
+<span class="text-secondary-fixed-dim text-[12px]">预计年度节能量</span>
+<span class="text-headline-md font-bold">542吨标准煤</span>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<div class="bg-white/10 px-lg py-sm rounded-lg border border-white/20">
+<span class="text-secondary-fixed-dim text-[12px] block">预计节能减排效益</span>
+<span class="text-body-lg font-bold text-primary-fixed">约 85.00 万元</span>
+</div>
+</div>
+</footer>
+</div>
+</main>
+<script>
+        // Micro-interaction for table rows
+        document.querySelectorAll('tbody tr').forEach(row => {
+            row.addEventListener('mouseenter', () => {
+                row.style.backgroundColor = 'rgba(15, 111, 222, 0.05)';
+            });
+            row.addEventListener('mouseleave', () => {
+                row.style.backgroundColor = '';
+            });
+        });
+
+        // Search Bar or other UI logic could go here
+    </script>
+</body></html>

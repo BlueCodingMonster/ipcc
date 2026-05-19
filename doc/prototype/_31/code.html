@@ -1,0 +1,491 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>企业能碳管理中心 - 能耗数据录入</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary": "#475d92",
+                        "surface-container-highest": "#e0e3e6",
+                        "on-primary-fixed-variant": "#004590",
+                        "on-surface": "#191c1e",
+                        "tertiary-container": "#be5000",
+                        "inverse-on-surface": "#eff1f4",
+                        "tertiary": "#973e00",
+                        "error": "#ba1a1a",
+                        "primary-container": "#0f6fde",
+                        "error-container": "#ffdad6",
+                        "surface-bright": "#f7f9fc",
+                        "secondary-fixed-dim": "#b1c5ff",
+                        "primary-fixed": "#d7e2ff",
+                        "background": "#f7f9fc",
+                        "tertiary-fixed-dim": "#ffb692",
+                        "on-error": "#ffffff",
+                        "secondary-container": "#adc3ff",
+                        "surface-variant": "#e0e3e6",
+                        "surface-tint": "#005cbc",
+                        "on-secondary-fixed": "#001947",
+                        "on-secondary": "#ffffff",
+                        "surface-container-low": "#f2f4f7",
+                        "primary-fixed-dim": "#abc7ff",
+                        "on-secondary-container": "#394f84",
+                        "surface": "#f7f9fc",
+                        "inverse-surface": "#2d3133",
+                        "on-error-container": "#93000a",
+                        "on-background": "#191c1e",
+                        "outline-variant": "#c1c6d6",
+                        "surface-container": "#eceef1",
+                        "on-primary-fixed": "#001b3f",
+                        "on-surface-variant": "#414753",
+                        "on-tertiary-container": "#fff6f3",
+                        "on-tertiary": "#ffffff",
+                        "inverse-primary": "#abc7ff",
+                        "surface-dim": "#d8dadd",
+                        "on-tertiary-fixed-variant": "#793000",
+                        "primary": "#0057b3",
+                        "on-secondary-fixed-variant": "#2f4579",
+                        "tertiary-fixed": "#ffdbcb",
+                        "surface-container-high": "#e6e8eb",
+                        "secondary-fixed": "#dae2ff",
+                        "on-primary-container": "#f7f7ff",
+                        "outline": "#727785",
+                        "on-tertiary-fixed": "#341100",
+                        "on-primary": "#ffffff",
+                        "surface-container-lowest": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "base": "4px",
+                        "sm": "8px",
+                        "lg": "24px",
+                        "md": "16px",
+                        "xl": "48px",
+                        "container-max": "1440px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "code-md": ["monospace"],
+                        "headline-lg-mobile": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "code-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .sidebar-active {
+            @apply flex items-center gap-md bg-primary-container text-on-primary-container font-bold rounded-lg p-md;
+        }
+        .scrollbar-hide::-webkit-scrollbar { display: none; }
+        .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md flex overflow-hidden h-screen">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full w-[280px] bg-secondary flex flex-col py-lg px-md z-50 border-r border-outline-variant/20">
+<div class="mb-xl px-sm">
+<h1 class="font-headline-md text-headline-md font-bold text-on-secondary">EnergyCenter</h1>
+<p class="font-label-md text-label-md text-secondary-fixed-dim opacity-80">企业管理后台</p>
+</div>
+<nav class="flex-1 space-y-sm overflow-y-auto scrollbar-hide">
+<a class="flex items-center gap-md text-secondary-fixed-dim hover:text-on-secondary p-md hover:bg-on-secondary-fixed-variant transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">仪表盘</span>
+</a>
+<a class="flex items-center gap-md bg-primary-container text-on-primary-container font-bold rounded-lg p-md" href="#">
+<span class="material-symbols-outlined">bolt</span>
+<span class="font-label-md text-label-md">能耗监测</span>
+</a>
+<a class="flex items-center gap-md text-secondary-fixed-dim hover:text-on-secondary p-md hover:bg-on-secondary-fixed-variant transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">co2</span>
+<span class="font-label-md text-label-md">碳排核算</span>
+</a>
+<a class="flex items-center gap-md text-secondary-fixed-dim hover:text-on-secondary p-md hover:bg-on-secondary-fixed-variant transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">factory</span>
+<span class="font-label-md text-label-md">资产管理</span>
+</a>
+<a class="flex items-center gap-md text-secondary-fixed-dim hover:text-on-secondary p-md hover:bg-on-secondary-fixed-variant transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-label-md text-label-md">报表分析</span>
+</a>
+<a class="flex items-center gap-md text-secondary-fixed-dim hover:text-on-secondary p-md hover:bg-on-secondary-fixed-variant transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">系统设置</span>
+</a>
+</nav>
+<div class="mt-auto space-y-sm pt-lg border-t border-on-secondary-fixed-variant">
+<button class="w-full bg-primary-fixed text-on-primary-fixed py-md rounded-lg font-bold text-label-md mb-md active:scale-95 transition-all">
+            生成报表
+        </button>
+<a class="flex items-center gap-md text-secondary-fixed-dim hover:text-on-secondary p-md" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="font-label-md text-label-md">帮助中心</span>
+</a>
+<a class="flex items-center gap-md text-secondary-fixed-dim hover:text-on-secondary p-md" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-label-md text-label-md">退出登录</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 ml-[280px] overflow-y-auto min-h-screen">
+<!-- TopNavBar -->
+<header class="h-16 bg-surface-container-lowest border-b border-surface-container-highest flex justify-between items-center px-lg sticky top-0 z-40">
+<div class="flex items-center gap-md">
+<nav class="flex items-center gap-sm text-on-surface-variant font-label-md text-label-md">
+<span>首页</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+<span class="text-primary font-bold">能耗录入</span>
+</nav>
+</div>
+<div class="flex items-center gap-lg">
+<div class="flex items-center gap-md">
+<button class="material-symbols-outlined text-on-surface-variant hover:bg-surface-container-low p-sm rounded-full transition-all">notifications</button>
+<div class="h-8 w-8 rounded-full bg-secondary-container flex items-center justify-center overflow-hidden border border-outline-variant/30">
+<img alt="Administrator" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCQaIsH1emo1EokkRCwKe8r1sbqc1Pzp_rfMpe4mLWoo-M4zyTCmSUGYgZvnIo0kla9P5-W3u44FkMnJc2pWoKbPqwQZ4_SXRvGLRV62Qgjz6BI0WEgvl1hX012RWiexPY4WK4EUjRfUx4BGSW2cwuH514VHhQEF12xHFv1PC637en151NNsv0Fmw-Jh4sECsnSWPghCTmvrb9mzclMaVRxBGU7xVAwO5dZEc-oKh_Zds08g7eRwJkgTqGMDChjjAxr0iESmtyo24VI">
+</div>
+<span class="font-label-md text-label-md text-on-surface">系统管理员</span>
+</div>
+</div>
+</header>
+<div class="p-lg max-w-[1440px] mx-auto space-y-lg">
+<!-- Header Section with Title and Actions -->
+<div class="flex justify-between items-end">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">能耗数据录入</h2>
+<p class="text-on-surface-variant font-body-sm text-body-sm mt-xs">手工录入或批量导入非自动采集的能源消耗数据</p>
+</div>
+<div class="flex gap-md">
+<button class="flex items-center gap-sm px-lg h-10 border border-primary text-primary font-label-md text-label-md rounded-lg hover:bg-primary/5 transition-all">
+<span class="material-symbols-outlined">upload</span>
+                    批量导入
+                </button>
+<button class="flex items-center gap-sm px-lg h-10 bg-primary text-on-primary font-label-md text-label-md rounded-lg hover:bg-primary/90 transition-all shadow-sm" onclick="toggleDrawer(true)">
+<span class="material-symbols-outlined">add</span>
+                    新增记录
+                </button>
+</div>
+</div>
+<!-- Filter Bar -->
+<div class="bg-surface-container-lowest rounded-xl border border-surface-container-highest p-md flex flex-wrap items-end gap-md shadow-[0_4px_12px_rgba(0,0,0,0.02)]">
+<div class="space-y-xs min-w-[180px]">
+<label class="font-label-md text-label-md text-on-surface-variant block">计量点选择</label>
+<select class="w-full h-10 rounded-lg border-outline-variant text-body-sm bg-surface-container-low focus:ring-2 focus:ring-primary/20 outline-none px-sm transition-all">
+<option>全部计量点</option>
+<option>1号配电柜</option>
+<option>A栋动力总表</option>
+</select>
+</div>
+<div class="space-y-xs min-w-[140px]">
+<label class="font-label-md text-label-md text-on-surface-variant block">能源品类</label>
+<select class="w-full h-10 rounded-lg border-outline-variant text-body-sm bg-surface-container-low focus:ring-2 focus:ring-primary/20 outline-none px-sm transition-all">
+<option>全部</option>
+<option>电力</option>
+<option>天然气</option>
+<option>水</option>
+</select>
+</div>
+<div class="space-y-xs min-w-[140px]">
+<label class="font-label-md text-label-md text-on-surface-variant block">统计周期</label>
+<div class="relative">
+<input class="w-full h-10 rounded-lg border-outline-variant text-body-sm bg-surface-container-low focus:ring-2 focus:ring-primary/20 outline-none pl-md pr-10 transition-all" placeholder="选择日期范围" type="text">
+<span class="material-symbols-outlined absolute right-sm top-1/2 -translate-y-1/2 text-on-surface-variant">calendar_today</span>
+</div>
+</div>
+<div class="space-y-xs min-w-[120px]">
+<label class="font-label-md text-label-md text-on-surface-variant block">状态</label>
+<select class="w-full h-10 rounded-lg border-outline-variant text-body-sm bg-surface-container-low focus:ring-2 focus:ring-primary/20 outline-none px-sm transition-all">
+<option>全部</option>
+<option>草稿</option>
+<option>待审核</option>
+<option>已确认</option>
+<option>已退回</option>
+</select>
+</div>
+<div class="flex gap-sm ml-auto">
+<button class="h-10 px-lg bg-surface-container-high text-on-surface font-label-md text-label-md rounded-lg hover:bg-surface-container-highest transition-all">重置</button>
+<button class="h-10 px-lg bg-primary text-on-primary font-label-md text-label-md rounded-lg hover:shadow-md transition-all">查询</button>
+</div>
+</div>
+<!-- Main Data Table Card -->
+<div class="bg-surface-container-lowest rounded-xl border border-surface-container-highest shadow-[0_4px_12px_rgba(0,0,0,0.02)] overflow-hidden">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container-low border-b border-surface-container-highest">
+<tr>
+<th class="py-md px-lg font-label-md text-label-md text-on-surface-variant">#</th>
+<th class="py-md px-lg font-label-md text-label-md text-on-surface-variant">计量点</th>
+<th class="py-md px-lg font-label-md text-label-md text-on-surface-variant">能源品类</th>
+<th class="py-md px-lg font-label-md text-label-md text-on-surface-variant">统计周期</th>
+<th class="py-md px-lg font-label-md text-label-md text-on-surface-variant">录入值</th>
+<th class="py-md px-lg font-label-md text-label-md text-on-surface-variant">单位</th>
+<th class="py-md px-lg font-label-md text-label-md text-on-surface-variant">数据来源</th>
+<th class="py-md px-lg font-label-md text-label-md text-on-surface-variant">状态</th>
+<th class="py-md px-lg font-label-md text-label-md text-on-surface-variant">录入人</th>
+<th class="py-md px-lg font-label-md text-label-md text-on-surface-variant text-right">操作</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container-highest">
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-md px-lg text-body-sm">1</td>
+<td class="py-md px-lg text-body-sm font-bold">1号配电柜</td>
+<td class="py-md px-lg text-body-sm flex items-center gap-xs"><span class="material-symbols-outlined text-primary text-[18px]">bolt</span>电力</td>
+<td class="py-md px-lg text-body-sm">2024-05</td>
+<td class="py-md px-lg text-body-sm font-code-md">12,450.00</td>
+<td class="py-md px-lg text-body-sm text-on-surface-variant">kWh</td>
+<td class="py-md px-lg text-body-sm">手工录入</td>
+<td class="py-md px-lg">
+<span class="px-sm py-1 rounded-full text-[12px] font-bold bg-surface-container-high text-on-surface-variant">草稿</span>
+</td>
+<td class="py-md px-lg text-body-sm">张利明</td>
+<td class="py-md px-lg text-right space-x-sm">
+<button class="text-primary hover:text-on-primary-fixed-variant material-symbols-outlined text-[20px]" title="查看">visibility</button>
+<button class="text-primary hover:text-on-primary-fixed-variant material-symbols-outlined text-[20px]" title="编辑">edit</button>
+<button class="text-error hover:text-on-error-container material-symbols-outlined text-[20px]" title="删除">delete</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-md px-lg text-body-sm">2</td>
+<td class="py-md px-lg text-body-sm font-bold">A栋动力总表</td>
+<td class="py-md px-lg text-body-sm flex items-center gap-xs"><span class="material-symbols-outlined text-primary text-[18px]">bolt</span>电力</td>
+<td class="py-md px-lg text-body-sm">2024-05</td>
+<td class="py-md px-lg text-body-sm font-code-md">45,820.00</td>
+<td class="py-md px-lg text-body-sm text-on-surface-variant">kWh</td>
+<td class="py-md px-lg text-body-sm">批量导入</td>
+<td class="py-md px-lg">
+<span class="px-sm py-1 rounded-full text-[12px] font-bold bg-primary-container/10 text-primary">待审核</span>
+</td>
+<td class="py-md px-lg text-body-sm">系统管理员</td>
+<td class="py-md px-lg text-right space-x-sm">
+<button class="text-primary hover:text-on-primary-fixed-variant material-symbols-outlined text-[20px]" title="查看">visibility</button>
+<button class="text-outline material-symbols-outlined text-[20px] cursor-not-allowed" disabled="" title="无编辑权限">edit</button>
+<button class="text-outline material-symbols-outlined text-[20px] cursor-not-allowed" disabled="" title="无删除权限">delete</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-md px-lg text-body-sm">3</td>
+<td class="py-md px-lg text-body-sm font-bold">园区北门天然气表</td>
+<td class="py-md px-lg text-body-sm flex items-center gap-xs"><span class="material-symbols-outlined text-tertiary text-[18px]">local_fire_department</span>天然气</td>
+<td class="py-md px-lg text-body-sm">2024-05</td>
+<td class="py-md px-lg text-body-sm font-code-md">3,200.00</td>
+<td class="py-md px-lg text-body-sm text-on-surface-variant">m³</td>
+<td class="py-md px-lg text-body-sm">手工录入</td>
+<td class="py-md px-lg">
+<span class="px-sm py-1 rounded-full text-[12px] font-bold bg-secondary-container/30 text-secondary">已确认</span>
+</td>
+<td class="py-md px-lg text-body-sm">王晓</td>
+<td class="py-md px-lg text-right space-x-sm">
+<button class="text-primary hover:text-on-primary-fixed-variant material-symbols-outlined text-[20px]" title="查看">visibility</button>
+<button class="text-outline material-symbols-outlined text-[20px] cursor-not-allowed" disabled="" title="无编辑权限">edit</button>
+<button class="text-outline material-symbols-outlined text-[20px] cursor-not-allowed" disabled="" title="无删除权限">delete</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-md px-lg text-body-sm">4</td>
+<td class="py-md px-lg text-body-sm font-bold">2号配电柜</td>
+<td class="py-md px-lg text-body-sm flex items-center gap-xs"><span class="material-symbols-outlined text-primary text-[18px]">bolt</span>电力</td>
+<td class="py-md px-lg text-body-sm">2024-05</td>
+<td class="py-md px-lg text-body-sm font-code-md">8,900.00</td>
+<td class="py-md px-lg text-body-sm text-on-surface-variant">kWh</td>
+<td class="py-md px-lg text-body-sm">手工录入</td>
+<td class="py-md px-lg">
+<span class="px-sm py-1 rounded-full text-[12px] font-bold bg-error-container/40 text-error">已退回</span>
+</td>
+<td class="py-md px-lg text-body-sm">李思平</td>
+<td class="py-md px-lg text-right space-x-sm">
+<button class="text-primary hover:text-on-primary-fixed-variant material-symbols-outlined text-[20px]" title="查看">visibility</button>
+<button class="text-primary hover:text-on-primary-fixed-variant material-symbols-outlined text-[20px]" title="编辑">edit</button>
+<button class="text-error hover:text-on-error-container material-symbols-outlined text-[20px]" title="删除">delete</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-md px-lg text-body-sm">5</td>
+<td class="py-md px-lg text-body-sm font-bold">生活区自来水表</td>
+<td class="py-md px-lg text-body-sm flex items-center gap-xs"><span class="material-symbols-outlined text-blue-400 text-[18px]">water_drop</span>水</td>
+<td class="py-md px-lg text-body-sm">2024-05</td>
+<td class="py-md px-lg text-body-sm font-code-md">1,450.00</td>
+<td class="py-md px-lg text-body-sm text-on-surface-variant">m³</td>
+<td class="py-md px-lg text-body-sm">手工录入</td>
+<td class="py-md px-lg">
+<span class="px-sm py-1 rounded-full text-[12px] font-bold bg-secondary-container/30 text-secondary">已确认</span>
+</td>
+<td class="py-md px-lg text-body-sm">张利明</td>
+<td class="py-md px-lg text-right space-x-sm">
+<button class="text-primary hover:text-on-primary-fixed-variant material-symbols-outlined text-[20px]" title="查看">visibility</button>
+<button class="text-outline material-symbols-outlined text-[20px] cursor-not-allowed" disabled="" title="无编辑权限">edit</button>
+<button class="text-outline material-symbols-outlined text-[20px] cursor-not-allowed" disabled="" title="无删除权限">delete</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-md px-lg text-body-sm">6</td>
+<td class="py-md px-lg text-body-sm font-bold">3号配电柜</td>
+<td class="py-md px-lg text-body-sm flex items-center gap-xs"><span class="material-symbols-outlined text-primary text-[18px]">bolt</span>电力</td>
+<td class="py-md px-lg text-body-sm">2024-05</td>
+<td class="py-md px-lg text-body-sm font-code-md">5,600.00</td>
+<td class="py-md px-lg text-body-sm text-on-surface-variant">kWh</td>
+<td class="py-md px-lg text-body-sm">估算补录</td>
+<td class="py-md px-lg">
+<span class="px-sm py-1 rounded-full text-[12px] font-bold bg-surface-container-high text-on-surface-variant">草稿</span>
+</td>
+<td class="py-md px-lg text-body-sm">李思平</td>
+<td class="py-md px-lg text-right space-x-sm">
+<button class="text-primary hover:text-on-primary-fixed-variant material-symbols-outlined text-[20px]" title="查看">visibility</button>
+<button class="text-primary hover:text-on-primary-fixed-variant material-symbols-outlined text-[20px]" title="编辑">edit</button>
+<button class="text-error hover:text-on-error-container material-symbols-outlined text-[20px]" title="删除">delete</button>
+</td>
+</tr>
+</tbody>
+</table>
+<!-- Pagination -->
+<div class="px-lg py-md bg-surface-container-lowest flex items-center justify-between border-t border-surface-container-highest">
+<span class="font-label-md text-label-md text-on-surface-variant">共 42 条记录，第 1 / 7 页</span>
+<div class="flex gap-xs">
+<button class="h-8 w-8 rounded flex items-center justify-center border border-outline-variant hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-[20px]">chevron_left</span>
+</button>
+<button class="h-8 w-8 rounded flex items-center justify-center bg-primary text-on-primary font-bold text-label-md">1</button>
+<button class="h-8 w-8 rounded flex items-center justify-center border border-outline-variant hover:bg-surface-container-low transition-colors font-label-md">2</button>
+<button class="h-8 w-8 rounded flex items-center justify-center border border-outline-variant hover:bg-surface-container-low transition-colors font-label-md">3</button>
+<button class="h-8 w-8 rounded flex items-center justify-center border border-outline-variant hover:bg-surface-container-low transition-colors font-label-md">...</button>
+<button class="h-8 w-8 rounded flex items-center justify-center border border-outline-variant hover:bg-surface-container-low transition-colors font-label-md">7</button>
+<button class="h-8 w-8 rounded flex items-center justify-center border border-outline-variant hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-[20px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Side Drawer/Panel -->
+<div class="fixed inset-0 bg-black/40 z-[60] opacity-0 pointer-events-none transition-opacity duration-300" id="drawerOverlay" onclick="toggleDrawer(false)"></div>
+<aside class="fixed right-0 top-0 h-full w-[500px] bg-surface-container-lowest z-[70] shadow-2xl translate-x-full transition-transform duration-300 flex flex-col" id="sideDrawer">
+<div class="px-lg py-md border-b border-surface-container-highest flex justify-between items-center">
+<h3 class="font-headline-md text-headline-md text-on-surface">新增能耗记录</h3>
+<button class="material-symbols-outlined text-on-surface-variant hover:bg-surface-container-low p-sm rounded-full transition-all" onclick="toggleDrawer(false)">close</button>
+</div>
+<div class="flex-1 overflow-y-auto p-lg space-y-lg">
+<!-- Form Fields -->
+<div class="space-y-xs">
+<label class="font-label-md text-label-md text-on-surface-variant flex items-center gap-xs">
+                组织单元 <span class="text-error">*</span>
+</label>
+<div class="relative">
+<div class="w-full h-11 rounded-lg border border-outline-variant flex items-center px-md justify-between bg-surface-container-low cursor-pointer hover:border-primary transition-all">
+<span class="text-body-sm text-on-surface">生产一车间</span>
+<span class="material-symbols-outlined text-on-surface-variant">account_tree</span>
+</div>
+</div>
+</div>
+<div class="space-y-xs">
+<label class="font-label-md text-label-md text-on-surface-variant">计量点 <span class="text-error">*</span></label>
+<select class="w-full h-11 rounded-lg border border-outline-variant text-body-sm focus:ring-2 focus:ring-primary/20 outline-none px-md transition-all">
+<option>1号配电柜</option>
+<option>2号配电柜</option>
+<option>3号配电柜</option>
+</select>
+</div>
+<div class="space-y-xs">
+<label class="font-label-md text-label-md text-on-surface-variant">能源品类</label>
+<div class="flex items-center gap-md p-md bg-primary-container/5 rounded-lg border border-primary/20">
+<div class="h-10 w-10 rounded-full bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary">bolt</span>
+</div>
+<div>
+<p class="font-bold text-on-surface">电力</p>
+<p class="text-[12px] text-on-surface-variant">电能消耗</p>
+</div>
+</div>
+</div>
+<div class="space-y-sm">
+<label class="font-label-md text-label-md text-on-surface-variant">统计周期 <span class="text-error">*</span></label>
+<div class="flex gap-xs p-1 bg-surface-container-high rounded-lg w-fit">
+<button class="px-lg py-1 text-label-md rounded-md transition-all hover:bg-white/50">日</button>
+<button class="px-lg py-1 text-label-md rounded-md bg-white shadow-sm font-bold text-primary">月</button>
+<button class="px-lg py-1 text-label-md rounded-md transition-all hover:bg-white/50">年</button>
+</div>
+<div class="relative">
+<input class="w-full h-11 rounded-lg border border-outline-variant text-body-sm focus:ring-2 focus:ring-primary/20 outline-none px-md transition-all" type="month" value="2024-05">
+</div>
+</div>
+<div class="space-y-xs">
+<label class="font-label-md text-label-md text-on-surface-variant">录入值 <span class="text-error">*</span></label>
+<div class="relative">
+<input class="w-full h-11 rounded-lg border border-outline-variant text-body-sm focus:ring-2 focus:ring-primary/20 outline-none px-md transition-all pr-[60px] font-code-md" placeholder="0.00" type="number">
+<span class="absolute right-md top-1/2 -translate-y-1/2 text-on-surface-variant font-label-md">kWh</span>
+</div>
+</div>
+<div class="space-y-xs">
+<label class="font-label-md text-label-md text-on-surface-variant">数据来源</label>
+<div class="flex gap-lg mt-sm">
+<label class="flex items-center gap-sm cursor-pointer group">
+<div class="w-5 h-5 rounded-full border-2 border-primary flex items-center justify-center">
+<div class="w-2.5 h-2.5 rounded-full bg-primary"></div>
+</div>
+<span class="text-body-sm text-on-surface group-hover:text-primary transition-colors">手工录入</span>
+</label>
+<label class="flex items-center gap-sm cursor-pointer group">
+<div class="w-5 h-5 rounded-full border-2 border-outline-variant flex items-center justify-center group-hover:border-primary transition-colors"></div>
+<span class="text-body-sm text-on-surface group-hover:text-primary transition-colors">估算补录</span>
+</label>
+</div>
+</div>
+<div class="space-y-xs">
+<label class="font-label-md text-label-md text-on-surface-variant">备注</label>
+<textarea class="w-full rounded-lg border border-outline-variant text-body-sm focus:ring-2 focus:ring-primary/20 outline-none p-md transition-all resize-none" placeholder="请输入相关说明..." rows="3"></textarea>
+</div>
+</div>
+<div class="p-lg border-t border-surface-container-highest grid grid-cols-2 gap-md bg-surface-container-lowest">
+<button class="h-11 border border-outline-variant text-on-surface-variant font-label-md text-label-md rounded-lg hover:bg-surface-container-low transition-all" onclick="toggleDrawer(false)">保存草稿</button>
+<button class="h-11 bg-primary text-on-primary font-label-md text-label-md rounded-lg hover:shadow-lg active:scale-95 transition-all" onclick="toggleDrawer(false)">提交审核</button>
+</div>
+</aside>
+<script>
+    function toggleDrawer(isOpen) {
+        const drawer = document.getElementById('sideDrawer');
+        const overlay = document.getElementById('drawerOverlay');
+        if (isOpen) {
+            drawer.classList.remove('translate-x-full');
+            overlay.classList.remove('opacity-0', 'pointer-events-none');
+        } else {
+            drawer.classList.add('translate-x-full');
+            overlay.classList.add('opacity-0', 'pointer-events-none');
+        }
+    }
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') toggleDrawer(false);
+    });
+</script>
+</body></html>

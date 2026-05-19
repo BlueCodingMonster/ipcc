@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>排放因子管理 - EnergyCenter</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-tint": "#005cbc",
+                        "tertiary-container": "#be5000",
+                        "surface-container": "#eceef1",
+                        "inverse-primary": "#abc7ff",
+                        "primary-fixed-dim": "#abc7ff",
+                        "on-secondary-fixed-variant": "#2f4579",
+                        "tertiary": "#973e00",
+                        "on-secondary-fixed": "#001947",
+                        "surface-container-low": "#f2f4f7",
+                        "surface-bright": "#f7f9fc",
+                        "on-tertiary-container": "#fff6f3",
+                        "on-secondary": "#ffffff",
+                        "primary": "#0057b3",
+                        "outline-variant": "#c1c6d6",
+                        "on-surface-variant": "#414753",
+                        "outline": "#727785",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed": "#ffdbcb",
+                        "on-primary-fixed": "#001b3f",
+                        "surface-variant": "#e0e3e6",
+                        "on-tertiary-fixed-variant": "#793000",
+                        "on-primary-container": "#f7f7ff",
+                        "on-surface": "#191c1e",
+                        "secondary-container": "#adc3ff",
+                        "secondary-fixed-dim": "#b1c5ff",
+                        "on-primary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "surface-container-highest": "#e0e3e6",
+                        "inverse-surface": "#2d3133",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-on-surface": "#eff1f4",
+                        "background": "#f7f9fc",
+                        "secondary-fixed": "#dae2ff",
+                        "primary-container": "#0f6fde",
+                        "tertiary-fixed-dim": "#ffb692",
+                        "on-background": "#191c1e",
+                        "on-tertiary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-fixed": "#341100",
+                        "surface-container-high": "#e6e8eb",
+                        "error": "#ba1a1a",
+                        "on-primary-fixed-variant": "#004590",
+                        "surface": "#f7f9fc",
+                        "on-secondary-container": "#394f84",
+                        "primary-fixed": "#d7e2ff",
+                        "secondary": "#0A2558",
+                        "surface-dim": "#d8dadd"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sm": "8px",
+                        "xl": "48px",
+                        "lg": "24px",
+                        "container-max": "1440px",
+                        "xs": "4px",
+                        "gutter": "24px",
+                        "md": "16px",
+                        "base": "4px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter", "sans-serif"],
+                        "headline-md": ["Inter", "sans-serif"],
+                        "label-md": ["Inter", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', 'Microsoft YaHei', sans-serif; background-color: #f7f9fc; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        .sidebar-active { background-color: #0f6fde !important; color: #ffffff !important; font-weight: 700; }
+        .table-row-hover:hover { background-color: #f8fafc; }
+    </style>
+</head>
+<body class="text-on-surface">
+<!-- Side Navigation Bar -->
+<aside class="fixed left-0 top-0 h-full w-[280px] bg-secondary flex flex-col py-lg px-md z-50 border-r border-outline-variant/20">
+<div class="mb-xl px-sm">
+<h1 class="font-headline-md text-headline-md font-bold text-on-secondary">EnergyCenter</h1>
+<p class="text-secondary-fixed-dim font-label-md text-label-md opacity-70">Enterprise Admin</p>
+</div>
+<nav class="flex-1 flex flex-col gap-xs overflow-y-auto custom-scrollbar">
+<!-- Sidebar Items mapping from JSON logic -->
+<a class="flex items-center gap-md text-secondary-fixed-dim hover:text-on-secondary p-md transition-all duration-200 rounded-lg hover:bg-on-secondary-fixed-variant" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-body-md text-body-md">Dashboard</span>
+</a>
+<div class="mt-sm">
+<div class="flex items-center justify-between gap-md text-on-secondary p-md cursor-pointer">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined">co2</span>
+<span class="font-body-md text-body-md">Carbon Management</span>
+</div>
+<span class="material-symbols-outlined text-sm">expand_more</span>
+</div>
+<div class="ml-xl flex flex-col gap-xs mt-xs">
+<a class="flex items-center gap-md text-secondary-fixed-dim hover:text-on-secondary p-md transition-all duration-200 rounded-lg hover:bg-on-secondary-fixed-variant" href="#">
+<span class="font-label-md text-label-md">Emission Monitoring</span>
+</a>
+<a class="flex items-center gap-md bg-primary-container text-on-primary-container font-bold rounded-lg p-md" href="#">
+<span class="font-label-md text-label-md">Emission Factors</span>
+</a>
+</div>
+</div>
+<a class="flex items-center gap-md text-secondary-fixed-dim hover:text-on-secondary p-md transition-all duration-200 rounded-lg hover:bg-on-secondary-fixed-variant" href="#">
+<span class="material-symbols-outlined">bolt</span>
+<span class="font-body-md text-body-md">Energy Monitoring</span>
+</a>
+<a class="flex items-center gap-md text-secondary-fixed-dim hover:text-on-secondary p-md transition-all duration-200 rounded-lg hover:bg-on-secondary-fixed-variant" href="#">
+<span class="material-symbols-outlined">factory</span>
+<span class="font-body-md text-body-md">Asset Management</span>
+</a>
+<a class="flex items-center gap-md text-secondary-fixed-dim hover:text-on-secondary p-md transition-all duration-200 rounded-lg hover:bg-on-secondary-fixed-variant" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-body-md text-body-md">Reporting</span>
+</a>
+<a class="flex items-center gap-md text-secondary-fixed-dim hover:text-on-secondary p-md transition-all duration-200 rounded-lg hover:bg-on-secondary-fixed-variant" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-body-md text-body-md">Settings</span>
+</a>
+</nav>
+<div class="mt-auto border-t border-outline-variant/10 pt-lg flex flex-col gap-xs">
+<button class="bg-primary-container text-on-primary-container font-bold rounded-lg p-md mb-md flex items-center justify-center gap-sm active:opacity-90 transition-all">
+<span class="material-symbols-outlined">add_chart</span>
+                Generate Report
+            </button>
+<a class="flex items-center gap-md text-secondary-fixed-dim hover:text-on-secondary p-md transition-all" href="#">
+<span class="material-symbols-outlined">help</span>
+<span>Help Center</span>
+</a>
+<a class="flex items-center gap-md text-secondary-fixed-dim hover:text-on-secondary p-md transition-all" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span>Log Out</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-[280px] min-h-screen">
+<!-- Top Nav Bar -->
+<header class="fixed top-0 right-0 left-[280px] h-16 bg-surface-container-lowest border-b border-surface-container-highest z-40 flex items-center justify-between px-lg">
+<div class="flex items-center gap-md">
+<span class="font-headline-md text-headline-md font-bold text-primary">Carbon Management System</span>
+</div>
+<div class="flex items-center gap-lg">
+<nav class="flex items-center gap-lg">
+<a class="text-on-surface-variant hover:text-primary transition-all" href="#">Overview</a>
+<a class="text-primary font-bold border-b-2 border-primary pb-1" href="#">Real-time</a>
+<a class="text-on-surface-variant hover:text-primary transition-all" href="#">Historical</a>
+<a class="text-on-surface-variant hover:text-primary transition-all" href="#">Targets</a>
+</nav>
+<div class="h-6 w-px bg-outline-variant/30 mx-md"></div>
+<div class="flex items-center gap-md">
+<button class="material-symbols-outlined text-on-surface-variant hover:bg-surface-container-low p-sm rounded-full transition-all">notifications</button>
+<div class="flex items-center gap-sm cursor-pointer hover:bg-surface-container-low p-xs rounded-lg transition-all">
+<img alt="Administrator" class="w-8 h-8 rounded-full border border-outline-variant/20 object-cover" data-alt="A professional headshot of a female energy administrator in a modern office environment. The image is brightly lit with a clean, high-key aesthetic, showcasing a calm and authoritative mood. She is wearing a dark navy blazer, and the background is slightly blurred, focusing on her friendly yet professional expression. The overall style is corporate and polished." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDIK21MYRbSLF9HUqHRwFETnPCD5Pv8hviFlQAIDL8-gtOmPJ0sS9p0PvECnfmozypHzFbhFD_AHdDiP-esWGdEh10_NX-us4wlG1lpchUVgL9v8knWW3wsKZ0nv76G4pVyvZ1l1bYuFETSKZE7QShDP_2EierQ8dQdXOg_dZIEOSHr8eo2H6bellJqzrLOlw41BpwTu8zZ8lelwfxTX-ZJ5cySfevb6gV54-ep00TqwHlKc1pwMJWa8PQdpmu-pA_4kOmrzurJrhOo"/>
+<span class="font-label-md text-label-md text-on-surface">Admin User</span>
+</div>
+</div>
+</div>
+</header>
+<!-- Page Content -->
+<div class="pt-24 px-xl pb-xl max-w-[1440px] mx-auto">
+<!-- Breadcrumbs -->
+<nav class="flex items-center gap-xs text-on-surface-variant font-label-md text-label-md mb-md">
+<span>首页</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+<span>碳排管理</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+<span class="text-primary">排放因子管理</span>
+</nav>
+<!-- Header Section -->
+<div class="flex justify-between items-start mb-lg">
+<div>
+<h2 class="font-headline-lg text-headline-lg font-bold text-on-surface mb-xs">排放因子管理</h2>
+<p class="text-on-surface-variant font-body-md text-body-md">排放因子数据来源于生态环境部最新公告，请及时更新以确保核算准确性</p>
+</div>
+<div class="flex gap-md">
+<button class="flex items-center gap-sm border border-outline-variant text-on-surface-variant font-label-md px-lg py-md rounded-lg hover:bg-surface-container-low transition-all">
+<span class="material-symbols-outlined">add</span>
+                        手动新增
+                    </button>
+<button class="flex items-center gap-sm bg-primary text-on-primary font-label-md px-lg py-md rounded-lg hover:shadow-lg transition-all active:scale-95">
+<span class="material-symbols-outlined">upload</span>
+                        导入最新因子
+                    </button>
+</div>
+</div>
+<!-- Alert Banner -->
+<div class="bg-primary-container/10 border-l-4 border-primary p-md rounded-r-lg mb-xl flex items-center gap-md">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">info</span>
+<div class="flex flex-1 items-center justify-between">
+<span class="font-label-md text-label-md text-primary font-semibold">
+                        当前正在使用 2023年度官方排放因子 | 生效日期：2024-01-01 | 华东电网因子：0.5839 tCO₂/MWh
+                    </span>
+<span class="text-on-surface-variant font-body-sm text-body-sm opacity-80">距下次更新预计约 8 个月</span>
+</div>
+</div>
+<!-- Content Tabs -->
+<div class="border-b border-outline-variant mb-lg">
+<div class="flex gap-xl">
+<button class="px-md pb-md font-label-md text-on-surface-variant hover:text-primary transition-all relative">电网排放因子</button>
+<button class="px-md pb-md font-label-md text-primary border-b-2 border-primary font-bold relative">燃料燃烧因子</button>
+<button class="px-md pb-md font-label-md text-on-surface-variant hover:text-primary transition-all relative">工业过程因子</button>
+<button class="px-md pb-md font-label-md text-on-surface-variant hover:text-primary transition-all relative">历史版本</button>
+</div>
+</div>
+<!-- Filter Section -->
+<div class="bg-surface-container-lowest p-lg rounded-xl border border-outline-variant/30 mb-lg flex flex-wrap gap-md items-end">
+<div class="flex flex-col gap-xs">
+<label class="font-label-md text-label-md text-on-surface-variant">燃料类型</label>
+<select class="border border-outline-variant rounded-lg bg-surface-bright px-md py-sm text-body-sm focus:ring-2 focus:ring-primary/20 outline-none min-w-[160px]">
+<option>全部类型</option>
+<option>气态燃料</option>
+<option>液态燃料</option>
+<option>固态燃料</option>
+</select>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="font-label-md text-label-md text-on-surface-variant">适用行业</label>
+<select class="border border-outline-variant rounded-lg bg-surface-bright px-md py-sm text-body-sm focus:ring-2 focus:ring-primary/20 outline-none min-w-[160px]">
+<option>通用行业</option>
+<option>电力行业</option>
+<option>钢铁行业</option>
+<option>化工行业</option>
+</select>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="font-label-md text-label-md text-on-surface-variant">数据来源</label>
+<select class="border border-outline-variant rounded-lg bg-surface-bright px-md py-sm text-body-sm focus:ring-2 focus:ring-primary/20 outline-none min-w-[160px]">
+<option>所有来源</option>
+<option>生态环境部</option>
+<option>IPCC</option>
+<option>发改委</option>
+</select>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="font-label-md text-label-md text-on-surface-variant">状态</label>
+<select class="border border-outline-variant rounded-lg bg-surface-bright px-md py-sm text-body-sm focus:ring-2 focus:ring-primary/20 outline-none min-w-[120px]">
+<option>全部</option>
+<option>当前生效</option>
+<option>历史版本</option>
+<option>已废弃</option>
+</select>
+</div>
+<div class="flex-1 min-w-[240px] flex flex-col gap-xs">
+<label class="font-label-md text-label-md text-on-surface-variant">搜索</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full pl-xl pr-md py-sm border border-outline-variant rounded-lg bg-surface-bright text-body-sm focus:ring-2 focus:ring-primary/20 outline-none" placeholder="搜索因子名称或发布年份..." type="text"/>
+</div>
+</div>
+</div>
+<!-- Data Table Card -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant/30 overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant/30">
+<th class="p-md font-label-md text-label-md text-on-surface-variant">燃料名称</th>
+<th class="p-md font-label-md text-label-md text-on-surface-variant">核算类别</th>
+<th class="p-md font-label-md text-label-md text-on-surface-variant">排放因子</th>
+<th class="p-md font-label-md text-label-md text-on-surface-variant">单位</th>
+<th class="p-md font-label-md text-label-md text-on-surface-variant">数据来源</th>
+<th class="p-md font-label-md text-label-md text-on-surface-variant">发布年份</th>
+<th class="p-md font-label-md text-label-md text-on-surface-variant">适用范围</th>
+<th class="p-md font-label-md text-label-md text-on-surface-variant">状态</th>
+<th class="p-md font-label-md text-label-md text-on-surface-variant">操作</th>
+</tr>
+</thead>
+<tbody class="text-body-sm text-on-surface divide-y divide-outline-variant/10">
+<!-- Row 1 -->
+<tr class="table-row-hover transition-colors">
+<td class="p-md font-semibold">天然气</td>
+<td class="p-md">固定燃烧</td>
+<td class="p-md font-code-md">2.162</td>
+<td class="p-md">千克CO₂/立方米</td>
+<td class="p-md">生态环境部2023</td>
+<td class="p-md">2023</td>
+<td class="p-md">全国</td>
+<td class="p-md">
+<span class="inline-flex items-center px-sm py-xs rounded-full bg-emerald-100 text-emerald-700 text-[12px] font-bold">
+                                        当前生效
+                                    </span>
+</td>
+<td class="p-md">
+<button class="text-primary hover:underline font-bold">查看/对比</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="table-row-hover transition-colors">
+<td class="p-md font-semibold">液化天然气(LNG)</td>
+<td class="p-md">固定燃烧</td>
+<td class="p-md font-code-md">2.428</td>
+<td class="p-md">千克CO₂/千克</td>
+<td class="p-md">生态环境部2023</td>
+<td class="p-md">2023</td>
+<td class="p-md">全国</td>
+<td class="p-md">
+<span class="inline-flex items-center px-sm py-xs rounded-full bg-emerald-100 text-emerald-700 text-[12px] font-bold">
+                                        当前生效
+                                    </span>
+</td>
+<td class="p-md">
+<button class="text-primary hover:underline font-bold">查看/对比</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="table-row-hover transition-colors">
+<td class="p-md font-semibold">柴油</td>
+<td class="p-md">移动燃烧</td>
+<td class="p-md font-code-md">2.630</td>
+<td class="p-md">千克CO₂/升</td>
+<td class="p-md">IPCC2006</td>
+<td class="p-md">2023</td>
+<td class="p-md">全国</td>
+<td class="p-md">
+<span class="inline-flex items-center px-sm py-xs rounded-full bg-emerald-100 text-emerald-700 text-[12px] font-bold">
+                                        当前生效
+                                    </span>
+</td>
+<td class="p-md">
+<button class="text-primary hover:underline font-bold">查看/对比</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="table-row-hover transition-colors">
+<td class="p-md font-semibold">汽油</td>
+<td class="p-md">移动燃烧</td>
+<td class="p-md font-code-md">2.290</td>
+<td class="p-md">千克CO₂/升</td>
+<td class="p-md">IPCC2006</td>
+<td class="p-md">2023</td>
+<td class="p-md">全国</td>
+<td class="p-md">
+<span class="inline-flex items-center px-sm py-xs rounded-full bg-emerald-100 text-emerald-700 text-[12px] font-bold">
+                                        当前生效
+                                    </span>
+</td>
+<td class="p-md">
+<button class="text-primary hover:underline font-bold">查看/对比</button>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="table-row-hover transition-colors">
+<td class="p-md font-semibold">煤炭（烟煤）</td>
+<td class="p-md">固定燃烧</td>
+<td class="p-md font-code-md">2.660</td>
+<td class="p-md">千克CO₂/千克</td>
+<td class="p-md">生态环境部2023</td>
+<td class="p-md">2023</td>
+<td class="p-md">全国</td>
+<td class="p-md">
+<span class="inline-flex items-center px-sm py-xs rounded-full bg-emerald-100 text-emerald-700 text-[12px] font-bold">
+                                        当前生效
+                                    </span>
+</td>
+<td class="p-md">
+<button class="text-primary hover:underline font-bold">查看/对比</button>
+</td>
+</tr>
+<!-- Row 6 -->
+<tr class="table-row-hover transition-colors">
+<td class="p-md font-semibold">焦炭</td>
+<td class="p-md">固定燃烧</td>
+<td class="p-md font-code-md">3.080</td>
+<td class="p-md">千克CO₂/千克</td>
+<td class="p-md">生态环境部2023</td>
+<td class="p-md">2023</td>
+<td class="p-md">全国</td>
+<td class="p-md">
+<span class="inline-flex items-center px-sm py-xs rounded-full bg-emerald-100 text-emerald-700 text-[12px] font-bold">
+                                        当前生效
+                                    </span>
+</td>
+<td class="p-md">
+<button class="text-primary hover:underline font-bold">查看/对比</button>
+</td>
+</tr>
+<!-- Row 7 -->
+<tr class="table-row-hover transition-colors">
+<td class="p-md font-semibold">天然气（旧版）</td>
+<td class="p-md">固定燃烧</td>
+<td class="p-md font-code-md">2.094</td>
+<td class="p-md">千克CO₂/立方米</td>
+<td class="p-md">发改委2012</td>
+<td class="p-md">2012</td>
+<td class="p-md">全国</td>
+<td class="p-md">
+<span class="inline-flex items-center px-sm py-xs rounded-full bg-slate-200 text-slate-600 text-[12px] font-bold">
+                                        历史版本
+                                    </span>
+</td>
+<td class="p-md">
+<button class="text-primary hover:underline font-bold">查看/对比</button>
+</td>
+</tr>
+<!-- Row 8 -->
+<tr class="table-row-hover transition-colors">
+<td class="p-md font-semibold">燃料油</td>
+<td class="p-md">固定燃烧</td>
+<td class="p-md font-code-md">3.022</td>
+<td class="p-md">千克CO₂/千克</td>
+<td class="p-md">生态环境部2021</td>
+<td class="p-md">2021</td>
+<td class="p-md">全国</td>
+<td class="p-md">
+<span class="inline-flex items-center px-sm py-xs rounded-full bg-slate-200 text-slate-600 text-[12px] font-bold">
+                                        已废弃
+                                    </span>
+</td>
+<td class="p-md">
+<button class="text-primary hover:underline font-bold">查看/对比</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="p-lg border-t border-outline-variant/30 flex justify-between items-center bg-surface-bright">
+<span class="text-on-surface-variant font-label-md text-label-md">共 156 条记录</span>
+<div class="flex items-center gap-xs">
+<button class="w-8 h-8 flex items-center justify-center rounded-lg border border-outline-variant text-on-surface-variant hover:bg-surface-container-low transition-all disabled:opacity-30" disabled="">
+<span class="material-symbols-outlined text-[20px]">chevron_left</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg bg-primary text-on-primary font-bold shadow-md">1</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-surface-container-low transition-all">2</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-surface-container-low transition-all">3</button>
+<span class="px-xs">...</span>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-surface-container-low transition-all">20</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg border border-outline-variant text-on-surface-variant hover:bg-surface-container-low transition-all">
+<span class="material-symbols-outlined text-[20px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<script>
+        // Micro-interactions
+        document.querySelectorAll('button, a').forEach(elem => {
+            elem.addEventListener('mousedown', () => {
+                elem.style.transform = 'scale(0.98)';
+            });
+            elem.addEventListener('mouseup', () => {
+                elem.style.transform = 'scale(1)';
+            });
+            elem.addEventListener('mouseleave', () => {
+                elem.style.transform = 'scale(1)';
+            });
+        });
+    </script>
+</body></html>

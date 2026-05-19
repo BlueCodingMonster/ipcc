@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed": "#341100",
+                        "inverse-primary": "#abc7ff",
+                        "on-tertiary-fixed-variant": "#793000",
+                        "on-tertiary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "tertiary-container": "#be5000",
+                        "on-surface-variant": "#414753",
+                        "error": "#ba1a1a",
+                        "surface-dim": "#d8dadd",
+                        "surface-container-low": "#f2f4f7",
+                        "on-primary": "#ffffff",
+                        "on-surface": "#191c1e",
+                        "surface-container": "#eceef1",
+                        "on-secondary-fixed-variant": "#2f4579",
+                        "tertiary": "#973e00",
+                        "on-background": "#191c1e",
+                        "error-container": "#ffdad6",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed": "#ffdbcb",
+                        "surface-container-high": "#e6e8eb",
+                        "primary": "#0057b3",
+                        "surface-container-highest": "#e0e3e6",
+                        "on-primary-fixed": "#001b3f",
+                        "on-primary-container": "#f7f7ff",
+                        "inverse-surface": "#2d3133",
+                        "surface": "#f7f9fc",
+                        "primary-fixed": "#d7e2ff",
+                        "on-secondary-container": "#394f84",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary": "#475d92",
+                        "outline": "#727785",
+                        "surface-variant": "#e0e3e6",
+                        "background": "#f7f9fc",
+                        "tertiary-fixed-dim": "#ffb692",
+                        "surface-tint": "#005cbc",
+                        "secondary-fixed": "#dae2ff",
+                        "on-secondary-fixed": "#001947",
+                        "secondary-fixed-dim": "#b1c5ff",
+                        "on-tertiary-container": "#fff6f3",
+                        "on-primary-fixed-variant": "#004590",
+                        "surface-bright": "#f7f9fc",
+                        "secondary-container": "#adc3ff",
+                        "on-secondary": "#ffffff",
+                        "outline-variant": "#c1c6d6",
+                        "inverse-on-surface": "#eff1f4",
+                        "primary-fixed-dim": "#abc7ff",
+                        "primary-container": "#0f6fde"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sm": "8px",
+                        "xs": "4px",
+                        "md": "16px",
+                        "xl": "48px",
+                        "lg": "24px",
+                        "base": "4px",
+                        "gutter": "24px",
+                        "container-max": "1440px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #f7f9fc; color: #191c1e; margin: 0; }
+        .material-symbols-outlined { font-size: 20px; vertical-align: middle; }
+        .scrollbar-hide::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+<body class="flex min-h-screen">
+<!-- Sidebar Navigation Shell -->
+<aside class="fixed left-0 top-0 h-full w-[280px] bg-secondary flex flex-col py-lg px-md z-50 border-r border-outline-variant/20">
+<div class="mb-xl px-md">
+<h1 class="font-headline-md text-headline-md font-bold text-on-secondary">EnergyCenter</h1>
+<p class="font-label-md text-label-md text-secondary-fixed-dim">企业管理中心</p>
+</div>
+<nav class="flex-1 space-y-xs overflow-y-auto scrollbar-hide">
+<a class="flex items-center gap-md text-secondary-fixed-dim hover:text-on-secondary p-md hover:bg-on-secondary-fixed-variant transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">仪表盘</span>
+</a>
+<a class="flex items-center gap-md text-secondary-fixed-dim hover:text-on-secondary p-md hover:bg-on-secondary-fixed-variant transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="bolt">bolt</span>
+<span class="font-label-md text-label-md">能耗监测</span>
+</a>
+<a class="flex items-center gap-md text-secondary-fixed-dim hover:text-on-secondary p-md hover:bg-on-secondary-fixed-variant transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="co2">co2</span>
+<span class="font-label-md text-label-md">碳排核算</span>
+</a>
+<!-- Active State for Asset Management -->
+<a class="flex items-center gap-md bg-primary-container text-on-primary-container font-bold rounded-lg p-md" href="#">
+<span class="material-symbols-outlined" data-icon="factory">factory</span>
+<span class="font-label-md text-label-md">资产管理</span>
+</a>
+<a class="flex items-center gap-md text-secondary-fixed-dim hover:text-on-secondary p-md hover:bg-on-secondary-fixed-variant transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-label-md text-label-md">报表分析</span>
+</a>
+<a class="flex items-center gap-md text-secondary-fixed-dim hover:text-on-secondary p-md hover:bg-on-secondary-fixed-variant transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md">系统设置</span>
+</a>
+</nav>
+<button class="mt-xl w-full bg-primary-container text-on-primary-container font-label-md text-label-md py-md rounded-lg active:opacity-90 transition-all">
+            生成报告
+        </button>
+<div class="mt-xl pt-lg border-t border-outline-variant/20 space-y-xs">
+<a class="flex items-center gap-md text-secondary-fixed-dim hover:text-on-secondary p-md" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="font-label-md text-label-md">帮助中心</span>
+</a>
+<a class="flex items-center gap-md text-secondary-fixed-dim hover:text-on-secondary p-md" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-label-md text-label-md">注销登录</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Cluster -->
+<main class="ml-[280px] flex-1 flex flex-col h-screen overflow-hidden">
+<!-- Top Navigation Bar -->
+<header class="h-16 bg-surface-container-lowest border-b border-surface-container-highest flex justify-between items-center px-lg">
+<div class="flex items-center gap-lg">
+<h2 class="font-headline-md text-headline-md font-bold text-primary">碳资产管理系统</h2>
+<div class="h-8 w-px bg-outline-variant"></div>
+<nav class="flex gap-lg">
+<a class="font-label-md text-label-md text-primary font-bold border-b-2 border-primary pb-1" href="#">概览</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary" href="#">实时</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary" href="#">历史记录</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary" href="#">目标管理</a>
+</nav>
+</div>
+<div class="flex items-center gap-md">
+<button class="flex items-center gap-xs font-label-md text-label-md bg-primary text-white px-md py-sm rounded-lg">
+<span class="material-symbols-outlined">add</span>新增指标
+                </button>
+<div class="flex items-center gap-sm">
+<button class="p-sm text-on-surface-variant hover:bg-surface-container-low rounded-full transition-all">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-sm text-on-surface-variant hover:bg-surface-container-low rounded-full transition-all">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Page Content: Organization Management -->
+<div class="flex-1 flex overflow-hidden">
+<!-- Left Sidebar: Organization Tree (360px) -->
+<aside class="w-[360px] bg-surface-container-lowest border-r border-outline-variant/20 flex flex-col">
+<div class="p-lg">
+<div class="flex justify-between items-center mb-md">
+<h3 class="font-headline-md text-headline-md text-on-surface">组织架构</h3>
+<button class="text-primary hover:bg-primary-fixed p-xs rounded-lg transition-all" title="添加组织">
+<span class="material-symbols-outlined">add_box</span>
+</button>
+</div>
+<div class="relative mb-lg">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-outline">search</span>
+<input class="w-full pl-10 pr-md py-sm bg-surface-container-low border border-outline-variant rounded-lg text-body-sm focus:ring-2 focus:ring-primary/20 outline-none" placeholder="搜索组织或部门..." type="text"/>
+</div>
+<!-- Tree Structure -->
+<div class="flex-1 overflow-y-auto space-y-sm">
+<!-- Root Level -->
+<div class="flex items-center gap-sm p-sm bg-primary-fixed text-on-primary-fixed rounded-lg cursor-pointer font-bold">
+<span class="material-symbols-outlined">expand_more</span>
+<span class="material-symbols-outlined" data-icon="business">business</span>
+<span class="font-body-md text-body-md">XX制造集团</span>
+</div>
+<!-- Sub-node: Level 1 -->
+<div class="ml-lg space-y-xs">
+<div class="flex items-center gap-sm p-sm text-on-surface-variant hover:bg-surface-container-low rounded-lg cursor-pointer transition-colors">
+<span class="material-symbols-outlined">expand_more</span>
+<span class="material-symbols-outlined" data-icon="factory">factory</span>
+<span class="font-body-md text-body-md">华东工厂</span>
+</div>
+<!-- Sub-sub-nodes -->
+<div class="ml-xl space-y-xs">
+<div class="flex items-center gap-sm p-sm text-on-surface-variant hover:bg-surface-container-low rounded-lg cursor-pointer transition-colors">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-body-sm text-body-sm">生产一车间</span>
+</div>
+<div class="flex items-center gap-sm p-sm text-on-surface-variant hover:bg-surface-container-low rounded-lg cursor-pointer transition-colors">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-body-sm text-body-sm">生产二车间</span>
+</div>
+<div class="flex items-center gap-sm p-sm text-on-surface-variant hover:bg-surface-container-low rounded-lg cursor-pointer transition-colors">
+<span class="material-symbols-outlined" data-icon="build">build</span>
+<span class="font-body-sm text-body-sm">动力中心</span>
+</div>
+</div>
+</div>
+<!-- Sub-node: Level 1 -->
+<div class="ml-lg space-y-xs">
+<div class="flex items-center gap-sm p-sm text-on-surface-variant hover:bg-surface-container-low rounded-lg cursor-pointer transition-colors">
+<span class="material-symbols-outlined">expand_more</span>
+<span class="material-symbols-outlined" data-icon="business">business</span>
+<span class="font-body-md text-body-md">总部园区</span>
+</div>
+<div class="ml-xl space-y-xs">
+<div class="flex items-center gap-sm p-sm text-on-surface-variant hover:bg-surface-container-low rounded-lg cursor-pointer transition-colors">
+<span class="material-symbols-outlined">corporate_fare</span>
+<span class="font-body-sm text-body-sm">行政楼</span>
+</div>
+<div class="flex items-center gap-sm p-sm text-on-surface-variant hover:bg-surface-container-low rounded-lg cursor-pointer transition-colors">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-body-sm text-body-sm">仓储中心</span>
+</div>
+</div>
+</div>
+<!-- Sub-node: Level 1 -->
+<div class="ml-lg">
+<div class="flex items-center gap-sm p-sm text-on-surface-variant hover:bg-surface-container-low rounded-lg cursor-pointer transition-colors">
+<span class="material-symbols-outlined">chevron_right</span>
+<span class="material-symbols-outlined" data-icon="factory">factory</span>
+<span class="font-body-md text-body-md">华南工厂</span>
+</div>
+</div>
+</div>
+</div>
+</aside>
+<!-- Right Content Area -->
+<section class="flex-1 overflow-y-auto p-lg space-y-lg">
+<!-- Section 1: Organization Details -->
+<div class="bg-surface-container-lowest border border-outline-variant/20 rounded-lg p-lg shadow-sm">
+<div class="flex justify-between items-start mb-xl">
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 bg-primary rounded-lg flex items-center justify-center text-white">
+<span class="material-symbols-outlined !text-[32px]">business</span>
+</div>
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface">XX制造集团</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">集团总部 · 统一管理</p>
+</div>
+</div>
+<div class="flex gap-sm">
+<button class="px-md py-sm border border-outline text-on-surface-variant font-label-md text-label-md rounded-lg hover:bg-surface-container-low transition-all">编辑信息</button>
+<button class="px-md py-sm border border-primary text-primary font-label-md text-label-md rounded-lg hover:bg-primary-fixed transition-all">添加子组织</button>
+<button class="px-md py-sm bg-primary text-white font-label-md text-label-md rounded-lg active:opacity-90 transition-all">设置能耗目标</button>
+</div>
+</div>
+<!-- Details Grid -->
+<div class="grid grid-cols-4 gap-lg mb-lg border-b border-surface-container-highest pb-lg">
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant mb-1">组织类型</p>
+<p class="font-body-md text-body-md font-semibold">企业（集团级）</p>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant mb-1">统一社会信用代码</p>
+<p class="font-body-md text-body-md font-semibold">91XXXXXXXXXX</p>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant mb-1">成立时间</p>
+<p class="font-body-md text-body-md font-semibold">2003年</p>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant mb-1">所在地区</p>
+<p class="font-body-md text-body-md font-semibold">浙江省杭州市</p>
+</div>
+</div>
+<!-- Contact & Energy Info Row -->
+<div class="grid grid-cols-2 gap-xl">
+<div class="space-y-md">
+<h4 class="font-label-md text-label-md text-primary uppercase tracking-wider">联系信息</h4>
+<div class="flex gap-xl">
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant">法定代表人</p>
+<p class="font-body-md text-body-md">张三</p>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant">联系电话</p>
+<p class="font-body-md text-body-md">0571-8888XXXX</p>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant">电子邮箱</p>
+<p class="font-body-md text-body-md text-primary">admin@xx-group.com</p>
+</div>
+</div>
+</div>
+<div class="space-y-md">
+<h4 class="font-label-md text-label-md text-primary uppercase tracking-wider">年度目标 (2024)</h4>
+<div class="flex gap-xl items-center">
+<div class="flex flex-col">
+<p class="font-label-md text-label-md text-on-surface-variant">年度电力目标</p>
+<div class="flex items-baseline gap-xs">
+<span class="font-headline-md text-headline-md text-on-surface">3,200</span>
+<span class="text-body-sm text-on-surface-variant">万kWh</span>
+</div>
+</div>
+<div class="w-px h-10 bg-outline-variant"></div>
+<div class="flex flex-col">
+<p class="font-label-md text-label-md text-on-surface-variant">碳排放目标</p>
+<div class="flex items-baseline gap-xs">
+<span class="font-headline-md text-headline-md text-on-surface">1.6</span>
+<span class="text-body-sm text-on-surface-variant">万tCO₂</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Section 2: Sub-organizations List -->
+<div class="bg-surface-container-lowest border border-outline-variant/20 rounded-lg shadow-sm overflow-hidden">
+<div class="p-lg border-b border-surface-container-highest flex justify-between items-center">
+<h3 class="font-headline-md text-headline-md text-on-surface">下属组织列表</h3>
+<div class="flex gap-sm">
+<button class="p-sm text-on-surface-variant hover:bg-surface-container-low rounded-lg transition-all" title="筛选">
+<span class="material-symbols-outlined">filter_list</span>
+</button>
+<button class="p-sm text-on-surface-variant hover:bg-surface-container-low rounded-lg transition-all" title="下载">
+<span class="material-symbols-outlined">download</span>
+</button>
+</div>
+</div>
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container-low">
+<tr>
+<th class="px-lg py-md font-label-md text-label-md text-on-surface-variant">名称</th>
+<th class="px-lg py-md font-label-md text-label-md text-on-surface-variant">级别</th>
+<th class="px-lg py-md font-label-md text-label-md text-on-surface-variant">计量点数</th>
+<th class="px-lg py-md font-label-md text-label-md text-on-surface-variant">设备数</th>
+<th class="px-lg py-md font-label-md text-label-md text-on-surface-variant">本月能耗 (tce)</th>
+<th class="px-lg py-md font-label-md text-label-md text-on-surface-variant text-right">操作</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container-highest">
+<tr class="hover:bg-surface-container transition-colors group">
+<td class="px-lg py-md flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary" data-icon="factory">factory</span>
+<span class="font-body-md text-body-md font-semibold">华东工厂</span>
+</td>
+<td class="px-lg py-md">
+<span class="px-sm py-xs bg-secondary-container text-on-secondary-container rounded text-[12px] font-bold">二级单位</span>
+</td>
+<td class="px-lg py-md font-body-md text-body-md">142</td>
+<td class="px-lg py-md font-body-md text-body-md">86</td>
+<td class="px-lg py-md">
+<div class="flex items-center gap-sm">
+<span class="font-body-md text-body-md font-bold">1,240</span>
+<span class="material-symbols-outlined text-error !text-[14px]">trending_up</span>
+</div>
+</td>
+<td class="px-lg py-md text-right">
+<button class="text-primary font-label-md text-label-md hover:underline">详情</button>
+<span class="mx-xs text-outline">|</span>
+<button class="text-on-surface-variant font-label-md text-label-md hover:text-primary">更多</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container transition-colors group">
+<td class="px-lg py-md flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary" data-icon="business">business</span>
+<span class="font-body-md text-body-md font-semibold">总部园区</span>
+</td>
+<td class="px-lg py-md">
+<span class="px-sm py-xs bg-secondary-container text-on-secondary-container rounded text-[12px] font-bold">二级单位</span>
+</td>
+<td class="px-lg py-md font-body-md text-body-md">56</td>
+<td class="px-lg py-md font-body-md text-body-md">24</td>
+<td class="px-lg py-md">
+<div class="flex items-center gap-sm">
+<span class="font-body-md text-body-md font-bold">420</span>
+<span class="material-symbols-outlined text-on-secondary-fixed-variant !text-[14px]">trending_flat</span>
+</div>
+</td>
+<td class="px-lg py-md text-right">
+<button class="text-primary font-label-md text-label-md hover:underline">详情</button>
+<span class="mx-xs text-outline">|</span>
+<button class="text-on-surface-variant font-label-md text-label-md hover:text-primary">更多</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container transition-colors group">
+<td class="px-lg py-md flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary" data-icon="factory">factory</span>
+<span class="font-body-md text-body-md font-semibold">华南工厂</span>
+</td>
+<td class="px-lg py-md">
+<span class="px-sm py-xs bg-secondary-container text-on-secondary-container rounded text-[12px] font-bold">二级单位</span>
+</td>
+<td class="px-lg py-md font-body-md text-body-md">98</td>
+<td class="px-lg py-md font-body-md text-body-md">52</td>
+<td class="px-lg py-md">
+<div class="flex items-center gap-sm">
+<span class="font-body-md text-body-md font-bold">890</span>
+<span class="material-symbols-outlined text-tertiary !text-[14px]">trending_down</span>
+</div>
+</td>
+<td class="px-lg py-md text-right">
+<button class="text-primary font-label-md text-label-md hover:underline">详情</button>
+<span class="mx-xs text-outline">|</span>
+<button class="text-on-surface-variant font-label-md text-label-md hover:text-primary">更多</button>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="p-md bg-surface-container-low flex justify-between items-center px-lg">
+<span class="text-body-sm text-on-surface-variant">显示 1 到 3 项，共 3 项</span>
+<div class="flex gap-xs">
+<button class="p-xs border border-outline-variant rounded hover:bg-surface-container transition-all">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center bg-primary text-white rounded text-label-md">1</button>
+<button class="p-xs border border-outline-variant rounded hover:bg-surface-container transition-all">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Footer Visual -->
+<div class="grid grid-cols-3 gap-lg">
+<div class="bg-surface-container-lowest border border-outline-variant/20 rounded-lg p-lg h-48 flex flex-col justify-center items-center gap-md">
+<span class="material-symbols-outlined !text-[48px] text-outline-variant">account_tree</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant text-center">组织层级关系图预览<br/>点击以全屏查看</p>
+</div>
+<div class="col-span-2 relative h-48 rounded-lg overflow-hidden border border-outline-variant/20">
+<img alt="未来派环保工厂综合体的数字插图" class="w-full h-full object-cover grayscale-[0.5] opacity-80" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBMZyIF9T76kEFX6Oz-48MahcxeBphKc08tDL1UJGE1otqBGK06WJ-kG5e5B85qm5CQk58N81J-3ZTNkzuDLcxddiXnoh7GvOaRtq3b1bbpjTGJTey1G4ntlO22VryiKVAPy4vqqfQ8LX-fyGpHoeSnZ836OcaJg7dHl5Ttul6xjIiTtfOL1AdRXLfMDEHF9hMBd7hgEGr3ilyTOq7EttWtKyYQn5h6vVvcI6MbkVJbsYArsmAWEyc3XZk8CE-sAmczpSgTvVHF5Uxf"/>
+<div class="absolute inset-0 bg-gradient-to-r from-surface-container-lowest to-transparent flex items-center px-lg">
+<div class="max-w-xs">
+<h4 class="font-headline-md text-headline-md text-primary mb-2">零碳工厂规划</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">当前集团 20% 的下属工厂已完成零碳转型认证，华东工厂正在评估中。</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+</body></html>

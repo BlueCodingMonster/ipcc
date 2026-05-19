@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>能源配置 - 企业能碳管理中心</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container": "#eceef1",
+                        "on-tertiary": "#ffffff",
+                        "secondary-fixed": "#dae2ff",
+                        "on-primary": "#ffffff",
+                        "surface-variant": "#e0e3e6",
+                        "surface-container-low": "#f2f4f7",
+                        "surface": "#f7f9fc",
+                        "surface-tint": "#005cbc",
+                        "error": "#ba1a1a",
+                        "on-secondary-fixed-variant": "#2f4579",
+                        "inverse-primary": "#abc7ff",
+                        "surface-container-highest": "#e0e3e6",
+                        "secondary-fixed-dim": "#b1c5ff",
+                        "primary-fixed-dim": "#abc7ff",
+                        "primary": "#0057b3",
+                        "error-container": "#ffdad6",
+                        "tertiary-container": "#be5000",
+                        "inverse-surface": "#2d3133",
+                        "background": "#f7f9fc",
+                        "surface-dim": "#d8dadd",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-fixed": "#341100",
+                        "on-error": "#ffffff",
+                        "on-primary-fixed": "#001b3f",
+                        "primary-fixed": "#d7e2ff",
+                        "surface-container-lowest": "#ffffff",
+                        "outline-variant": "#c1c6d6",
+                        "surface-bright": "#f7f9fc",
+                        "secondary": "#475d92",
+                        "on-background": "#191c1e",
+                        "secondary-container": "#adc3ff",
+                        "on-tertiary-fixed-variant": "#793000",
+                        "on-primary-fixed-variant": "#004590",
+                        "tertiary-fixed-dim": "#ffb692",
+                        "on-surface": "#191c1e",
+                        "tertiary-fixed": "#ffdbcb",
+                        "on-secondary-fixed": "#001947",
+                        "inverse-on-surface": "#eff1f4",
+                        "outline": "#727785",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-container": "#fff6f3",
+                        "on-surface-variant": "#414753",
+                        "on-primary-container": "#f7f7ff",
+                        "tertiary": "#973e00",
+                        "surface-container-high": "#e6e8eb",
+                        "on-secondary-container": "#394f84",
+                        "primary-container": "#0f6fde"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "container-max": "1440px",
+                        "gutter": "24px",
+                        "xl": "48px",
+                        "sm": "8px",
+                        "base": "4px",
+                        "md": "16px",
+                        "lg": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-md": ["Inter"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .sidebar-active { background-color: #0f6fde !important; color: #f7f7ff !important; font-weight: 700; border-radius: 0.5rem; }
+    </style>
+</head>
+<body class="bg-background text-on-background flex min-h-screen">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full w-[280px] bg-secondary flex flex-col py-lg px-md border-r border-outline-variant z-50">
+<div class="mb-xl px-sm">
+<h1 class="font-headline-md text-headline-md font-bold text-on-tertiary-container flex items-center gap-2">
+<span class="material-symbols-outlined text-3xl">bolt</span>
+<span>能碳管理中心</span>
+</h1>
+<p class="text-secondary-fixed opacity-70 text-sm mt-1">XX集团总部</p>
+</div>
+<nav class="flex-1 space-y-sm overflow-y-auto">
+<div class="space-y-1">
+<a class="flex items-center gap-3 px-md py-sm text-secondary-fixed opacity-80 hover:bg-secondary-fixed-dim/20 transition-all cursor-pointer rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="bolt">bolt</span>
+<span class="font-label-md text-label-md">Energy Management</span>
+</a>
+<a class="flex items-center gap-3 px-md py-sm text-secondary-fixed opacity-80 hover:bg-secondary-fixed-dim/20 transition-all cursor-pointer rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="co2">co2</span>
+<span class="font-label-md text-label-md">Carbon Management</span>
+</a>
+<a class="flex items-center gap-3 px-md py-sm text-secondary-fixed opacity-80 hover:bg-secondary-fixed-dim/20 transition-all cursor-pointer rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="notifications_active">notifications_active</span>
+<span class="font-label-md text-label-md">Alert Center</span>
+</a>
+<div class="pt-4 pb-2">
+<p class="px-md text-[10px] uppercase tracking-widest text-secondary-fixed opacity-50 font-bold">System Configuration</p>
+</div>
+<div class="space-y-1">
+<div class="flex items-center justify-between px-md py-sm text-on-primary-container bg-primary-container/20 rounded-lg">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md">System Management</span>
+</div>
+<span class="material-symbols-outlined text-sm">expand_more</span>
+</div>
+<div class="pl-12 space-y-1 mt-1">
+<a class="block px-md py-sm text-on-primary-container bg-primary-container rounded-lg font-bold text-sm" href="#">能源配置</a>
+<a class="block px-md py-sm text-secondary-fixed opacity-80 hover:text-white transition-colors text-sm" href="#">组织架构</a>
+<a class="block px-md py-sm text-secondary-fixed opacity-80 hover:text-white transition-colors text-sm" href="#">权限设置</a>
+</div>
+</div>
+</div>
+</nav>
+<div class="mt-auto border-t border-outline-variant/30 pt-lg space-y-sm px-sm">
+<button class="w-full flex items-center gap-3 px-md py-sm text-secondary-fixed opacity-80 hover:bg-secondary-fixed-dim/20 transition-all cursor-pointer rounded-lg">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="font-label-md text-label-md">Support</span>
+</button>
+<button class="w-full flex items-center gap-3 px-md py-sm text-error opacity-80 hover:bg-error-container/20 transition-all cursor-pointer rounded-lg">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-label-md text-label-md">Sign Out</span>
+</button>
+</div>
+</aside>
+<!-- Content Area -->
+<main class="ml-[280px] flex-1 flex flex-col min-h-screen">
+<!-- TopNavBar -->
+<header class="h-16 bg-surface-container-lowest border-b border-outline-variant flex justify-between items-center px-lg sticky top-0 z-40">
+<div class="flex items-center gap-md">
+<span class="font-headline-md text-headline-md font-black text-primary">Carbon Management Center</span>
+</div>
+<div class="flex items-center gap-lg">
+<nav class="hidden md:flex items-center gap-lg mr-lg">
+<a class="text-on-surface-variant hover:text-primary transition-colors font-medium" href="#">Dashboard</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-medium" href="#">Analytics</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-medium" href="#">Reports</a>
+<a class="text-primary border-b-2 border-primary pb-1 font-bold" href="#">Compliance</a>
+</nav>
+<div class="relative w-64">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-xl">search</span>
+<input class="w-full pl-10 pr-4 py-1.5 bg-surface-container rounded-full border-none focus:ring-2 focus:ring-primary text-sm" placeholder="Search systems..." type="text"/>
+</div>
+<div class="flex items-center gap-md">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-all">notifications</button>
+<div class="flex items-center gap-2 cursor-pointer group">
+<img alt="User" class="w-8 h-8 rounded-full object-cover border-2 border-outline-variant group-hover:border-primary transition-all" data-alt="Professional headshot of a corporate energy manager in a modern office environment. The person has a confident and analytical expression, representing reliability and high-level decision-making. The background is a clean, bright, high-tech workspace with soft bokeh lighting and subtle blue accents consistent with an enterprise tech brand." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB69vZ4DkGEFtAaRuShd6HLZqdXQNlo2im5_faQqHz5XxDPjnGzl_GovFo2GZpLdsS6JXOAiKBcH9goTaE7xoSo2ZZ5yZLT_gLnTV3GM65w0EWkE__0uBQYC4_UJR8caNbu6ZU219ZqIorKoPnKn7bp3floN2d3I01Q8yxvidlh3l34kVFZn-g_bVS23sXpZVT4HnrEYArdf1py2nzLgKgjnttAz0_480jBWmJIhYQGjXH8O9NnV4oeoyvGvkqECePF05TK4lSmPAvC"/>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-all">account_circle</span>
+</div>
+</div>
+</div>
+</header>
+<div class="p-lg max-w-[1440px] w-full mx-auto space-y-lg">
+<!-- Breadcrumbs & Header -->
+<section class="space-y-sm">
+<nav class="flex items-center gap-2 text-sm text-outline">
+<a class="hover:text-primary" href="#">首页</a>
+<span>/</span>
+<a class="hover:text-primary" href="#">系统管理</a>
+<span>/</span>
+<span class="text-on-surface font-medium">能源配置</span>
+</nav>
+<div class="flex justify-between items-end">
+<h2 class="font-headline-lg text-headline-lg text-on-background">能源配置</h2>
+</div>
+</section>
+<!-- Tabs -->
+<div class="flex border-b border-outline-variant gap-lg">
+<button class="pb-md border-b-2 border-primary text-primary font-bold px-sm">能源品类配置</button>
+<button class="pb-md border-b-2 border-transparent text-outline hover:text-on-surface-variant transition-colors px-sm">计量点台账</button>
+</div>
+<!-- Tab Content: 能源品类配置 -->
+<section class="space-y-md">
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-6 bg-primary rounded-full"></span>
+<h3 class="font-headline-md text-headline-md text-on-surface">能源品类配置</h3>
+</div>
+<button class="bg-primary hover:bg-primary/90 text-white px-lg py-2 rounded-lg flex items-center gap-2 font-medium transition-all active:scale-95">
+<span class="material-symbols-outlined text-lg">add</span>
+                        新增品类
+                    </button>
+</div>
+<!-- Bento Grid for Categories -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-lg">
+<!-- Electricity Card -->
+<div class="bg-surface-container-lowest border border-outline-variant p-lg rounded-xl hover:shadow-md transition-shadow group">
+<div class="flex justify-between items-start mb-md">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 bg-primary-container/10 rounded-lg flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl">bolt</span>
+</div>
+<div>
+<h4 class="font-bold text-lg">电力</h4>
+<span class="px-2 py-0.5 bg-green-100 text-green-700 text-xs rounded-full flex items-center gap-1">
+<span class="w-1.5 h-1.5 bg-green-500 rounded-full"></span> 启用
+                                    </span>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="p-2 hover:bg-surface-container rounded-lg text-outline hover:text-primary transition-colors"><span class="material-symbols-outlined text-xl">edit</span></button>
+</div>
+</div>
+<div class="space-y-3 mb-md">
+<div class="flex justify-between text-sm">
+<span class="text-outline">计量单位</span>
+<span class="font-medium">kWh</span>
+</div>
+<div class="flex justify-between text-sm">
+<span class="text-outline">折标系数</span>
+<span class="font-medium">0.1229 吨标准煤/百kWh</span>
+</div>
+<div class="flex justify-between text-sm">
+<span class="text-outline">碳核算</span>
+<span class="px-2 bg-blue-50 text-blue-600 rounded text-xs font-bold">支持</span>
+</div>
+</div>
+<button class="w-full py-2 border border-outline-variant hover:border-primary hover:text-primary transition-colors rounded-lg text-sm font-medium">
+                            管理计量点
+                        </button>
+</div>
+<!-- Natural Gas Card -->
+<div class="bg-surface-container-lowest border border-outline-variant p-lg rounded-xl hover:shadow-md transition-shadow group">
+<div class="flex justify-between items-start mb-md">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center text-orange-600 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl">local_fire_department</span>
+</div>
+<div>
+<h4 class="font-bold text-lg">天然气</h4>
+<span class="px-2 py-0.5 bg-green-100 text-green-700 text-xs rounded-full flex items-center gap-1">
+<span class="w-1.5 h-1.5 bg-green-500 rounded-full"></span> 启用
+                                    </span>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="p-2 hover:bg-surface-container rounded-lg text-outline hover:text-primary transition-colors"><span class="material-symbols-outlined text-xl">edit</span></button>
+</div>
+</div>
+<div class="space-y-3 mb-md">
+<div class="flex justify-between text-sm">
+<span class="text-outline">计量单位</span>
+<span class="font-medium">m³</span>
+</div>
+<div class="flex justify-between text-sm">
+<span class="text-outline">折标系数</span>
+<span class="font-medium">1.2143 kg标准煤/m³</span>
+</div>
+<div class="flex justify-between text-sm">
+<span class="text-outline">碳核算</span>
+<span class="px-2 bg-blue-50 text-blue-600 rounded text-xs font-bold">支持</span>
+</div>
+</div>
+<button class="w-full py-2 border border-outline-variant hover:border-primary hover:text-primary transition-colors rounded-lg text-sm font-medium">
+                            管理计量点
+                        </button>
+</div>
+<!-- Water Card -->
+<div class="bg-surface-container-lowest border border-outline-variant p-lg rounded-xl hover:shadow-md transition-shadow group">
+<div class="flex justify-between items-start mb-md">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 bg-cyan-100 rounded-lg flex items-center justify-center text-cyan-600 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl">opacity</span>
+</div>
+<div>
+<h4 class="font-bold text-lg">水</h4>
+<span class="px-2 py-0.5 bg-green-100 text-green-700 text-xs rounded-full flex items-center gap-1">
+<span class="w-1.5 h-1.5 bg-green-500 rounded-full"></span> 启用
+                                    </span>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="p-2 hover:bg-surface-container rounded-lg text-outline hover:text-primary transition-colors"><span class="material-symbols-outlined text-xl">edit</span></button>
+</div>
+</div>
+<div class="space-y-3 mb-md">
+<div class="flex justify-between text-sm">
+<span class="text-outline">计量单位</span>
+<span class="font-medium">m³/吨</span>
+</div>
+<div class="flex justify-between text-sm">
+<span class="text-outline">折标系数</span>
+<span class="font-medium text-outline-variant">--</span>
+</div>
+<div class="flex justify-between text-sm">
+<span class="text-outline">碳核算</span>
+<span class="px-2 bg-surface-container text-outline rounded text-xs font-bold">不涉及</span>
+</div>
+</div>
+<button class="w-full py-2 border border-outline-variant hover:border-primary hover:text-primary transition-colors rounded-lg text-sm font-medium">
+                            管理计量点
+                        </button>
+</div>
+<!-- Steam Card -->
+<div class="bg-surface-container-lowest border border-outline-variant p-lg rounded-xl hover:shadow-md transition-shadow group">
+<div class="flex justify-between items-start mb-md">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center text-purple-600 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl">air</span>
+</div>
+<div>
+<h4 class="font-bold text-lg">蒸汽</h4>
+<span class="px-2 py-0.5 bg-green-100 text-green-700 text-xs rounded-full flex items-center gap-1">
+<span class="w-1.5 h-1.5 bg-green-500 rounded-full"></span> 启用
+                                    </span>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="p-2 hover:bg-surface-container rounded-lg text-outline hover:text-primary transition-colors"><span class="material-symbols-outlined text-xl">edit</span></button>
+</div>
+</div>
+<div class="space-y-3 mb-md">
+<div class="flex justify-between text-sm">
+<span class="text-outline">计量单位</span>
+<span class="font-medium">吨(t)</span>
+</div>
+<div class="flex justify-between text-sm">
+<span class="text-outline">折标系数</span>
+<span class="font-medium">0.1286 吨标准煤/吨</span>
+</div>
+<div class="flex justify-between text-sm">
+<span class="text-outline">碳核算</span>
+<span class="px-2 bg-blue-50 text-blue-600 rounded text-xs font-bold">支持</span>
+</div>
+</div>
+<button class="w-full py-2 border border-outline-variant hover:border-primary hover:text-primary transition-colors rounded-lg text-sm font-medium">
+                            管理计量点
+                        </button>
+</div>
+<!-- Coal Card (Disabled) -->
+<div class="bg-surface-container-low/50 border border-outline-variant border-dashed p-lg rounded-xl grayscale group">
+<div class="flex justify-between items-start mb-md">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 bg-surface-container rounded-lg flex items-center justify-center text-outline group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl">landscape</span>
+</div>
+<div>
+<h4 class="font-bold text-lg">煤炭</h4>
+<span class="px-2 py-0.5 bg-surface-container-highest text-outline text-xs rounded-full flex items-center gap-1">
+<span class="w-1.5 h-1.5 bg-outline rounded-full"></span> 停用
+                                    </span>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="p-2 hover:bg-surface-container rounded-lg text-outline hover:text-primary transition-colors"><span class="material-symbols-outlined text-xl">edit</span></button>
+</div>
+</div>
+<div class="space-y-3 mb-md opacity-60">
+<div class="flex justify-between text-sm">
+<span class="text-outline">计量单位</span>
+<span class="font-medium">吨(t)</span>
+</div>
+<div class="flex justify-between text-sm">
+<span class="text-outline">折标系数</span>
+<span class="font-medium">0.7143 kg标准煤/kg</span>
+</div>
+<div class="flex justify-between text-sm">
+<span class="text-outline">碳核算</span>
+<span class="px-2 bg-blue-50 text-blue-600 rounded text-xs font-bold">支持</span>
+</div>
+</div>
+<button class="w-full py-2 bg-primary/10 text-primary hover:bg-primary hover:text-white transition-all rounded-lg text-sm font-bold">
+                            启用品类
+                        </button>
+</div>
+<!-- Diesel Card -->
+<div class="bg-surface-container-lowest border border-outline-variant p-lg rounded-xl hover:shadow-md transition-shadow group">
+<div class="flex justify-between items-start mb-md">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 bg-amber-100 rounded-lg flex items-center justify-center text-amber-700 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl">ev_station</span>
+</div>
+<div>
+<h4 class="font-bold text-lg">柴油</h4>
+<span class="px-2 py-0.5 bg-green-100 text-green-700 text-xs rounded-full flex items-center gap-1">
+<span class="w-1.5 h-1.5 bg-green-500 rounded-full"></span> 启用
+                                    </span>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="p-2 hover:bg-surface-container rounded-lg text-outline hover:text-primary transition-colors"><span class="material-symbols-outlined text-xl">edit</span></button>
+</div>
+</div>
+<div class="space-y-3 mb-md">
+<div class="flex justify-between text-sm">
+<span class="text-outline">计量单位</span>
+<span class="font-medium">升(L)</span>
+</div>
+<div class="flex justify-between text-sm">
+<span class="text-outline">折标系数</span>
+<span class="font-medium">1.4571 kg标准煤/kg</span>
+</div>
+<div class="flex justify-between text-sm">
+<span class="text-outline">碳核算</span>
+<span class="px-2 bg-blue-50 text-blue-600 rounded text-xs font-bold">支持</span>
+</div>
+</div>
+<button class="w-full py-2 border border-outline-variant hover:border-primary hover:text-primary transition-colors rounded-lg text-sm font-medium">
+                            管理计量点
+                        </button>
+</div>
+</div>
+</section>
+<!-- Bottom Section: 计量点台账 -->
+<section class="space-y-md bg-surface-container-lowest border border-outline-variant rounded-xl p-lg">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-md">
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-6 bg-secondary rounded-full"></span>
+<h3 class="font-headline-md text-headline-md text-on-surface">计量点台账（共42个）</h3>
+</div>
+<div class="flex flex-wrap items-center gap-sm">
+<div class="relative w-48">
+<input class="w-full pl-3 pr-8 py-2 bg-surface-container-low border border-outline-variant rounded-lg text-sm focus:ring-1 focus:ring-primary focus:border-primary" placeholder="计量点名称/编号" type="text"/>
+<span class="material-symbols-outlined absolute right-2 top-1/2 -translate-y-1/2 text-outline text-lg">search</span>
+</div>
+<select class="bg-surface-container-low border border-outline-variant rounded-lg text-sm px-3 py-2 focus:ring-1 focus:ring-primary focus:border-primary">
+<option>所有组织</option>
+<option>华东工厂</option>
+<option>动力中心</option>
+</select>
+<select class="bg-surface-container-low border border-outline-variant rounded-lg text-sm px-3 py-2 focus:ring-1 focus:ring-primary focus:border-primary">
+<option>能源品类</option>
+<option>电力</option>
+<option>天然气</option>
+</select>
+<button class="bg-primary text-white px-md py-2 rounded-lg flex items-center gap-2 text-sm font-medium hover:bg-primary/90 transition-all shadow-sm">
+<span class="material-symbols-outlined text-lg">add</span>
+                            新增计量点
+                        </button>
+</div>
+</div>
+<div class="overflow-x-auto rounded-lg border border-outline-variant">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container text-on-surface-variant text-sm font-bold">
+<th class="px-md py-3">计量点编号</th>
+<th class="px-md py-3">计量点名称</th>
+<th class="px-md py-3">所属组织</th>
+<th class="px-md py-3">能源品类</th>
+<th class="px-md py-3">计量设备</th>
+<th class="px-md py-3">安装位置</th>
+<th class="px-md py-3">采集方式</th>
+<th class="px-md py-3">当前状态</th>
+<th class="px-md py-3 text-right">操作</th>
+</tr>
+</thead>
+<tbody class="text-sm divide-y divide-outline-variant">
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-md py-4 font-mono font-medium text-primary">MP-001</td>
+<td class="px-md py-4 font-bold">1号总配电柜</td>
+<td class="px-md py-4">华东工厂</td>
+<td class="px-md py-4 flex items-center gap-2"><span class="material-symbols-outlined text-primary text-base">bolt</span>电力</td>
+<td class="px-md py-4">智能电表DTZ878</td>
+<td class="px-md py-4 text-outline">变配电室</td>
+<td class="px-md py-4"><span class="px-2 py-0.5 bg-blue-100 text-blue-700 text-xs rounded">自动采集</span></td>
+<td class="px-md py-4"><span class="text-green-600 flex items-center gap-1 font-medium"><span class="w-1.5 h-1.5 bg-green-500 rounded-full"></span>正常</span></td>
+<td class="px-md py-4 text-right space-x-2">
+<button class="text-primary hover:underline font-medium">编辑</button>
+<button class="text-primary hover:underline font-medium">详情</button>
+<button class="text-error hover:underline font-medium">停用</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-md py-4 font-mono font-medium text-primary">MP-002</td>
+<td class="px-md py-4 font-bold">天然气主阀门</td>
+<td class="px-md py-4">动力中心</td>
+<td class="px-md py-4 flex items-center gap-2"><span class="material-symbols-outlined text-orange-600 text-base">local_fire_department</span>天然气</td>
+<td class="px-md py-4">智能气表RZ</td>
+<td class="px-md py-4 text-outline">动力中心入口</td>
+<td class="px-md py-4"><span class="px-2 py-0.5 bg-blue-100 text-blue-700 text-xs rounded">自动采集</span></td>
+<td class="px-md py-4"><span class="text-green-600 flex items-center gap-1 font-medium"><span class="w-1.5 h-1.5 bg-green-500 rounded-full"></span>正常</span></td>
+<td class="px-md py-4 text-right space-x-2">
+<button class="text-primary hover:underline font-medium">编辑</button>
+<button class="text-primary hover:underline font-medium">详情</button>
+<button class="text-error hover:underline font-medium">停用</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-md py-4 font-mono font-medium text-primary">MP-003</td>
+<td class="px-md py-4 font-bold">行政楼用水总表</td>
+<td class="px-md py-4">行政楼</td>
+<td class="px-md py-4 flex items-center gap-2"><span class="material-symbols-outlined text-cyan-600 text-base">opacity</span>水</td>
+<td class="px-md py-4">机械水表</td>
+<td class="px-md py-4 text-outline">1楼水房</td>
+<td class="px-md py-4"><span class="px-2 py-0.5 bg-surface-container text-on-surface-variant text-xs rounded">手工录入</span></td>
+<td class="px-md py-4"><span class="text-green-600 flex items-center gap-1 font-medium"><span class="w-1.5 h-1.5 bg-green-500 rounded-full"></span>正常</span></td>
+<td class="px-md py-4 text-right space-x-2">
+<button class="text-primary hover:underline font-medium">编辑</button>
+<button class="text-primary hover:underline font-medium">详情</button>
+<button class="text-error hover:underline font-medium">停用</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors bg-error-container/5">
+<td class="px-md py-4 font-mono font-medium text-primary">MP-004</td>
+<td class="px-md py-4 font-bold">仓储冷库用电</td>
+<td class="px-md py-4">仓储中心</td>
+<td class="px-md py-4 flex items-center gap-2"><span class="material-symbols-outlined text-primary text-base">bolt</span>电力</td>
+<td class="px-md py-4">智能电表</td>
+<td class="px-md py-4 text-outline">冷库配电箱</td>
+<td class="px-md py-4"><span class="px-2 py-0.5 bg-blue-100 text-blue-700 text-xs rounded">自动采集</span></td>
+<td class="px-md py-4"><span class="text-error flex items-center gap-1 font-bold animate-pulse"><span class="material-symbols-outlined text-sm">warning</span>异常</span></td>
+<td class="px-md py-4 text-right space-x-2">
+<button class="text-primary hover:underline font-medium">编辑</button>
+<button class="text-primary hover:underline font-medium">详情</button>
+<button class="bg-error text-white px-2 py-1 rounded text-xs hover:bg-error/90">维修</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-md py-4 font-mono font-medium text-primary">MP-005</td>
+<td class="px-md py-4 font-bold">蒸汽总表</td>
+<td class="px-md py-4">动力中心</td>
+<td class="px-md py-4 flex items-center gap-2"><span class="material-symbols-outlined text-purple-600 text-base">air</span>蒸汽</td>
+<td class="px-md py-4">蒸汽流量计</td>
+<td class="px-md py-4 text-outline">蒸汽管道入口</td>
+<td class="px-md py-4"><span class="px-2 py-0.5 bg-blue-100 text-blue-700 text-xs rounded">自动采集</span></td>
+<td class="px-md py-4"><span class="text-green-600 flex items-center gap-1 font-medium"><span class="w-1.5 h-1.5 bg-green-500 rounded-full"></span>正常</span></td>
+<td class="px-md py-4 text-right space-x-2">
+<button class="text-primary hover:underline font-medium">编辑</button>
+<button class="text-primary hover:underline font-medium">详情</button>
+<button class="text-error hover:underline font-medium">停用</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="flex items-center justify-between text-sm text-outline pt-sm">
+<span>共 42 条数据，当前第 1 页</span>
+<div class="flex items-center gap-1">
+<button class="p-1 hover:bg-surface-container rounded-lg disabled:opacity-30" disabled=""><span class="material-symbols-outlined">chevron_left</span></button>
+<button class="w-8 h-8 bg-primary text-white rounded-lg font-bold">1</button>
+<button class="w-8 h-8 hover:bg-surface-container rounded-lg">2</button>
+<button class="w-8 h-8 hover:bg-surface-container rounded-lg">3</button>
+<span class="px-2">...</span>
+<button class="w-8 h-8 hover:bg-surface-container rounded-lg">5</button>
+<button class="p-1 hover:bg-surface-container rounded-lg"><span class="material-symbols-outlined">chevron_right</span></button>
+</div>
+</div>
+</section>
+</div>
+<!-- Atmospheric Footer Decor -->
+<footer class="mt-auto py-lg text-center text-outline text-xs">
+            © 2024 Enterprise Energy &amp; Carbon Management Center. All rights reserved. Precision engineering for a sustainable future.
+        </footer>
+</main>
+<script>
+        // Micro-interactions
+        document.querySelectorAll('button, .cursor-pointer').forEach(el => {
+            el.addEventListener('mousedown', () => el.classList.add('scale-[0.98]'));
+            el.addEventListener('mouseup', () => el.classList.remove('scale-[0.98]'));
+        });
+
+        // Tab switching logic (simple visual state change)
+        const tabs = document.querySelectorAll('button.pb-md');
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                tabs.forEach(t => {
+                    t.classList.remove('border-primary', 'text-primary', 'font-bold');
+                    t.classList.add('border-transparent', 'text-outline');
+                });
+                tab.classList.add('border-primary', 'text-primary', 'font-bold');
+                tab.classList.remove('border-transparent', 'text-outline');
+            });
+        });
+    </script>
+</body></html>

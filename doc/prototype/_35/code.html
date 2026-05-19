@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed-dim": "#b1c5ff",
+                        "primary-fixed-dim": "#abc7ff",
+                        "on-primary-fixed": "#001b3f",
+                        "inverse-on-surface": "#eff1f4",
+                        "on-primary": "#ffffff",
+                        "on-secondary-fixed": "#001947",
+                        "error": "#ba1a1a",
+                        "on-tertiary-fixed-variant": "#793000",
+                        "surface-tint": "#005cbc",
+                        "on-surface": "#191c1e",
+                        "outline": "#727785",
+                        "surface": "#f7f9fc",
+                        "tertiary-fixed-dim": "#ffb692",
+                        "tertiary-container": "#be5000",
+                        "inverse-surface": "#2d3133",
+                        "surface-dim": "#d8dadd",
+                        "surface-container": "#eceef1",
+                        "secondary-container": "#adc3ff",
+                        "outline-variant": "#c1c6d6",
+                        "primary-container": "#0f6fde",
+                        "background": "#f7f9fc",
+                        "secondary-fixed": "#dae2ff",
+                        "on-background": "#191c1e",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-container": "#f7f7ff",
+                        "surface-container-low": "#f2f4f7",
+                        "surface-bright": "#f7f9fc",
+                        "inverse-primary": "#abc7ff",
+                        "primary-fixed": "#d7e2ff",
+                        "primary": "#0057b3",
+                        "surface-container-highest": "#e0e3e6",
+                        "on-error-container": "#93000a",
+                        "tertiary": "#973e00",
+                        "on-error": "#ffffff",
+                        "surface-container-high": "#e6e8eb",
+                        "on-secondary-fixed-variant": "#2f4579",
+                        "on-secondary-container": "#394f84",
+                        "tertiary-fixed": "#ffdbcb",
+                        "surface-variant": "#e0e3e6",
+                        "secondary": "#475d92",
+                        "error-container": "#ffdad6",
+                        "on-primary-fixed-variant": "#004590",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-container": "#fff6f3",
+                        "on-surface-variant": "#414753",
+                        "on-tertiary-fixed": "#341100",
+                        "on-secondary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "8px",
+                        "xl": "12px",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "md": "16px",
+                        "base": "4px",
+                        "gutter": "24px",
+                        "sm": "8px",
+                        "lg": "24px",
+                        "xl": "48px",
+                        "container-max": "1440px",
+                        "xs": "4px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #f7f9fc; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #c1c6d6; border-radius: 10px; }
+    </style>
+</head>
+<body class="text-on-surface">
+<!-- Shell Container -->
+<div class="flex min-h-screen">
+<!-- Side Navigation (Authority: JSON & Style Guide) -->
+<aside class="fixed left-0 top-0 h-screen w-[280px] bg-secondary dark:bg-on-secondary-fixed flex flex-col py-lg z-50">
+<div class="px-lg mb-xl">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 bg-primary-container rounded-lg flex items-center justify-center text-on-primary-container">
+<span class="material-symbols-outlined" data-icon="energy_savings_leaf" style="font-variation-settings: 'FILL' 1;">energy_savings_leaf</span>
+</div>
+<div>
+<h1 class="text-headline-sm font-headline-sm font-black text-on-secondary">能碳管理中心</h1>
+<p class="text-body-sm font-body-sm text-on-secondary opacity-70">Enterprise Management</p>
+</div>
+</div>
+</div>
+<nav class="flex-grow flex flex-col gap-base overflow-y-auto custom-scrollbar">
+<a class="flex items-center gap-md px-md py-3 text-on-secondary opacity-70 hover:opacity-100 transition-all mx-md" href="#">
+<span class="material-symbols-outlined" data-icon="monitoring">monitoring</span>
+<span class="text-label-md font-label-md">实时监控</span>
+</a>
+<a class="flex items-center gap-md px-md py-3 text-on-secondary opacity-70 hover:opacity-100 transition-all mx-md" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="text-label-md font-label-md">能耗分析</span>
+</a>
+<a class="flex items-center gap-md px-md py-3 text-on-secondary opacity-70 hover:opacity-100 transition-all mx-md" href="#">
+<span class="material-symbols-outlined" data-icon="eco">eco</span>
+<span class="text-label-md font-label-md">碳足迹</span>
+</a>
+<!-- Expanded Section: System Management -->
+<div class="mt-4">
+<div class="px-lg mb-2 flex items-center justify-between text-on-secondary opacity-40 uppercase tracking-widest text-[10px] font-bold">
+<span>系统管理</span>
+<span class="material-symbols-outlined text-[14px]">expand_more</span>
+</div>
+<a class="flex items-center gap-md px-md py-3 bg-primary-container text-on-primary-container rounded-lg mx-md scale-95 duration-100" href="#">
+<span class="material-symbols-outlined" data-icon="settings" style="font-variation-settings: 'FILL' 1;">settings</span>
+<span class="text-label-md font-label-md">能源配置</span>
+</a>
+</div>
+<a class="flex items-center gap-md px-md py-3 text-on-secondary opacity-70 hover:opacity-100 transition-all mx-md" href="#">
+<span class="material-symbols-outlined" data-icon="warning">warning</span>
+<span class="text-label-md font-label-md">预警中心</span>
+</a>
+</nav>
+<div class="px-lg mt-auto border-t border-white/10 pt-lg">
+<button class="w-full py-md bg-white/10 hover:bg-white/20 text-on-secondary text-label-md font-label-md rounded-lg transition-colors mb-md">
+                    导出报告
+                </button>
+<div class="flex flex-col gap-base">
+<a class="flex items-center gap-md px-md py-2 text-on-secondary opacity-70 hover:opacity-100 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="text-body-sm font-body-sm">帮助中心</span>
+</a>
+<a class="flex items-center gap-md px-md py-2 text-on-secondary opacity-70 hover:opacity-100 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="text-body-sm font-body-sm">退出登录</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-[280px] flex-grow flex flex-col w-full max-w-container-max mx-auto overflow-hidden">
+<!-- Top App Bar (Authority: JSON) -->
+<header class="h-16 bg-surface-container-lowest border-b border-outline-variant flex items-center justify-between px-lg sticky top-0 z-40">
+<div class="flex items-center gap-md">
+<nav class="flex items-center text-body-sm text-on-surface-variant gap-xs">
+<span>首页</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+<span>系统管理</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+<span class="text-primary font-bold">能源配置</span>
+</nav>
+</div>
+<div class="flex items-center gap-lg">
+<div class="relative group">
+<input class="h-9 w-64 pl-9 pr-4 bg-surface-container-low border-none rounded-full text-body-sm focus:ring-2 focus:ring-primary-container transition-all" placeholder="搜索资源..." type="text"/>
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant group-focus-within:text-primary">search</span>
+</div>
+<div class="flex items-center gap-md">
+<button class="text-on-surface-variant hover:text-primary transition-colors relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<div class="h-8 w-8 rounded-full overflow-hidden border border-outline-variant">
+<img alt="User Profile Avatar" class="w-full h-full object-cover" data-alt="A professional corporate headshot of a senior energy operations manager in a high-tech office environment. The subject is wearing a crisp business shirt and the lighting is professional and bright. The background is a slightly blurred modern control center with glowing screens. The color palette is clean and authoritative with blues and whites." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBBsZ5-X9htx7CM5A3r548gUhT5V2Xon6bJyyPmZrXpUTrIP2U0CWmmGJzRWJoWYOjPH6h_IslBMNfP8sTUfeKtFieQXokWTUJhrrasx0EVjQ2DSFjsqM2qD-ScDa1VLV_f2FhC58xzGGRXvfX6sTnO4u02-IHb5KfzFyiv7ej9mJKsN8gVnrCljWNULwjkm6F6K6evtK19nvb6oyVhWElK0bku74TOr0iEM8gvS9i1ZsD7Ftz2J_ztsnFl3rFOd9NLzyids4oOg-1q"/>
+</div>
+</div>
+</div>
+</header>
+<div class="p-lg flex-grow overflow-y-auto custom-scrollbar">
+<!-- Page Header Title & Actions -->
+<div class="flex flex-col md:flex-row md:items-center justify-between mb-lg gap-md">
+<div>
+<h2 class="text-headline-md font-headline-md text-on-surface">能源品类与计量点管理</h2>
+<p class="text-body-sm text-on-surface-variant">配置企业能源层级、品类及其核算计量设备台账</p>
+</div>
+<div class="flex gap-sm">
+<button class="flex items-center gap-xs px-md py-2 border border-outline-variant text-on-surface-variant font-label-md rounded-lg hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-[20px]">add</span>
+                            新增能源品类
+                        </button>
+<button class="flex items-center gap-xs px-md py-2 bg-primary-container text-on-primary-container font-label-md rounded-lg hover:opacity-90 shadow-sm transition-all">
+<span class="material-symbols-outlined text-[20px]">add_location</span>
+                            新增计量点
+                        </button>
+</div>
+</div>
+<!-- Upper Section: Energy Categories -->
+<section class="mb-xl">
+<div class="flex items-center justify-between mb-md">
+<div class="flex items-center gap-sm">
+<span class="w-1.5 h-6 bg-primary rounded-full"></span>
+<h3 class="text-headline-sm font-headline-sm">能源品类配置</h3>
+</div>
+<button class="text-primary font-label-md flex items-center gap-xs hover:underline">
+                            管理品类 <span class="material-symbols-outlined text-[18px]">settings_accessibility</span>
+</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-md">
+<!-- Category Card 1 -->
+<div class="bg-surface-container-lowest border border-outline-variant p-md rounded-xl flex items-start justify-between hover:border-primary-container hover:shadow-md transition-all group">
+<div class="flex gap-md">
+<div class="w-12 h-12 rounded-lg bg-yellow-100 flex items-center justify-center text-yellow-700">
+<span class="material-symbols-outlined text-[28px]" data-icon="bolt">bolt</span>
+</div>
+<div>
+<h4 class="text-headline-sm font-bold text-on-surface mb-1">电力 (Power)</h4>
+<div class="space-y-1">
+<p class="text-body-sm text-on-surface-variant"><span class="font-semibold">计量单位:</span> kWh / 度</p>
+<p class="text-body-sm text-on-surface-variant"><span class="font-semibold">标煤系数:</span> 0.1229 tce/100kWh</p>
+</div>
+</div>
+</div>
+<span class="px-2 py-1 bg-green-100 text-green-700 text-[10px] font-bold rounded-full uppercase">启用</span>
+</div>
+<!-- Category Card 2 -->
+<div class="bg-surface-container-lowest border border-outline-variant p-md rounded-xl flex items-start justify-between hover:border-primary-container hover:shadow-md transition-all group">
+<div class="flex gap-md">
+<div class="w-12 h-12 rounded-lg bg-orange-100 flex items-center justify-center text-orange-700">
+<span class="material-symbols-outlined text-[28px]" data-icon="local_fire_department">local_fire_department</span>
+</div>
+<div>
+<h4 class="text-headline-sm font-bold text-on-surface mb-1">天然气 (Gas)</h4>
+<div class="space-y-1">
+<p class="text-body-sm text-on-surface-variant"><span class="font-semibold">计量单位:</span> m³</p>
+<p class="text-body-sm text-on-surface-variant"><span class="font-semibold">标煤系数:</span> 1.2143 kgce/m³</p>
+</div>
+</div>
+</div>
+<span class="px-2 py-1 bg-green-100 text-green-700 text-[10px] font-bold rounded-full uppercase">启用</span>
+</div>
+<!-- Category Card 3 -->
+<div class="bg-surface-container-lowest border border-outline-variant p-md rounded-xl flex items-start justify-between hover:border-primary-container hover:shadow-md transition-all group">
+<div class="flex gap-md">
+<div class="w-12 h-12 rounded-lg bg-blue-100 flex items-center justify-center text-blue-700">
+<span class="material-symbols-outlined text-[28px]" data-icon="water_drop">water_drop</span>
+</div>
+<div>
+<h4 class="text-headline-sm font-bold text-on-surface mb-1">水 (Water)</h4>
+<div class="space-y-1">
+<p class="text-body-sm text-on-surface-variant"><span class="font-semibold">计量单位:</span> m³ / 吨</p>
+<p class="text-body-sm text-on-surface-variant"><span class="font-semibold">标煤系数:</span> —</p>
+</div>
+</div>
+</div>
+<span class="px-2 py-1 bg-green-100 text-green-700 text-[10px] font-bold rounded-full uppercase">启用</span>
+</div>
+<!-- Category Card 4 -->
+<div class="bg-surface-container-lowest border border-outline-variant p-md rounded-xl flex items-start justify-between hover:border-primary-container hover:shadow-md transition-all group">
+<div class="flex gap-md">
+<div class="w-12 h-12 rounded-lg bg-indigo-100 flex items-center justify-center text-indigo-700">
+<span class="material-symbols-outlined text-[28px]" data-icon="cloud">cloud</span>
+</div>
+<div>
+<h4 class="text-headline-sm font-bold text-on-surface mb-1">蒸汽 (Steam)</h4>
+<div class="space-y-1">
+<p class="text-body-sm text-on-surface-variant"><span class="font-semibold">计量单位:</span> 吨(t)</p>
+<p class="text-body-sm text-on-surface-variant"><span class="font-semibold">标煤系数:</span> 0.1286 tce/t</p>
+</div>
+</div>
+</div>
+<span class="px-2 py-1 bg-green-100 text-green-700 text-[10px] font-bold rounded-full uppercase">启用</span>
+</div>
+<!-- Category Card 5 -->
+<div class="bg-surface-container-lowest border border-outline-variant p-md rounded-xl flex items-start justify-between opacity-70 grayscale hover:grayscale-0 hover:opacity-100 transition-all group">
+<div class="flex gap-md">
+<div class="w-12 h-12 rounded-lg bg-neutral-200 flex items-center justify-center text-neutral-700">
+<span class="material-symbols-outlined text-[28px]" data-icon="mining">manufacturing</span>
+</div>
+<div>
+<h4 class="text-headline-sm font-bold text-on-surface mb-1">煤炭 (Coal)</h4>
+<div class="space-y-1">
+<p class="text-body-sm text-on-surface-variant"><span class="font-semibold">计量单位:</span> 吨(t)</p>
+<p class="text-body-sm text-on-surface-variant"><span class="font-semibold">标煤系数:</span> 0.7143 kgce/kg</p>
+</div>
+</div>
+</div>
+<span class="px-2 py-1 bg-surface-container-high text-on-surface-variant text-[10px] font-bold rounded-full uppercase">停用</span>
+</div>
+<!-- Category Card 6 -->
+<div class="bg-surface-container-lowest border border-outline-variant p-md rounded-xl flex items-start justify-between hover:border-primary-container hover:shadow-md transition-all group">
+<div class="flex gap-md">
+<div class="w-12 h-12 rounded-lg bg-red-100 flex items-center justify-center text-red-700">
+<span class="material-symbols-outlined text-[28px]" data-icon="oil_barrel">oil_barrel</span>
+</div>
+<div>
+<h4 class="text-headline-sm font-bold text-on-surface mb-1">柴油 (Diesel)</h4>
+<div class="space-y-1">
+<p class="text-body-sm text-on-surface-variant"><span class="font-semibold">计量单位:</span> 升(L)</p>
+<p class="text-body-sm text-on-surface-variant"><span class="font-semibold">标煤系数:</span> 1.4571 kgce/kg</p>
+</div>
+</div>
+</div>
+<span class="px-2 py-1 bg-green-100 text-green-700 text-[10px] font-bold rounded-full uppercase">启用</span>
+</div>
+</div>
+</section>
+<!-- Lower Section: Metering Points Ledger -->
+<section>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-sm overflow-hidden">
+<div class="p-lg border-b border-outline-variant">
+<div class="flex items-center justify-between mb-lg">
+<div class="flex items-center gap-sm">
+<span class="w-1.5 h-6 bg-primary rounded-full"></span>
+<h3 class="text-headline-sm font-headline-sm">计量点台账</h3>
+</div>
+</div>
+<div class="flex flex-wrap items-center gap-md">
+<div class="relative flex-grow max-w-sm">
+<input class="w-full pl-10 pr-4 py-2 border border-outline-variant rounded-lg text-body-sm focus:ring-2 focus:ring-primary-container focus:border-primary outline-none" placeholder="搜计量点编号/名称" type="text"/>
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+</div>
+<select class="px-4 py-2 border border-outline-variant rounded-lg text-body-sm text-on-surface focus:ring-2 focus:ring-primary-container outline-none bg-surface-container-lowest">
+<option>所属组织 (全部)</option>
+<option>华东工厂</option>
+<option>生产一车间</option>
+<option>动力中心</option>
+</select>
+<select class="px-4 py-2 border border-outline-variant rounded-lg text-body-sm text-on-surface focus:ring-2 focus:ring-primary-container outline-none bg-surface-container-lowest">
+<option>能源品类 (全部)</option>
+<option>电力</option>
+<option>天然气</option>
+<option>水</option>
+</select>
+<button class="ml-auto flex items-center gap-xs text-primary font-label-md hover:underline">
+<span class="material-symbols-outlined text-[18px]">filter_list</span>
+                                    更多筛选
+                                </button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container-low text-label-md text-on-surface-variant uppercase tracking-wider">
+<tr>
+<th class="px-lg py-4 font-semibold">计量点编号</th>
+<th class="px-lg py-4 font-semibold">计量点名称</th>
+<th class="px-lg py-4 font-semibold">所属组织</th>
+<th class="px-lg py-4 font-semibold">能源品类</th>
+<th class="px-lg py-4 font-semibold">计量设备</th>
+<th class="px-lg py-4 font-semibold">安装位置</th>
+<th class="px-lg py-4 font-semibold">采集方式</th>
+<th class="px-lg py-4 font-semibold">状态</th>
+<th class="px-lg py-4 font-semibold">操作</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container transition-colors text-body-sm">
+<td class="px-lg py-4 font-mono">MP-001</td>
+<td class="px-lg py-4 font-semibold">1号总配电柜</td>
+<td class="px-lg py-4">华东工厂</td>
+<td class="px-lg py-4">电力</td>
+<td class="px-lg py-4">智能电表(DTZ878)</td>
+<td class="px-lg py-4">变配电室</td>
+<td class="px-lg py-4">
+<span class="flex items-center gap-1 text-primary">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">sensors</span> 自动采集
+                                            </span>
+</td>
+<td class="px-lg py-4">
+<span class="px-2 py-0.5 bg-green-100 text-green-700 rounded-md text-[12px] font-bold">正常</span>
+</td>
+<td class="px-lg py-4">
+<div class="flex items-center gap-md">
+<button class="text-primary hover:underline font-bold">编辑</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors">详情</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container transition-colors text-body-sm">
+<td class="px-lg py-4 font-mono">MP-002</td>
+<td class="px-lg py-4 font-semibold">2号生产线配电</td>
+<td class="px-lg py-4">生产一车间</td>
+<td class="px-lg py-4">电力</td>
+<td class="px-lg py-4">普通电表</td>
+<td class="px-lg py-4">一车间入口</td>
+<td class="px-lg py-4">
+<span class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]">edit_note</span> 手工录入
+                                            </span>
+</td>
+<td class="px-lg py-4">
+<span class="px-2 py-0.5 bg-green-100 text-green-700 rounded-md text-[12px] font-bold">正常</span>
+</td>
+<td class="px-lg py-4">
+<div class="flex items-center gap-md">
+<button class="text-primary hover:underline font-bold">编辑</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors">详情</button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container transition-colors text-body-sm">
+<td class="px-lg py-4 font-mono">MP-003</td>
+<td class="px-lg py-4 font-semibold">天然气主阀门</td>
+<td class="px-lg py-4">动力中心</td>
+<td class="px-lg py-4">天然气</td>
+<td class="px-lg py-4">智能气表</td>
+<td class="px-lg py-4">动力中心门口</td>
+<td class="px-lg py-4">
+<span class="flex items-center gap-1 text-primary">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">sensors</span> 自动采集
+                                            </span>
+</td>
+<td class="px-lg py-4">
+<span class="px-2 py-0.5 bg-green-100 text-green-700 rounded-md text-[12px] font-bold">正常</span>
+</td>
+<td class="px-lg py-4">
+<div class="flex items-center gap-md">
+<button class="text-primary hover:underline font-bold">编辑</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors">详情</button>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container transition-colors text-body-sm">
+<td class="px-lg py-4 font-mono">MP-004</td>
+<td class="px-lg py-4 font-semibold">行政楼用水总表</td>
+<td class="px-lg py-4">行政楼</td>
+<td class="px-lg py-4">水</td>
+<td class="px-lg py-4">机械水表</td>
+<td class="px-lg py-4">行政楼1楼</td>
+<td class="px-lg py-4">
+<span class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]">edit_note</span> 手工录入
+                                            </span>
+</td>
+<td class="px-lg py-4">
+<span class="px-2 py-0.5 bg-green-100 text-green-700 rounded-md text-[12px] font-bold">正常</span>
+</td>
+<td class="px-lg py-4">
+<div class="flex items-center gap-md">
+<button class="text-primary hover:underline font-bold">编辑</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors">详情</button>
+</div>
+</td>
+</tr>
+<!-- Row 5 (Anomaly) -->
+<tr class="hover:bg-surface-container transition-colors text-body-sm">
+<td class="px-lg py-4 font-mono">MP-005</td>
+<td class="px-lg py-4 font-semibold">仓储冷库用电</td>
+<td class="px-lg py-4">仓储中心</td>
+<td class="px-lg py-4">电力</td>
+<td class="px-lg py-4">智能电表</td>
+<td class="px-lg py-4">冷库配电箱</td>
+<td class="px-lg py-4">
+<span class="flex items-center gap-1 text-primary">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">sensors</span> 自动采集
+                                            </span>
+</td>
+<td class="px-lg py-4">
+<span class="px-2 py-0.5 bg-red-100 text-red-700 rounded-md text-[12px] font-bold flex items-center gap-1">
+                                                异常 <span class="material-symbols-outlined text-[14px]">warning</span>
+</span>
+</td>
+<td class="px-lg py-4">
+<div class="flex items-center gap-md">
+<button class="text-primary hover:underline font-bold">编辑</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors">详情</button>
+</div>
+</td>
+</tr>
+<!-- Additional Mock Rows for Density -->
+<tr class="hover:bg-surface-container transition-colors text-body-sm">
+<td class="px-lg py-4 font-mono">MP-006</td>
+<td class="px-lg py-4 font-semibold">锅炉房蒸汽表</td>
+<td class="px-lg py-4">动力中心</td>
+<td class="px-lg py-4">蒸汽</td>
+<td class="px-lg py-4">旋涡流量计</td>
+<td class="px-lg py-4">蒸汽主管道</td>
+<td class="px-lg py-4">
+<span class="flex items-center gap-1 text-primary">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">sensors</span> 自动采集
+                                            </span>
+</td>
+<td class="px-lg py-4">
+<span class="px-2 py-0.5 bg-green-100 text-green-700 rounded-md text-[12px] font-bold">正常</span>
+</td>
+<td class="px-lg py-4">
+<div class="flex items-center gap-md">
+<button class="text-primary hover:underline font-bold">编辑</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors">详情</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="px-lg py-4 bg-surface-container-low flex items-center justify-between text-body-sm text-on-surface-variant">
+<div>共 42 条记录，每页显示 10 条</div>
+<div class="flex items-center gap-base">
+<button class="w-8 h-8 flex items-center justify-center rounded-lg border border-outline-variant hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[20px]">chevron_left</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg bg-primary text-on-primary font-bold">1</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg border border-outline-variant hover:bg-surface-container transition-colors">2</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg border border-outline-variant hover:bg-surface-container transition-colors">3</button>
+<span class="px-2">...</span>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg border border-outline-variant hover:bg-surface-container transition-colors">5</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg border border-outline-variant hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[20px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Footer (Authority: JSON) -->
+<footer class="mt-auto px-lg py-md w-full bg-surface-container-low border-t border-outline-variant flex flex-col md:flex-row justify-between items-center gap-md">
+<div class="text-body-sm text-on-surface-variant">
+                    © 2024 企业能碳管理中心. All Rights Reserved.
+                </div>
+<div class="flex gap-lg items-center">
+<a class="text-body-sm text-on-surface-variant hover:text-primary hover:underline transition-colors" href="#">隐私政策</a>
+<a class="text-body-sm text-on-surface-variant hover:text-primary hover:underline transition-colors" href="#">服务条款</a>
+<a class="text-body-sm text-on-surface-variant hover:text-primary hover:underline transition-colors" href="#">联系我们</a>
+</div>
+</footer>
+</main>
+</div>
+<!-- Floating UI micro-interaction scripts -->
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Simple hover effect for cards
+            const cards = document.querySelectorAll('section > div > div');
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', () => {
+                    card.style.transform = 'translateY(-2px)';
+                });
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = 'translateY(0px)';
+                });
+            });
+        });
+    </script>
+</body></html>

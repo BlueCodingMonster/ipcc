@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>用户与权限管理 - CarbonSense Enterprise</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary": "#ffffff",
+                        "outline-variant": "#c1c6d6",
+                        "surface-variant": "#e0e3e6",
+                        "surface-tint": "#005cbc",
+                        "primary-fixed-dim": "#abc7ff",
+                        "on-surface": "#191c1e",
+                        "tertiary-fixed": "#ffdbcb",
+                        "on-primary-fixed": "#001b3f",
+                        "error-container": "#ffdad6",
+                        "surface-container-high": "#e6e8eb",
+                        "inverse-surface": "#2d3133",
+                        "inverse-on-surface": "#eff1f4",
+                        "surface-container-lowest": "#ffffff",
+                        "background": "#f7f9fc",
+                        "primary": "#0057b3",
+                        "surface-container-low": "#f2f4f7",
+                        "surface-bright": "#f7f9fc",
+                        "on-tertiary-fixed-variant": "#793000",
+                        "tertiary": "#973e00",
+                        "on-primary-container": "#f7f7ff",
+                        "error": "#ba1a1a",
+                        "on-background": "#191c1e",
+                        "secondary-fixed-dim": "#b1c5ff",
+                        "surface-dim": "#d8dadd",
+                        "on-secondary-container": "#394f84",
+                        "on-primary-fixed-variant": "#004590",
+                        "secondary-container": "#adc3ff",
+                        "on-surface-variant": "#414753",
+                        "on-tertiary": "#ffffff",
+                        "on-tertiary-container": "#fff6f3",
+                        "inverse-primary": "#abc7ff",
+                        "on-error-container": "#93000a",
+                        "tertiary-container": "#be5000",
+                        "secondary-fixed": "#dae2ff",
+                        "surface-container-highest": "#e0e3e6",
+                        "surface": "#f7f9fc",
+                        "on-error": "#ffffff",
+                        "on-tertiary-fixed": "#341100",
+                        "primary-container": "#0f6fde",
+                        "on-secondary-fixed-variant": "#2f4579",
+                        "tertiary-fixed-dim": "#ffb692",
+                        "on-secondary-fixed": "#001947",
+                        "on-secondary": "#ffffff",
+                        "secondary": "#475d92",
+                        "surface-container": "#eceef1",
+                        "outline": "#727785",
+                        "primary-fixed": "#d7e2ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xl": "48px",
+                        "md": "16px",
+                        "base": "4px",
+                        "xs": "4px",
+                        "sm": "8px",
+                        "gutter": "24px",
+                        "container-max": "1440px",
+                        "lg": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-md": ["Inter"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #f7f9fc; color: #191c1e; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .scrollbar-hide::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+<body class="flex min-h-screen overflow-hidden">
+<!-- SideNavBar (Shared Component Anchor) -->
+<aside class="fixed left-0 top-0 h-screen w-[280px] z-50 bg-secondary dark:bg-on-secondary-fixed border-r border-outline-variant flex flex-col gap-sm p-md">
+<div class="flex items-center gap-sm px-sm py-md">
+<span class="text-headline-md font-headline-md font-bold text-on-primary">Energy &amp; Carbon</span>
+</div>
+<nav class="flex-1 flex flex-col gap-xs mt-md">
+<div class="flex items-center gap-md p-sm text-secondary-fixed-variant hover:bg-secondary-container hover:text-on-secondary-container rounded-lg transition-colors cursor-pointer">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</div>
+<div class="flex items-center gap-md p-sm text-secondary-fixed-variant hover:bg-secondary-container hover:text-on-secondary-container rounded-lg transition-colors cursor-pointer">
+<span class="material-symbols-outlined" data-icon="bolt">bolt</span>
+<span class="font-label-md text-label-md">Energy Monitor</span>
+</div>
+<div class="flex items-center gap-md p-sm text-secondary-fixed-variant hover:bg-secondary-container hover:text-on-secondary-container rounded-lg transition-colors cursor-pointer">
+<span class="material-symbols-outlined" data-icon="co2">co2</span>
+<span class="font-label-md text-label-md">Carbon Footprint</span>
+</div>
+<div class="flex items-center gap-md p-sm text-secondary-fixed-variant hover:bg-secondary-container hover:text-on-secondary-container rounded-lg transition-colors cursor-pointer">
+<span class="material-symbols-outlined" data-icon="factory">factory</span>
+<span class="font-label-md text-label-md">Asset Management</span>
+</div>
+<div class="mt-md px-sm mb-sm text-[11px] font-bold text-outline-variant/60 uppercase tracking-widest">System Settings</div>
+<div class="flex items-center gap-md p-sm bg-primary text-on-primary rounded-lg font-bold">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md">Admin Settings</span>
+</div>
+<!-- Sub-menu nested -->
+<div class="ml-10 flex flex-col gap-xs mt-xs">
+<div class="p-sm text-on-primary font-bold bg-primary-container/20 rounded-lg cursor-pointer">用户权限 (User Permissions)</div>
+<div class="p-sm text-secondary-fixed-variant hover:text-on-primary transition-colors cursor-pointer">系统配置</div>
+<div class="p-sm text-secondary-fixed-variant hover:text-on-primary transition-colors cursor-pointer">操作审计</div>
+</div>
+</nav>
+<div class="mt-auto p-md bg-primary-container rounded-lg flex flex-col gap-sm">
+<span class="text-on-primary-container font-bold text-sm">Generate Report</span>
+<button class="bg-on-primary text-primary px-sm py-xs rounded-lg text-sm font-bold active:scale-95 transition-transform">Download PDF</button>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-[280px] w-[calc(100%-280px)] h-screen flex flex-col">
+<!-- TopAppBar (Shared Component Anchor) -->
+<header class="h-16 flex justify-between items-center px-lg w-full bg-surface border-b border-outline-variant z-40">
+<div class="flex items-center gap-md">
+<h1 class="font-headline-md text-headline-md font-bold text-on-surface">CarbonSense Enterprise</h1>
+<div class="relative ml-xl">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="bg-surface-container-low border-none rounded-full pl-10 pr-md py-1.5 text-sm w-64 focus:ring-2 focus:ring-primary" placeholder="搜索功能..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-lg">
+<div class="flex gap-md text-on-surface-variant">
+<span class="material-symbols-outlined cursor-pointer hover:text-primary transition-colors" data-icon="notifications">notifications</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-primary transition-colors" data-icon="help">help</span>
+</div>
+<div class="flex items-center gap-sm pl-lg border-l border-outline-variant">
+<div class="text-right">
+<p class="text-sm font-bold text-on-surface">张明</p>
+<p class="text-xs text-on-surface-variant">系统管理员</p>
+</div>
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center overflow-hidden">
+<img alt="Administrator Profile" class="w-full h-full object-cover" data-alt="A professional headshot of a middle-aged male executive with a confident smile, wearing a dark suit and a light blue shirt. The background is a clean, modern office setting with soft, natural morning light. The overall aesthetic is professional, reliable, and high-end enterprise focused." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBl_XHHCMOL9XAxtbW2Y_uZoANYyaMip1UvQQbOknt0BqySQ0IY-9PS0AqRxey0_ODMP8uXV2nvcVKUBj6SphR0pwxsiftjM3lViB9ei1NbXatMyWPjTdnJYtYUD9e6Gv7aCbQYAbfhN-9QvxSqUdVZqXlyU1mVEB9RjLF7CvorDmtrJHp1PQeiDPZOn9VZzTKd7M3kFYG3Ww7_Y_XQErGIHapypAG1ZEFcf_PvinWv0xbsWivOjpgVd7l6aqSE2ahgwNQHlcow2ZMf"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Page Content: Two Column Layout -->
+<div class="flex-1 flex p-lg gap-lg overflow-hidden">
+<!-- Left Column: User List (380px) -->
+<section class="w-[380px] flex flex-col bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-sm">
+<div class="p-md border-b border-outline-variant bg-white">
+<div class="flex justify-between items-center mb-md">
+<h2 class="text-lg font-bold text-on-surface">用户列表</h2>
+<button class="bg-primary text-on-primary px-sm py-1.5 rounded-lg flex items-center gap-1 text-sm font-bold active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+                            新增用户
+                        </button>
+</div>
+<div class="flex flex-col gap-sm">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-sm" data-icon="search">search</span>
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-lg pl-9 pr-md py-2 text-sm focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all" placeholder="搜索用户名/姓名/手机号" type="text"/>
+</div>
+<div class="grid grid-cols-2 gap-sm">
+<select class="bg-surface-container-low border border-outline-variant rounded-lg px-sm py-2 text-sm outline-none">
+<option>全部角色</option>
+<option>系统管理员</option>
+<option>能耗分析员</option>
+</select>
+<select class="bg-surface-container-low border border-outline-variant rounded-lg px-sm py-2 text-sm outline-none">
+<option>启用/禁用</option>
+<option>启用</option>
+<option>禁用</option>
+</select>
+</div>
+</div>
+</div>
+<!-- Scrollable User List -->
+<div class="flex-1 overflow-y-auto p-sm flex flex-col gap-sm scrollbar-hide">
+<!-- User 1: Selected -->
+<div class="p-md bg-primary-container/10 border-2 border-primary rounded-lg flex gap-md cursor-pointer relative overflow-hidden">
+<div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center text-primary font-bold">张</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<span class="font-bold text-on-surface">张明 (admin)</span>
+<span class="flex items-center gap-1 text-[11px] text-primary bg-primary/10 px-1.5 py-0.5 rounded font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span> 启用
+                                </span>
+</div>
+<div class="mt-1 flex gap-sm">
+<span class="text-xs bg-primary text-on-primary px-2 py-0.5 rounded font-medium">系统管理员</span>
+</div>
+<p class="text-[11px] text-on-surface-variant mt-2">138 **** 8888 | zhangm@enterprise.com</p>
+</div>
+</div>
+<!-- User 2 -->
+<div class="p-md hover:bg-surface-container-low border border-outline-variant rounded-lg flex gap-md cursor-pointer transition-colors">
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container font-bold">李</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<span class="font-bold text-on-surface">李华 (lihua)</span>
+<span class="flex items-center gap-1 text-[11px] text-primary bg-primary/10 px-1.5 py-0.5 rounded font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span> 启用
+                                </span>
+</div>
+<div class="mt-1 flex gap-sm">
+<span class="text-xs bg-secondary-container text-on-secondary-container px-2 py-0.5 rounded font-medium">能耗分析员</span>
+</div>
+</div>
+</div>
+<!-- User 3 -->
+<div class="p-md hover:bg-surface-container-low border border-outline-variant rounded-lg flex gap-md cursor-pointer transition-colors">
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container font-bold">王</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<span class="font-bold text-on-surface">王芳 (wangfang)</span>
+<span class="flex items-center gap-1 text-[11px] text-primary bg-primary/10 px-1.5 py-0.5 rounded font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span> 启用
+                                </span>
+</div>
+<div class="mt-1 flex gap-sm">
+<span class="text-xs bg-secondary-container text-on-secondary-container px-2 py-0.5 rounded font-medium">数据录入员</span>
+</div>
+</div>
+</div>
+<!-- User 4 -->
+<div class="p-md hover:bg-surface-container-low border border-outline-variant rounded-lg flex gap-md cursor-pointer transition-colors">
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container font-bold">赵</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<span class="font-bold text-on-surface">赵强 (zhaoq)</span>
+<span class="flex items-center gap-1 text-[11px] text-primary bg-primary/10 px-1.5 py-0.5 rounded font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span> 启用
+                                </span>
+</div>
+<div class="mt-1 flex gap-sm">
+<span class="text-xs bg-secondary-container text-on-secondary-container px-2 py-0.5 rounded font-medium">部门负责人</span>
+</div>
+</div>
+</div>
+<!-- User 5 -->
+<div class="p-md hover:bg-surface-container-low border border-outline-variant rounded-lg flex gap-md cursor-pointer transition-colors grayscale opacity-70">
+<div class="w-10 h-10 rounded-full bg-surface-variant flex items-center justify-center text-on-surface-variant font-bold">陈</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<span class="font-bold text-on-surface">陈静 (chenj)</span>
+<span class="flex items-center gap-1 text-[11px] text-outline px-1.5 py-0.5 rounded font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-outline"></span> 禁用
+                                </span>
+</div>
+<div class="mt-1 flex gap-sm">
+<span class="text-xs bg-surface-variant text-on-surface-variant px-2 py-0.5 rounded font-medium">审计只读</span>
+</div>
+</div>
+</div>
+</div>
+<div class="p-sm border-t border-outline-variant bg-white text-xs text-on-surface-variant flex justify-between items-center">
+<span>共 24 条 / 第 1 页</span>
+<div class="flex gap-1">
+<button class="w-6 h-6 border border-outline-variant rounded flex items-center justify-center hover:bg-primary/5"><span class="material-symbols-outlined text-sm">chevron_left</span></button>
+<button class="w-6 h-6 bg-primary text-white rounded flex items-center justify-center text-xs font-bold">1</button>
+<button class="w-6 h-6 border border-outline-variant rounded flex items-center justify-center hover:bg-primary/5 text-xs font-bold">2</button>
+<button class="w-6 h-6 border border-outline-variant rounded flex items-center justify-center hover:bg-primary/5 text-xs font-bold">3</button>
+<button class="w-6 h-6 border border-outline-variant rounded flex items-center justify-center hover:bg-primary/5"><span class="material-symbols-outlined text-sm">chevron_right</span></button>
+</div>
+</div>
+</section>
+<!-- Right Column: Details & Permissions -->
+<section class="flex-1 flex flex-col bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-sm">
+<!-- Detail Header -->
+<div class="p-lg bg-white border-b border-outline-variant">
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-md">
+<div class="w-16 h-16 rounded-xl bg-primary-container/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-3xl">person</span>
+</div>
+<div>
+<div class="flex items-center gap-sm">
+<h2 class="text-2xl font-bold text-on-surface">张明</h2>
+<span class="text-sm font-code-md text-on-surface-variant bg-surface-container px-2 py-0.5 rounded">ID: admin</span>
+</div>
+<div class="flex items-center gap-sm mt-1">
+<span class="text-sm text-on-surface-variant">账号状态</span>
+<div class="relative inline-block w-10 h-5 bg-primary rounded-full transition-colors">
+<div class="absolute left-1 top-1 w-3 h-3 bg-white rounded-full translate-x-5 transition-transform"></div>
+</div>
+<span class="text-sm font-bold text-primary">已启用</span>
+</div>
+</div>
+</div>
+<div class="flex gap-md">
+<button class="px-lg py-2 border border-outline-variant rounded-lg font-bold text-on-surface hover:bg-surface-container transition-colors">取消</button>
+<button class="px-lg py-2 bg-primary text-on-primary rounded-lg font-bold shadow-md active:scale-95 transition-transform">保存修改</button>
+</div>
+</div>
+<!-- Tabs -->
+<div class="flex gap-xl mt-lg border-b border-surface-variant">
+<div class="pb-3 px-2 text-on-surface-variant cursor-pointer hover:text-primary transition-colors font-bold border-b-2 border-transparent">基本信息</div>
+<div class="pb-3 px-2 text-primary cursor-pointer font-bold border-b-2 border-primary">角色权限</div>
+<div class="pb-3 px-2 text-on-surface-variant cursor-pointer hover:text-primary transition-colors font-bold border-b-2 border-transparent">数据权限</div>
+<div class="pb-3 px-2 text-on-surface-variant cursor-pointer hover:text-primary transition-colors font-bold border-b-2 border-transparent">操作日志</div>
+</div>
+</div>
+<!-- Tab Content: Role Permissions -->
+<div class="flex-1 overflow-y-auto p-lg scrollbar-hide">
+<!-- Top: Assigned Roles -->
+<div class="mb-xl">
+<div class="flex items-center justify-between mb-md">
+<h3 class="font-bold text-on-surface flex items-center gap-sm">
+<span class="w-1.5 h-6 bg-primary rounded-full"></span>
+                                所属角色
+                            </h3>
+<p class="text-xs text-outline font-normal">用户可拥有多个角色，权限将取其并集</p>
+</div>
+<div class="grid grid-cols-2 gap-lg">
+<!-- Role Card -->
+<div class="p-md border border-primary/30 bg-primary/5 rounded-xl relative group">
+<button class="absolute top-3 right-3 text-outline hover:text-error transition-colors">
+<span class="material-symbols-outlined text-lg">delete</span>
+</button>
+<div class="flex items-center gap-md mb-md">
+<div class="p-2 bg-primary text-on-primary rounded-lg">
+<span class="material-symbols-outlined">admin_panel_settings</span>
+</div>
+<div>
+<p class="font-bold text-on-surface">系统管理员 (全局)</p>
+<p class="text-xs text-on-surface-variant">System Administrator (Global)</p>
+</div>
+</div>
+<div class="space-y-sm">
+<div class="flex justify-between text-sm">
+<span class="text-outline">授权范围:</span>
+<span class="text-on-surface font-medium">所有功能模块</span>
+</div>
+<div class="flex justify-between text-sm">
+<span class="text-outline">数据视图:</span>
+<span class="text-on-surface font-medium">全公司数据 (集团级)</span>
+</div>
+</div>
+</div>
+<!-- Add Role Card -->
+<div class="border-2 border-dashed border-outline-variant rounded-xl flex flex-col items-center justify-center p-md hover:border-primary hover:bg-primary/5 cursor-pointer transition-all group">
+<div class="w-10 h-10 rounded-full border-2 border-dashed border-outline-variant flex items-center justify-center text-outline-variant mb-2 group-hover:border-primary group-hover:text-primary">
+<span class="material-symbols-outlined">add</span>
+</div>
+<span class="font-bold text-outline-variant group-hover:text-primary">添加角色</span>
+</div>
+</div>
+</div>
+<!-- Bottom: Function Permissions Tree -->
+<div class="mb-xl">
+<div class="flex items-center justify-between mb-md">
+<h3 class="font-bold text-on-surface flex items-center gap-sm">
+<span class="w-1.5 h-6 bg-primary rounded-full"></span>
+                                功能权限
+                            </h3>
+<div class="flex items-center gap-sm">
+<label class="flex items-center gap-1 text-sm text-on-surface-variant cursor-pointer">
+<input checked="" class="rounded text-primary border-outline-variant focus:ring-primary" type="checkbox"/>
+                                    全部展开
+                                </label>
+</div>
+</div>
+<div class="border border-outline-variant rounded-xl divide-y divide-outline-variant bg-white overflow-hidden">
+<!-- Tree Item 1 -->
+<div class="p-md">
+<div class="flex items-center gap-md mb-md">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer">expand_more</span>
+<input checked="" class="rounded text-primary border-outline-variant focus:ring-primary" type="checkbox"/>
+<span class="font-bold text-on-surface">能耗管理</span>
+<div class="flex gap-md ml-auto">
+<span class="text-xs text-primary font-bold">查看</span>
+<span class="text-xs text-primary font-bold">新增</span>
+<span class="text-xs text-primary font-bold">编辑</span>
+<span class="text-xs text-primary font-bold">删除</span>
+</div>
+</div>
+<div class="ml-10 space-y-md border-l-2 border-surface-container px-md py-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-sm">
+<input checked="" class="rounded text-primary border-outline-variant focus:ring-primary" type="checkbox"/>
+<span class="text-sm text-on-surface">能耗数据录入</span>
+</div>
+<div class="flex gap-md">
+<span class="material-symbols-outlined text-primary text-sm">check_circle</span>
+<span class="material-symbols-outlined text-primary text-sm">check_circle</span>
+<span class="material-symbols-outlined text-primary text-sm">check_circle</span>
+<span class="material-symbols-outlined text-primary text-sm">check_circle</span>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-sm">
+<input checked="" class="rounded text-primary border-outline-variant focus:ring-primary" type="checkbox"/>
+<span class="text-sm text-on-surface">实时监控视图</span>
+</div>
+<div class="flex gap-md">
+<span class="material-symbols-outlined text-primary text-sm">check_circle</span>
+<span class="material-symbols-outlined text-outline text-sm opacity-20">circle</span>
+<span class="material-symbols-outlined text-outline text-sm opacity-20">circle</span>
+<span class="material-symbols-outlined text-outline text-sm opacity-20">circle</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Tree Item 2 -->
+<div class="p-md bg-surface-container-low/30">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer">chevron_right</span>
+<input checked="" class="rounded text-primary border-outline-variant focus:ring-primary" type="checkbox"/>
+<span class="font-bold text-on-surface">碳排管理</span>
+<span class="ml-auto text-xs text-on-surface-variant">已选择 4/4 项权限</span>
+</div>
+</div>
+<!-- Tree Item 3 -->
+<div class="p-md bg-surface-container-low/30">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer">chevron_right</span>
+<input checked="" class="rounded text-primary border-outline-variant focus:ring-primary" type="checkbox"/>
+<span class="font-bold text-on-surface">预警管理</span>
+<span class="ml-auto text-xs text-on-surface-variant">已选择 2/2 项权限</span>
+</div>
+</div>
+<!-- Tree Item 4 -->
+<div class="p-md bg-surface-container-low/30">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer">chevron_right</span>
+<input checked="" class="rounded text-primary border-outline-variant focus:ring-primary" type="checkbox"/>
+<span class="font-bold text-on-surface">报表中心</span>
+<span class="ml-auto text-xs text-on-surface-variant">已选择 6/6 项权限</span>
+</div>
+</div>
+<!-- Tree Item 5 -->
+<div class="p-md bg-surface-container-low/30">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer">chevron_right</span>
+<input checked="" class="rounded text-primary border-outline-variant focus:ring-primary" type="checkbox"/>
+<span class="font-bold text-on-surface">系统管理</span>
+<span class="ml-auto text-xs text-on-surface-variant">已选择 12/12 项权限</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Hint -->
+<div class="p-md border-t border-outline-variant bg-surface-container-low flex justify-end">
+<p class="text-sm text-outline flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">info</span>
+                        当前权限继承自：<span class="font-bold text-on-surface-variant">系统管理员</span> 角色，如需调整请修改角色权限
+                    </p>
+</div>
+</section>
+</div>
+</main>
+</body></html>

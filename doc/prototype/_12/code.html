@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>预警规则配置 - 能碳管理中心</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface": "#f7f9fc",
+                        "on-primary-fixed-variant": "#004590",
+                        "surface-container-highest": "#e0e3e6",
+                        "on-primary": "#ffffff",
+                        "secondary-container": "#adc3ff",
+                        "on-secondary-container": "#394f84",
+                        "surface-tint": "#005cbc",
+                        "on-secondary": "#ffffff",
+                        "surface-dim": "#d8dadd",
+                        "outline-variant": "#c1c6d6",
+                        "on-surface-variant": "#414753",
+                        "surface-bright": "#f7f9fc",
+                        "primary": "#0057b3",
+                        "secondary-fixed": "#dae2ff",
+                        "secondary": "#475d92",
+                        "tertiary-fixed-dim": "#ffb692",
+                        "surface-container-low": "#f2f4f7",
+                        "on-error": "#ffffff",
+                        "on-secondary-fixed-variant": "#2f4579",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed-dim": "#b1c5ff",
+                        "primary-container": "#0f6fde",
+                        "inverse-on-surface": "#eff1f4",
+                        "error-container": "#ffdad6",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-fixed": "#001b3f",
+                        "tertiary": "#973e00",
+                        "on-primary-container": "#f7f7ff",
+                        "inverse-primary": "#abc7ff",
+                        "on-tertiary": "#ffffff",
+                        "outline": "#727785",
+                        "on-tertiary-container": "#fff6f3",
+                        "primary-fixed": "#d7e2ff",
+                        "on-secondary-fixed": "#001947",
+                        "surface-container-high": "#e6e8eb",
+                        "surface-container": "#eceef1",
+                        "on-background": "#191c1e",
+                        "inverse-surface": "#2d3133",
+                        "tertiary-container": "#be5000",
+                        "on-surface": "#191c1e",
+                        "surface-variant": "#e0e3e6",
+                        "primary-fixed-dim": "#abc7ff",
+                        "on-tertiary-fixed": "#341100",
+                        "on-tertiary-fixed-variant": "#793000",
+                        "background": "#f7f9fc",
+                        "error": "#ba1a1a",
+                        "tertiary-fixed": "#ffdbcb"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "container-max": "1440px",
+                        "xl": "48px",
+                        "sm": "8px",
+                        "md": "16px",
+                        "gutter": "24px",
+                        "base": "4px",
+                        "lg": "24px"
+                    },
+                    "fontFamily": {
+                        "body-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "headline-lg": ["Inter"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .sidebar-active { background: rgba(15, 111, 222, 0.2); border-left: 4px solid #d7e2ff; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .drawer-shadow { box-shadow: -10px 0 30px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body class="bg-surface text-on-surface">
+<!-- Sidebar Shell -->
+<aside class="fixed left-0 top-0 h-full w-[280px] bg-secondary dark:bg-on-secondary-fixed-variant border-r border-outline-variant flex flex-col z-50">
+<div class="p-6">
+<h1 class="text-headline-md font-bold text-on-secondary flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary-fixed">bolt</span>
+                ⚡能碳管理中心 / XX集团
+            </h1>
+</div>
+<nav class="flex-1 px-2 space-y-1 overflow-y-auto">
+<div class="text-on-secondary/70 hover:text-on-secondary p-4 flex items-center gap-3 transition-colors cursor-pointer font-label-md">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+                📊综合看板
+            </div>
+<div class="group">
+<div class="text-on-secondary/70 hover:text-on-secondary p-4 flex items-center justify-between transition-colors cursor-pointer font-label-md">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined" data-icon="bolt">bolt</span>
+                        ⚡能耗管理
+                    </div>
+<span class="material-symbols-outlined text-sm">expand_more</span>
+</div>
+</div>
+<div class="group">
+<div class="text-on-secondary/70 hover:text-on-secondary p-4 flex items-center justify-between transition-colors cursor-pointer font-label-md">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined" data-icon="co2">co2</span>
+                        🌿碳排管理
+                    </div>
+<span class="material-symbols-outlined text-sm">expand_more</span>
+</div>
+</div>
+<!-- Alert Center - Expanded -->
+<div class="space-y-1">
+<div class="text-on-secondary p-4 flex items-center justify-between transition-colors cursor-pointer font-label-md">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined" data-icon="notifications_active">notifications_active</span>
+                        🔔预警中心
+                    </div>
+<span class="material-symbols-outlined text-sm">expand_less</span>
+</div>
+<div class="pl-12 space-y-1">
+<a class="block p-3 text-on-secondary/70 hover:text-on-secondary text-body-sm" href="#">预警消息列表</a>
+<a class="block p-3 text-on-primary bg-primary-container/20 border-l-4 border-primary-fixed flex items-center gap-3 text-body-sm" href="#">【预警规则配置】</a>
+</div>
+</div>
+<div class="text-on-secondary/70 hover:text-on-secondary p-4 flex items-center gap-3 transition-colors cursor-pointer font-label-md">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+                📋报表中心
+            </div>
+<div class="text-on-secondary/70 hover:text-on-secondary p-4 flex items-center justify-between transition-colors cursor-pointer font-label-md">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+                    ⚙️系统管理
+                </div>
+<span class="material-symbols-outlined text-sm">expand_more</span>
+</div>
+</nav>
+<!-- Sidebar Footer -->
+<div class="p-4 bg-on-secondary-fixed-variant/20 border-t border-outline-variant/30">
+<div class="flex items-center justify-between text-on-secondary">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center overflow-hidden border-2 border-primary-fixed">
+<img alt="张明" class="w-full h-full object-cover" data-alt="A professional headshot of a mature Asian male energy manager wearing a modern suit, captured in a clean office setting with soft, high-key lighting. The style is enterprise-grade, emphasizing reliability and authority, consistent with a high-end SaaS corporate dashboard. The background is slightly blurred to focus on the person." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCyNtVBOV3LJDy1ZIzqydHcxCLsz-QyhpqU3lc_pG5FM0czfMr8GD-1cHaiToQtUqc3G9_4bwEJFzsItP1g_M_zof_2stjefC8qy4A3dvqG-HZlCytuuHUgdOTpEqOLJI2zPD6p9mccBX19OpS0frVassP5QD8mbjTOuV813Zp-KGM34z680esnbaD40iIFe2IIHuQvs3VpHyfW41cGzCkem7PIBQl3qenecGgSEz44ULjbkuovCmrk-WgpOJ43_qg6s1OJ8DIlvpyg"/>
+</div>
+<div>
+<p class="text-label-md font-bold">张明</p>
+<p class="text-[12px] opacity-70">系统管理员</p>
+</div>
+</div>
+<button class="material-symbols-outlined hover:text-primary-fixed transition-colors">logout</button>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-[280px] min-h-screen flex flex-col relative overflow-hidden">
+<!-- Top Bar -->
+<header class="flex justify-between items-center w-full h-16 px-gutter bg-surface-container-lowest border-b border-outline-variant sticky top-0 z-40">
+<div>
+<nav class="flex gap-2 text-[12px] text-on-surface-variant mb-1">
+<span>首页</span> <span>&gt;</span> <span>预警中心</span> <span>&gt;</span> <span class="text-primary font-semibold">预警规则配置</span>
+</nav>
+<h2 class="font-headline-md text-headline-md text-primary">预警规则配置</h2>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container-low border border-outline-variant rounded-lg text-body-sm w-64 focus:ring-2 focus:ring-primary focus:outline-none" placeholder="搜索规则名称..." type="text"/>
+</div>
+<button class="bg-primary-container text-on-primary px-6 py-2 rounded-lg font-label-md flex items-center gap-2 hover:bg-primary transition-all" onclick="toggleDrawer()">
+<span class="material-symbols-outlined text-sm">add</span>
+                    新建规则
+                </button>
+</div>
+</header>
+<!-- Content Canvas -->
+<div class="p-gutter space-y-md">
+<!-- Tabs -->
+<div class="flex gap-sm border-b border-outline-variant mb-6">
+<button class="px-md py-3 text-label-md text-primary border-b-2 border-primary">能耗阈值预警</button>
+<button class="px-md py-3 text-label-md text-on-surface-variant hover:text-primary transition-colors">碳排放预警</button>
+<button class="px-md py-3 text-label-md text-on-surface-variant hover:text-primary transition-colors">数据质量预警</button>
+<button class="px-md py-3 text-label-md text-on-surface-variant hover:text-primary transition-colors">目标偏差预警</button>
+</div>
+<!-- Filter Bar -->
+<div class="bg-surface-container-lowest p-md rounded-lg border border-outline-variant flex flex-wrap items-end gap-md shadow-sm">
+<div class="space-y-1">
+<label class="text-[12px] font-bold text-on-surface-variant uppercase">能源品类</label>
+<select class="w-40 bg-surface border border-outline-variant rounded px-3 py-2 text-body-sm">
+<option>全部品类</option>
+<option>⚡ 电力</option>
+<option>🔥 天然气</option>
+<option>💧 自来水</option>
+</select>
+</div>
+<div class="space-y-1">
+<label class="text-[12px] font-bold text-on-surface-variant uppercase">适用组织</label>
+<select class="w-48 bg-surface border border-outline-variant rounded px-3 py-2 text-body-sm">
+<option>全部组织</option>
+<option>第一园区</option>
+<option>制造中心</option>
+</select>
+</div>
+<div class="space-y-1">
+<label class="text-[12px] font-bold text-on-surface-variant uppercase">状态</label>
+<select class="w-32 bg-surface border border-outline-variant rounded px-3 py-2 text-body-sm">
+<option>全部</option>
+<option>启用</option>
+<option>停用</option>
+</select>
+</div>
+<button class="bg-secondary text-on-secondary px-6 py-2 rounded font-label-md hover:opacity-90">查询</button>
+</div>
+<!-- Table Card -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant overflow-hidden shadow-sm">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container text-on-surface-variant text-[12px] font-bold">
+<tr>
+<th class="px-6 py-4">规则名称</th>
+<th class="px-6 py-4">能源品类</th>
+<th class="px-6 py-4">监控指标</th>
+<th class="px-6 py-4">预警条件</th>
+<th class="px-6 py-4">预警级别</th>
+<th class="px-6 py-4">适用组织</th>
+<th class="px-6 py-4">通知方式</th>
+<th class="px-6 py-4">状态</th>
+<th class="px-6 py-4 text-right">操作</th>
+</tr>
+</thead>
+<tbody class="text-body-sm divide-y divide-outline-variant">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-6 py-4 font-semibold text-primary">用电量突增预警</td>
+<td class="px-6 py-4 flex items-center gap-2">⚡ 电力</td>
+<td class="px-6 py-4">日用电量</td>
+<td class="px-6 py-4">当日 &gt; 计划量 × 150%</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-error-container text-on-error-container text-[11px] font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span> 严重
+                                </span>
+</td>
+<td class="px-6 py-4">全部组织</td>
+<td class="px-6 py-4">系统+短信</td>
+<td class="px-6 py-4">
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-10 h-5 bg-surface-container-highest peer-focus:ring-2 peer-focus:ring-primary rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary-container"></div>
+</label>
+</td>
+<td class="px-6 py-4 text-right space-x-3">
+<button class="text-primary hover:underline">编辑</button>
+<button class="text-primary hover:underline">复制</button>
+<button class="text-error hover:underline">删除</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-6 py-4 font-semibold text-primary">晚间异常用电</td>
+<td class="px-6 py-4 flex items-center gap-2">⚡ 电力</td>
+<td class="px-6 py-4">时耗电量</td>
+<td class="px-6 py-4">22:00-05:00 &gt; 50kWh</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant text-[11px] font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span> 警告
+                                </span>
+</td>
+<td class="px-6 py-4">物流仓储部</td>
+<td class="px-6 py-4">系统通知</td>
+<td class="px-6 py-4">
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-10 h-5 bg-surface-container-highest peer-focus:ring-2 peer-focus:ring-primary rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary-container"></div>
+</label>
+</td>
+<td class="px-6 py-4 text-right space-x-3">
+<button class="text-primary hover:underline">编辑</button>
+<button class="text-primary hover:underline">复制</button>
+<button class="text-error hover:underline">删除</button>
+</td>
+</tr>
+<!-- Repeat Rows... (Simulated) -->
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-6 py-4 font-semibold text-primary">自来水漏损预警</td>
+<td class="px-6 py-4 flex items-center gap-2">💧 自来水</td>
+<td class="px-6 py-4">日用水量</td>
+<td class="px-6 py-4">夜间流量 &gt; 0.5m³/h</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-container text-[11px] font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> 提示
+                                </span>
+</td>
+<td class="px-6 py-4">后勤处</td>
+<td class="px-6 py-4">系统+邮件</td>
+<td class="px-6 py-4">
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-10 h-5 bg-surface-container-highest peer-focus:ring-2 peer-focus:ring-primary rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary-container"></div>
+</label>
+</td>
+<td class="px-6 py-4 text-right space-x-3">
+<button class="text-primary hover:underline">编辑</button>
+<button class="text-primary hover:underline">复制</button>
+<button class="text-error hover:underline">删除</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-6 py-4 font-semibold text-primary">天然气超额提醒</td>
+<td class="px-6 py-4 flex items-center gap-2">🔥 天然气</td>
+<td class="px-6 py-4">月累计用量</td>
+<td class="px-6 py-4">当月用量 &gt; 预算 100%</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant text-[11px] font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span> 警告
+                                </span>
+</td>
+<td class="px-6 py-4">生产中心</td>
+<td class="px-6 py-4">系统+电话</td>
+<td class="px-6 py-4">
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox"/>
+<div class="w-10 h-5 bg-surface-container-highest peer-focus:ring-2 peer-focus:ring-primary rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary-container"></div>
+</label>
+</td>
+<td class="px-6 py-4 text-right space-x-3">
+<button class="text-primary hover:underline">编辑</button>
+<button class="text-primary hover:underline">复制</button>
+<button class="text-error hover:underline">删除</button>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="px-6 py-4 flex justify-between items-center text-body-sm text-on-surface-variant border-t border-outline-variant">
+<span>共 24 条规则</span>
+<div class="flex gap-2">
+<button class="p-1 hover:bg-surface-container rounded transition-colors"><span class="material-symbols-outlined text-sm">chevron_left</span></button>
+<button class="w-8 h-8 flex items-center justify-center bg-primary text-on-primary rounded font-bold">1</button>
+<button class="w-8 h-8 flex items-center justify-center hover:bg-surface-container rounded">2</button>
+<button class="w-8 h-8 flex items-center justify-center hover:bg-surface-container rounded">3</button>
+<button class="p-1 hover:bg-surface-container rounded transition-colors"><span class="material-symbols-outlined text-sm">chevron_right</span></button>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Side Drawer -->
+<div class="fixed right-0 top-0 h-full w-[520px] bg-surface-container-lowest drawer-shadow translate-x-0 transition-transform duration-300 z-[60] flex flex-col" id="ruleDrawer">
+<div class="px-8 py-6 border-b border-outline-variant flex justify-between items-center">
+<h3 class="font-headline-md text-primary">新建预警规则</h3>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-error transition-colors" onclick="toggleDrawer()">close</button>
+</div>
+<div class="flex-1 overflow-y-auto p-8 space-y-md">
+<div class="space-y-2">
+<label class="text-label-md text-on-surface-variant">规则名称 <span class="text-error">*</span></label>
+<input class="w-full border border-outline-variant rounded-lg p-3 text-body-sm focus:ring-2 focus:ring-primary focus:outline-none" placeholder="输入规则名称，如：用电突增预警" type="text"/>
+</div>
+<div class="grid grid-cols-2 gap-md">
+<div class="space-y-2">
+<label class="text-label-md text-on-surface-variant">预警类型 <span class="text-error">*</span></label>
+<select class="w-full border border-outline-variant rounded-lg p-3 text-body-sm">
+<option>能耗阈值预警</option>
+<option>碳排预警</option>
+<option>数据质量预警</option>
+<option>目标偏差预警</option>
+</select>
+</div>
+<div class="space-y-2">
+<label class="text-label-md text-on-surface-variant">能源品类 <span class="text-error">*</span></label>
+<select class="w-full border border-outline-variant rounded-lg p-3 text-body-sm">
+<option>⚡ 电力</option>
+<option>💧 自来水</option>
+<option>🔥 天然气</option>
+</select>
+</div>
+</div>
+<div class="space-y-2">
+<label class="text-label-md text-on-surface-variant">监控指标 <span class="text-error">*</span></label>
+<select class="w-full border border-outline-variant rounded-lg p-3 text-body-sm">
+<option>日用电量</option>
+<option>实时功率</option>
+<option>峰段用电</option>
+</select>
+</div>
+<div class="space-y-2 bg-surface-container-low p-4 rounded-lg border border-outline-variant">
+<label class="text-label-md text-on-surface-variant">预警条件构建器</label>
+<div class="flex items-center gap-2 mt-2">
+<div class="flex-1 bg-surface-container-lowest border border-outline-variant rounded p-2 text-body-sm">日用电量</div>
+<select class="w-16 border border-outline-variant rounded p-2 text-body-sm">
+<option>&gt;</option>
+<option>≥</option>
+<option>&lt;</option>
+</select>
+<input class="w-20 border border-outline-variant rounded p-2 text-body-sm" type="number" value="150"/>
+<span class="text-body-sm text-on-surface-variant font-bold">%</span>
+</div>
+<button class="mt-4 text-primary text-[12px] font-bold flex items-center gap-1 hover:underline">
+<span class="material-symbols-outlined text-[16px]">add_circle</span> 添加组合条件
+                    </button>
+</div>
+<div class="space-y-2">
+<label class="text-label-md text-on-surface-variant">预警级别 <span class="text-error">*</span></label>
+<div class="flex gap-md mt-2">
+<label class="flex items-center gap-2 cursor-pointer group">
+<input class="text-primary focus:ring-primary" name="level" type="radio"/>
+<span class="px-3 py-1 rounded bg-error-container text-on-error-container text-[12px] font-bold flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span> 严重
+                            </span>
+</label>
+<label class="flex items-center gap-2 cursor-pointer group">
+<input checked="" class="text-primary focus:ring-primary" name="level" type="radio"/>
+<span class="px-3 py-1 rounded bg-tertiary-fixed text-on-tertiary-fixed-variant text-[12px] font-bold flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span> 警告
+                            </span>
+</label>
+<label class="flex items-center gap-2 cursor-pointer group">
+<input class="text-primary focus:ring-primary" name="level" type="radio"/>
+<span class="px-3 py-1 rounded bg-secondary-fixed text-on-secondary-container text-[12px] font-bold flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> 提示
+                            </span>
+</label>
+</div>
+</div>
+<div class="space-y-2">
+<label class="text-label-md text-on-surface-variant">适用组织 <span class="text-error">*</span></label>
+<div class="w-full border border-outline-variant rounded-lg p-3 text-body-sm flex justify-between items-center cursor-pointer bg-surface-container-low">
+<span>全部组织</span>
+<span class="material-symbols-outlined text-sm">account_tree</span>
+</div>
+</div>
+<div class="space-y-2">
+<label class="text-label-md text-on-surface-variant">通知方式</label>
+<div class="flex flex-wrap gap-md mt-2">
+<label class="flex items-center gap-2 text-body-sm"><input checked="" class="rounded text-primary" type="checkbox"/> 系统通知</label>
+<label class="flex items-center gap-2 text-body-sm"><input checked="" class="rounded text-primary" type="checkbox"/> 短信</label>
+<label class="flex items-center gap-2 text-body-sm"><input class="rounded text-primary" type="checkbox"/> 邮件</label>
+<label class="flex items-center gap-2 text-body-sm"><input class="rounded text-primary" type="checkbox"/> 电话</label>
+</div>
+</div>
+<div class="space-y-2">
+<label class="text-label-md text-on-surface-variant">通知人员</label>
+<div class="flex flex-wrap gap-2 border border-outline-variant rounded-lg p-2 bg-surface-container-low min-h-[44px]">
+<span class="px-2 py-1 bg-primary-fixed text-on-primary-fixed rounded flex items-center gap-1 text-[12px]">张明 <span class="material-symbols-outlined text-[12px] cursor-pointer">close</span></span>
+<span class="px-2 py-1 bg-primary-fixed text-on-primary-fixed rounded flex items-center gap-1 text-[12px]">李华 <span class="material-symbols-outlined text-[12px] cursor-pointer">close</span></span>
+<span class="px-2 py-1 bg-primary-fixed text-on-primary-fixed rounded flex items-center gap-1 text-[12px]">部门负责人组 <span class="material-symbols-outlined text-[12px] cursor-pointer">close</span></span>
+<button class="material-symbols-outlined text-[18px] text-primary self-center ml-2">person_add</button>
+</div>
+</div>
+<div class="flex items-center justify-between pt-4">
+<label class="text-label-md text-on-surface-variant">规则状态</label>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-12 h-6 bg-surface-container-highest peer-focus:ring-2 peer-focus:ring-primary rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-container"></div>
+</label>
+</div>
+</div>
+<div class="p-8 border-t border-outline-variant bg-surface-container-low flex justify-end gap-md">
+<button class="px-8 py-2.5 rounded-lg border border-outline text-on-surface-variant font-label-md hover:bg-surface-container transition-colors" onclick="toggleDrawer()">取消</button>
+<button class="px-10 py-2.5 rounded-lg bg-primary-container text-on-primary font-label-md hover:bg-primary shadow-lg shadow-primary-container/20 transition-all">保存规则</button>
+</div>
+</div>
+</main>
+<script>
+        function toggleDrawer() {
+            const drawer = document.getElementById('ruleDrawer');
+            if (drawer.classList.contains('translate-x-0')) {
+                drawer.classList.remove('translate-x-0');
+                drawer.classList.add('translate-x-full');
+            } else {
+                drawer.classList.remove('translate-x-full');
+                drawer.classList.add('translate-x-0');
+            }
+        }
+    </script>
+</body></html>

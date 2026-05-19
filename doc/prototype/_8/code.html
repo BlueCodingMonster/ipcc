@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed": "#d7e2ff",
+                        "inverse-on-surface": "#eff1f4",
+                        "on-surface": "#191c1e",
+                        "tertiary-fixed-dim": "#ffb692",
+                        "secondary-fixed": "#dae2ff",
+                        "surface-container": "#eceef1",
+                        "on-error-container": "#93000a",
+                        "on-secondary": "#ffffff",
+                        "outline-variant": "#c1c6d6",
+                        "error": "#ba1a1a",
+                        "secondary-fixed-dim": "#b1c5ff",
+                        "secondary-container": "#adc3ff",
+                        "inverse-primary": "#abc7ff",
+                        "on-primary-container": "#f7f7ff",
+                        "primary": "#0057b3",
+                        "on-surface-variant": "#414753",
+                        "on-secondary-fixed": "#001947",
+                        "on-tertiary-fixed": "#341100",
+                        "inverse-surface": "#2d3133",
+                        "outline": "#727785",
+                        "surface-variant": "#e0e3e6",
+                        "on-tertiary-container": "#fff6f3",
+                        "on-secondary-fixed-variant": "#2f4579",
+                        "on-primary-fixed": "#001b3f",
+                        "on-primary-fixed-variant": "#004590",
+                        "primary-container": "#0f6fde",
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed": "#ffdbcb",
+                        "surface-container-lowest": "#ffffff",
+                        "background": "#f7f9fc",
+                        "tertiary-container": "#be5000",
+                        "surface": "#f7f9fc",
+                        "on-secondary-container": "#394f84",
+                        "tertiary": "#973e00",
+                        "surface-tint": "#005cbc",
+                        "on-background": "#191c1e",
+                        "surface-dim": "#d8dadd",
+                        "surface-container-low": "#f2f4f7",
+                        "on-error": "#ffffff",
+                        "primary-fixed-dim": "#abc7ff",
+                        "on-tertiary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "surface-container-high": "#e6e8eb",
+                        "secondary": "#475d92",
+                        "surface-bright": "#f7f9fc",
+                        "on-tertiary-fixed-variant": "#793000",
+                        "surface-container-highest": "#e0e3e6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "md": "16px",
+                        "xs": "4px",
+                        "xl": "48px",
+                        "container-max": "1440px",
+                        "lg": "24px",
+                        "gutter": "24px",
+                        "sm": "8px",
+                        "base": "4px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter"],
+                        "code-md": ["monospace"],
+                        "body-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "body-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "code-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .sidebar-active {
+            background-color: #0f6fde;
+            color: #f7f7ff;
+            border-radius: 0.5rem;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e0;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md">
+<!-- Side Navigation Bar -->
+<aside class="flex flex-col h-screen fixed left-0 top-0 py-lg w-[280px] bg-secondary dark:bg-on-secondary-fixed z-50">
+<div class="px-md mb-xl flex items-center gap-sm">
+<img alt="Energy Center Logo" class="w-10 h-10 object-contain" src="https://lh3.googleusercontent.com/aida/ADBb0ujwR98QxITM5Ap6BofEuVg84CoF8Bb_3tY7aooVm8Chgy3ZEn6tx9ULLB4hR4mx4yHyqG8SHnnjpxwxhprxUhDKIGq8BrpVbgUTo-lNhgmhyC-OgNZHE9MGBAE1oSQbzO5wpW44SeAvrFUqpssFQkyXNq5It7awkmigBjEJQVU5t9eHBC2uWp-4OoNMrF4VSS4WBTFXt1yIGNk_26O6EVv4dGcEH99WQkxIXLvHleXqFK9K8Faydk931RRt"/>
+<div>
+<h1 class="text-headline-sm font-headline-sm font-black text-on-secondary">能碳管理中心</h1>
+<p class="text-body-sm font-body-sm text-on-secondary opacity-70">Enterprise Management</p>
+</div>
+</div>
+<nav class="flex-1 space-y-xs px-sm overflow-y-auto custom-scrollbar">
+<!-- Active: Real-time Monitoring -->
+<a class="flex items-center gap-md py-sm px-md bg-primary-container text-on-primary-container rounded-lg mx-md scale-95 duration-100" href="#">
+<span class="material-symbols-outlined" data-icon="monitoring">monitoring</span>
+<span class="text-label-md font-label-md">实时监控</span>
+</a>
+<a class="flex items-center gap-md py-sm px-md text-on-secondary opacity-70 hover:opacity-100 mx-md hover:bg-on-secondary-fixed-variant transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="text-label-md font-label-md">能耗分析</span>
+</a>
+<a class="flex items-center gap-md py-sm px-md text-on-secondary opacity-70 hover:opacity-100 mx-md hover:bg-on-secondary-fixed-variant transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="eco">eco</span>
+<span class="text-label-md font-label-md">碳足迹</span>
+</a>
+<a class="flex items-center gap-md py-sm px-md text-on-secondary opacity-70 hover:opacity-100 mx-md hover:bg-on-secondary-fixed-variant transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="warning">warning</span>
+<span class="text-label-md font-label-md">预警中心</span>
+</a>
+<a class="flex items-center gap-md py-sm px-md text-on-secondary opacity-70 hover:opacity-100 mx-md hover:bg-on-secondary-fixed-variant transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="text-label-md font-label-md">系统设置</span>
+</a>
+</nav>
+<div class="px-md mt-md">
+<button class="w-full bg-primary text-on-primary py-sm rounded-lg font-label-md flex items-center justify-center gap-xs hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined text-[20px]" data-icon="download">download</span>
+                导出报告
+            </button>
+</div>
+<div class="mt-xl border-t border-on-secondary/10 pt-md">
+<a class="flex items-center gap-md py-sm px-md text-on-secondary opacity-70 hover:opacity-100 mx-md transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="text-label-md font-label-md">帮助中心</span>
+</a>
+<a class="flex items-center gap-md py-sm px-md text-on-secondary opacity-70 hover:opacity-100 mx-md transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="text-label-md font-label-md">退出登录</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-[280px] min-h-screen flex flex-col">
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 z-40 bg-surface-container-lowest dark:bg-inverse-surface border-b border-outline-variant dark:border-outline">
+<div class="flex justify-between items-center w-full px-lg h-16 max-w-container-max mx-auto">
+<div class="flex items-center gap-xl">
+<span class="text-headline-md font-headline-md font-bold text-primary dark:text-primary-fixed-dim">仪表盘</span>
+<nav class="hidden lg:flex items-center gap-lg">
+<a class="text-label-md font-label-md text-primary dark:text-primary-fixed-dim border-b-2 border-primary pb-1" href="#">仪表盘</a>
+<a class="text-label-md font-label-md text-on-surface-variant dark:text-outline-variant hover:text-primary transition-colors" href="#">能耗监测</a>
+<a class="text-label-md font-label-md text-on-surface-variant dark:text-outline-variant hover:text-primary transition-colors" href="#">碳排核算</a>
+<a class="text-label-md font-label-md text-on-surface-variant dark:text-outline-variant hover:text-primary transition-colors" href="#">智能预警</a>
+<a class="text-label-md font-label-md text-on-surface-variant dark:text-outline-variant hover:text-primary transition-colors" href="#">统计分析</a>
+</nav>
+</div>
+<div class="flex items-center gap-md">
+<div class="relative hidden md:block">
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-outline" data-icon="search">search</span>
+<input class="pl-xl pr-md py-xs rounded-full border border-outline-variant bg-surface-container-low text-body-sm w-64 focus:ring-2 focus:ring-primary focus:border-transparent outline-none" placeholder="搜索能耗详情..." type="text"/>
+</div>
+<button class="p-xs hover:bg-surface-container rounded-full text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-xs hover:bg-surface-container rounded-full text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<div class="h-8 w-8 rounded-full bg-primary-fixed flex items-center justify-center overflow-hidden border border-outline-variant">
+<img alt="User Profile Avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDvhHT5I8Rug9uFq_hMeS59TzhGd3cDtz8gBjb6qPW9VehQVY9VrU1qaGp6bLiRWBbuCfJo4IlCW80oaqn5wGw_O4muMbaKNuk_pMdj1lcJ-zTiCzZR3-9fFByR5VFxM3YJZyEQ0XSEXiRwsJCSVP1HCop2qpVAgdqI0fJE4637OWgVTMOE9cfTAt2RLUI8pehnVVHUAE0YaSxehCj3Lg0cfc0k7l_U1dgCsuVmF2e7lZqjfx-oOXQsayPh9_WH2oHTmvceZmlb9QNj"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Dashboard Content -->
+<div class="p-lg max-w-container-max mx-auto w-full space-y-lg">
+<!-- Greeting -->
+<div class="flex justify-between items-end">
+<div>
+<h2 class="text-headline-lg font-headline-lg text-on-surface">欢迎回来，系统管理员</h2>
+<p class="text-body-md text-on-surface-variant">今天是 2024年5月24日，您的能源系统运行平稳。</p>
+</div>
+<div class="flex gap-sm">
+<button class="px-md py-sm rounded-lg border border-primary text-primary font-label-md flex items-center gap-xs hover:bg-primary-fixed/20 transition-colors">
+<span class="material-symbols-outlined text-[18px]" data-icon="calendar_today">calendar_today</span>
+                        过去 24 小时
+                    </button>
+</div>
+</div>
+<!-- KPI Cards Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-md">
+<!-- KPI 1 -->
+<div class="bg-surface-container-lowest border border-outline-variant p-md rounded-xl flex flex-col justify-between">
+<div class="flex justify-between items-start">
+<div class="p-sm bg-primary-fixed/30 rounded-lg text-primary">
+<span class="material-symbols-outlined" data-icon="bolt">bolt</span>
+</div>
+<span class="text-success-600 flex items-center text-label-md text-[#1b8030]">
+<span class="material-symbols-outlined text-[18px]" data-icon="trending_down">trending_down</span>
+                            4.2%
+                        </span>
+</div>
+<div class="mt-md">
+<p class="text-label-md text-on-surface-variant">今日总能耗</p>
+<h3 class="text-headline-md font-headline-md">12,482 <span class="text-body-sm font-normal text-on-surface-variant">kWh</span></h3>
+</div>
+</div>
+<!-- KPI 2 -->
+<div class="bg-surface-container-lowest border border-outline-variant p-md rounded-xl flex flex-col justify-between">
+<div class="flex justify-between items-start">
+<div class="p-sm bg-tertiary-fixed/30 rounded-lg text-tertiary">
+<span class="material-symbols-outlined" data-icon="co2">co2</span>
+</div>
+<span class="text-on-surface-variant text-label-md">较上月同期</span>
+</div>
+<div class="mt-md">
+<p class="text-label-md text-on-surface-variant">本月碳排放总量</p>
+<h3 class="text-headline-md font-headline-md">842.5 <span class="text-body-sm font-normal text-on-surface-variant">tCO₂e</span></h3>
+</div>
+</div>
+<!-- KPI 3 -->
+<div class="bg-surface-container-lowest border border-outline-variant p-md rounded-xl flex flex-col justify-between">
+<div class="flex justify-between items-start">
+<div class="p-sm bg-error-container text-on-error-container rounded-lg">
+<span class="material-symbols-outlined" data-icon="notifications_active">notifications_active</span>
+</div>
+<span class="bg-secondary-container text-on-secondary-container text-[10px] px-sm py-xs rounded-full font-bold">处理中</span>
+</div>
+<div class="mt-md">
+<p class="text-label-md text-on-surface-variant">智能预警数量</p>
+<h3 class="text-headline-md font-headline-md">12 <span class="text-body-sm font-normal text-on-surface-variant">项待办</span></h3>
+</div>
+</div>
+<!-- KPI 4 -->
+<div class="bg-surface-container-lowest border border-outline-variant p-md rounded-xl flex flex-col justify-between">
+<div class="flex justify-between items-start">
+<div class="p-sm bg-secondary-fixed/30 rounded-lg text-secondary">
+<span class="material-symbols-outlined" data-icon="target">target</span>
+</div>
+<span class="text-primary font-bold text-label-md">进行中</span>
+</div>
+<div class="mt-md">
+<p class="text-label-md text-on-surface-variant">节能达成率</p>
+<div class="flex items-center gap-sm">
+<h3 class="text-headline-md font-headline-md">92.4%</h3>
+<div class="flex-1 h-2 bg-surface-container rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 92.4%"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Middle Section: Main Chart & Pie Chart -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-lg">
+<!-- Large Multi-line Chart Area -->
+<div class="lg:col-span-2 bg-surface-container-lowest border border-outline-variant rounded-xl p-lg flex flex-col">
+<div class="flex justify-between items-center mb-lg">
+<h4 class="text-headline-md font-headline-md text-on-surface">实时用能趋势</h4>
+<div class="flex gap-md">
+<div class="flex items-center gap-xs">
+<div class="w-3 h-3 rounded-full bg-primary"></div>
+<span class="text-label-md text-on-surface-variant">电 (kWh)</span>
+</div>
+<div class="flex items-center gap-xs">
+<div class="w-3 h-3 rounded-full bg-secondary"></div>
+<span class="text-label-md text-on-surface-variant">水 (m³)</span>
+</div>
+<div class="flex items-center gap-xs">
+<div class="w-3 h-3 rounded-full bg-tertiary"></div>
+<span class="text-label-md text-on-surface-variant">气 (m³)</span>
+</div>
+</div>
+</div>
+<!-- Chart Placeholder with custom stylized background pattern -->
+<div class="flex-1 min-h-[300px] bg-surface-container-low rounded-lg relative overflow-hidden flex flex-col justify-end p-md">
+<div class="absolute inset-0 opacity-10 flex items-end">
+<svg class="w-full h-full" preserveaspectratio="none" viewbox="0 0 1000 400">
+<path d="M0,350 Q100,320 200,340 T400,300 T600,310 T800,220 T1000,280 L1000,400 L0,400 Z" fill="#0057b3"></path>
+<path d="M0,320 Q150,280 300,310 T600,250 T900,270 T1000,200 L1000,400 L0,400 Z" fill="#475d92" opacity="0.5"></path>
+<path d="M0,380 Q200,350 400,370 T800,330 T1000,360 L1000,400 L0,400 Z" fill="#973e00" opacity="0.3"></path>
+</svg>
+</div>
+<div class="flex justify-between border-t border-outline-variant/30 pt-sm">
+<span class="text-body-sm text-on-surface-variant">00:00</span>
+<span class="text-body-sm text-on-surface-variant">06:00</span>
+<span class="text-body-sm text-on-surface-variant">12:00</span>
+<span class="text-body-sm text-on-surface-variant">18:00</span>
+<span class="text-body-sm text-on-surface-variant">24:00</span>
+</div>
+</div>
+</div>
+<!-- Carbon Footprint Distribution -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-lg flex flex-col">
+<h4 class="text-headline-md font-headline-md text-on-surface mb-lg">碳足迹分布</h4>
+<div class="flex-1 flex flex-col items-center justify-center">
+<div class="relative w-48 h-48 mb-lg">
+<!-- SVG Donut Chart representation -->
+<svg class="w-full h-full -rotate-90">
+<circle cx="96" cy="96" fill="transparent" r="80" stroke="#eceef1" stroke-width="24"></circle>
+<circle cx="96" cy="96" fill="transparent" r="80" stroke="#0057b3" stroke-dasharray="350 152" stroke-width="24"></circle>
+<circle cx="96" cy="96" fill="transparent" r="80" stroke="#475d92" stroke-dasharray="100 402" stroke-dashoffset="-350" stroke-width="24"></circle>
+<circle cx="96" cy="96" fill="transparent" r="80" stroke="#973e00" stroke-dasharray="52 450" stroke-dashoffset="-450" stroke-width="24"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-headline-md font-bold text-on-surface">100%</span>
+<span class="text-label-md text-on-surface-variant">总排放</span>
+</div>
+</div>
+<div class="w-full space-y-sm">
+<div class="flex justify-between items-center px-sm py-xs hover:bg-surface-container rounded-lg">
+<div class="flex items-center gap-sm">
+<div class="w-3 h-3 rounded-sm bg-primary"></div>
+<span class="text-label-md">直接排放 (Scope 1)</span>
+</div>
+<span class="text-label-md font-bold">64.5%</span>
+</div>
+<div class="flex justify-between items-center px-sm py-xs hover:bg-surface-container rounded-lg">
+<div class="flex items-center gap-sm">
+<div class="w-3 h-3 rounded-sm bg-secondary"></div>
+<span class="text-label-md">能源间接排放 (Scope 2)</span>
+</div>
+<span class="text-label-md font-bold">22.8%</span>
+</div>
+<div class="flex justify-between items-center px-sm py-xs hover:bg-surface-container rounded-lg">
+<div class="flex items-center gap-sm">
+<div class="w-3 h-3 rounded-sm bg-tertiary"></div>
+<span class="text-label-md">其他间接排放 (Scope 3)</span>
+</div>
+<span class="text-label-md font-bold">12.7%</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Section: Alert Center & Details -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-lg">
+<!-- Real-time Alert Center -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-lg">
+<div class="flex justify-between items-center mb-md">
+<h4 class="text-headline-md font-headline-md text-on-surface">实时预警中心</h4>
+<button class="text-primary text-label-md hover:underline">查看全部</button>
+</div>
+<div class="space-y-sm">
+<!-- Alert 1: Critical -->
+<div class="flex items-center gap-md p-md bg-error-container/20 border border-error/10 rounded-lg">
+<div class="text-error">
+<span class="material-symbols-outlined font-variation-settings: 'FILL' 1;" data-icon="error">error</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between">
+<p class="text-label-md font-bold text-on-surface">A栋数据中心电压异常波动</p>
+<span class="text-body-sm text-on-surface-variant">10:24</span>
+</div>
+<p class="text-body-sm text-on-surface-variant mt-xs">电压超出预设范围 (+15%)，建议立即检查配电柜。</p>
+</div>
+<span class="px-sm py-xs bg-error text-on-error text-[10px] rounded-md font-bold">紧急</span>
+</div>
+<!-- Alert 2: Warning -->
+<div class="flex items-center gap-md p-md bg-tertiary-fixed/20 border border-tertiary/10 rounded-lg">
+<div class="text-tertiary">
+<span class="material-symbols-outlined font-variation-settings: 'FILL' 1;" data-icon="warning">warning</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between">
+<p class="text-label-md font-bold text-on-surface">二号车间压缩空气泄露预警</p>
+<span class="text-body-sm text-on-surface-variant">09:45</span>
+</div>
+<p class="text-body-sm text-on-surface-variant mt-xs">检测到非工作时段气压持续下降，疑似管路渗漏。</p>
+</div>
+<span class="px-sm py-xs bg-tertiary text-on-tertiary text-[10px] rounded-md font-bold">警告</span>
+</div>
+<!-- Alert 3: Info -->
+<div class="flex items-center gap-md p-md bg-secondary-fixed/20 border border-secondary/10 rounded-lg">
+<div class="text-secondary">
+<span class="material-symbols-outlined" data-icon="info">info</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between">
+<p class="text-label-md font-bold text-on-surface">能效指标月度达成预测</p>
+<span class="text-body-sm text-on-surface-variant">08:00</span>
+</div>
+<p class="text-body-sm text-on-surface-variant mt-xs">基于当前用能速率，本月预计可超越节能目标 5%。</p>
+</div>
+<span class="px-sm py-xs bg-secondary text-on-secondary text-[10px] rounded-md font-bold">提示</span>
+</div>
+</div>
+</div>
+<!-- Asset Overview / Location Map Placeholder -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden flex flex-col relative">
+<div class="absolute top-md left-md z-10 bg-surface-container-lowest/90 backdrop-blur-sm p-sm rounded-lg border border-outline-variant">
+<h5 class="text-label-md font-bold text-on-surface">园区能效分布图</h5>
+<p class="text-[10px] text-on-surface-variant">当前显示：实时用电负荷</p>
+</div>
+<div class="flex-1 bg-surface-container-low min-h-[300px]">
+<img class="w-full h-full object-cover" data-alt="A highly detailed 3D isometric representation of a modern industrial smart park. The buildings are sleek and minimalist with glowing blue power grid lines tracing the connections between them. The lighting is early morning soft blue and amber, giving it a technical and clean corporate feel. Large glass windows reflect the surrounding green energy initiatives like solar panels and wind turbines in the distance." src="https://lh3.googleusercontent.com/aida-public/AB6AXuALxxiql9dJqjbp4z0Yu0XAZlit_WfRm0qv495IX0K-OZ8w2ftbOAoxosXz33zDUKMIwEH8E-ZzW3zmNmUkLHtSbTsbKO5GGSsfoafe3kTGGeu4ouqYtLNCaLsZC-Mf9vz3PQ6yrM9nOBQIH0gtRjVHwq5SCUBJsIeIqx0Do_GsT2nsQxbbcVKwDbSLlWN2Kepmibi2TYUCQGtPl3f7BOKBETUhSZDEkWvE5mZypG-Y8ZO-fAlMptpn-IvAC-ul_DTIQKBSAGElZV5a"/>
+</div>
+<div class="p-md flex justify-between items-center bg-surface-container-lowest border-t border-outline-variant">
+<div class="flex -space-x-2">
+<div class="w-8 h-8 rounded-full border-2 border-white bg-primary text-[10px] flex items-center justify-center text-white">A</div>
+<div class="w-8 h-8 rounded-full border-2 border-white bg-secondary text-[10px] flex items-center justify-center text-white">B</div>
+<div class="w-8 h-8 rounded-full border-2 border-white bg-tertiary text-[10px] flex items-center justify-center text-white">C</div>
+</div>
+<button class="px-md py-sm bg-primary text-on-primary rounded-lg text-label-md hover:opacity-90">进入园区监控</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<footer class="mt-auto border-t border-outline-variant bg-surface-container-low dark:bg-surface-dim">
+<div class="flex flex-col md:flex-row justify-between items-center px-lg py-md w-full max-w-container-max mx-auto">
+<div class="flex items-center gap-sm mb-sm md:mb-0">
+<span class="text-label-md font-bold text-on-surface-variant">企业能碳管理中心</span>
+<span class="text-body-sm text-on-surface-variant">© 2024. All Rights Reserved.</span>
+</div>
+<div class="flex gap-lg">
+<a class="text-body-sm text-on-surface-variant hover:text-primary transition-colors hover:underline" href="#">隐私政策</a>
+<a class="text-body-sm text-on-surface-variant hover:text-primary transition-colors hover:underline" href="#">服务条款</a>
+<a class="text-body-sm text-on-surface-variant hover:text-primary transition-colors hover:underline" href="#">联系我们</a>
+</div>
+</div>
+</footer>
+</main>
+</body></html>

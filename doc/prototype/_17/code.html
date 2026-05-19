@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>登录 - 企业能碳管理中心</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface": "#191c1e",
+                        "on-error-container": "#93000a",
+                        "on-primary-container": "#f7f7ff",
+                        "error-container": "#ffdad6",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-highest": "#e0e3e6",
+                        "on-surface-variant": "#414753",
+                        "on-primary-fixed": "#001b3f",
+                        "secondary-fixed-dim": "#b1c5ff",
+                        "on-error": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "surface-container-high": "#e6e8eb",
+                        "surface-container": "#eceef1",
+                        "tertiary-container": "#be5000",
+                        "primary-fixed": "#d7e2ff",
+                        "surface": "#f7f9fc",
+                        "secondary-fixed": "#dae2ff",
+                        "outline": "#727785",
+                        "surface-variant": "#e0e3e6",
+                        "on-tertiary-fixed": "#341100",
+                        "on-secondary-container": "#394f84",
+                        "on-tertiary-container": "#fff6f3",
+                        "on-secondary-fixed-variant": "#2f4579",
+                        "on-primary": "#ffffff",
+                        "on-background": "#191c1e",
+                        "inverse-surface": "#2d3133",
+                        "error": "#ba1a1a",
+                        "inverse-primary": "#abc7ff",
+                        "tertiary-fixed": "#ffdbcb",
+                        "primary": "#0057b3",
+                        "inverse-on-surface": "#eff1f4",
+                        "primary-fixed-dim": "#abc7ff",
+                        "surface-container-low": "#f2f4f7",
+                        "secondary-container": "#adc3ff",
+                        "on-secondary-fixed": "#001947",
+                        "surface-dim": "#d8dadd",
+                        "tertiary-fixed-dim": "#ffb692",
+                        "surface-tint": "#005cbc",
+                        "primary-container": "#0f6fde",
+                        "on-tertiary": "#ffffff",
+                        "tertiary": "#973e00",
+                        "on-primary-fixed-variant": "#004590",
+                        "background": "#f7f9fc",
+                        "surface-bright": "#f7f9fc",
+                        "secondary": "#475d92",
+                        "on-tertiary-fixed-variant": "#793000",
+                        "outline-variant": "#c1c6d6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xl": "48px",
+                        "lg": "24px",
+                        "xs": "4px",
+                        "md": "16px",
+                        "container-max": "1440px",
+                        "gutter": "24px",
+                        "sm": "8px",
+                        "base": "4px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Inter"],
+                        "code-md": ["monospace"],
+                        "body-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "headline-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "code-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md min-h-screen overflow-hidden">
+<main class="flex h-screen w-full">
+<!-- Left Section: Feature Showcase (60%) -->
+<section class="hidden md:flex flex-col w-[60%] bg-gradient-to-br from-[#0A2558] to-[#1a4a8a] relative p-xl overflow-hidden">
+<!-- Decorative Background Element -->
+<div class="absolute top-[-10%] right-[-10%] w-[600px] h-[600px] bg-primary opacity-10 rounded-full blur-[120px]"></div>
+<!-- Branding -->
+<div class="flex items-center gap-md z-10">
+<div class="w-12 h-12 rounded-full bg-white flex items-center justify-center shadow-lg">
+<span class="material-symbols-outlined text-primary text-headline-md" style="font-variation-settings: 'FILL' 1;">bolt</span>
+</div>
+<h1 class="text-white font-headline-md text-headline-md tracking-tight">企业能碳管理中心</h1>
+</div>
+<!-- Feature Glassmorphism Cards -->
+<div class="flex-1 flex flex-col justify-center gap-lg max-w-[560px] z-10 mt-xl">
+<!-- Feature 1 -->
+<div class="glass-card p-lg rounded-xl transform hover:translate-x-2 transition-transform duration-300">
+<div class="flex gap-md">
+<div class="text-display-lg opacity-90 leading-none">📊</div>
+<div>
+<h3 class="text-white font-headline-md text-headline-md mb-xs">实时能耗监测</h3>
+<p class="text-white opacity-80 font-body-md text-body-md">集团/工厂/车间多级能耗数据实时采集与展示</p>
+</div>
+</div>
+</div>
+<!-- Feature 2 -->
+<div class="glass-card p-lg rounded-xl transform hover:translate-x-2 transition-transform duration-300">
+<div class="flex gap-md">
+<div class="text-display-lg opacity-90 leading-none">🌿</div>
+<div>
+<h3 class="text-white font-headline-md text-headline-md mb-xs">碳排核算管理</h3>
+<p class="text-white opacity-80 font-body-md text-body-md">基于GHG协议的全范围碳排放核算与跟踪</p>
+</div>
+</div>
+</div>
+<!-- Feature 3 -->
+<div class="glass-card p-lg rounded-xl transform hover:translate-x-2 transition-transform duration-300">
+<div class="flex gap-md">
+<div class="text-display-lg opacity-90 leading-none">🔔</div>
+<div>
+<h3 class="text-white font-headline-md text-headline-md mb-xs">智能预警管控</h3>
+<p class="text-white opacity-80 font-body-md text-body-md">多维度阈值预警，异常数据自动推送与闭环处理</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Copy -->
+<div class="z-10 mt-auto">
+<p class="text-white opacity-40 font-body-sm text-body-sm">© 2024 企业能碳管理平台 v2.0</p>
+</div>
+<!-- Abstract Background Graphic -->
+<div class="absolute bottom-0 right-0 w-full h-[400px] opacity-20 pointer-events-none">
+<div class="w-full h-full bg-no-repeat bg-right-bottom" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAeRORyZArly8AjBYQn39qDcqZ_hJ9rHaytY3_Ol9RrrDeXKIrjpL9ThoZyRLjkz3d-0jMb-wt4nyrCIF6rE26kwhEn17gJxzejfFvBCqFBLE5l5xuiHyVaND09bvqBlWvkURONigYUABjz3ngyDuoFJYrqkhwGdSfWDgvmSeQA0GPST8fEyOTD1vPd_C66t9r7kn8IEeR9By5D1qvTzcb4qsdUAk7vp8PiEG2_xeIPViTepuTZ-0nVJDcWi4jbt3nnICUHp_kUGMnW');"></div>
+</div>
+</section>
+<!-- Right Section: Login Form (40%) -->
+<section class="w-full md:w-[40%] bg-surface flex flex-col items-center justify-center p-lg relative">
+<!-- Mobile Header (Only visible on small screens) -->
+<div class="md:hidden absolute top-lg left-lg flex items-center gap-sm">
+<div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-body-md" style="font-variation-settings: 'FILL' 1;">bolt</span>
+</div>
+<span class="font-headline-md text-on-surface text-body-md">能碳管理中心</span>
+</div>
+<div class="w-full max-w-[400px]">
+<div class="mb-xl text-center md:text-left">
+<h2 class="text-on-surface font-headline-lg text-headline-lg mb-xs">欢迎回来</h2>
+<p class="text-on-surface-variant font-body-md text-body-md">请登录您的账户</p>
+</div>
+<!-- Login Form -->
+<form class="space-y-lg" onsubmit="event.preventDefault();">
+<!-- Username Field -->
+<div class="space-y-xs">
+<label class="text-on-surface-variant font-label-md text-label-md px-base">用户名</label>
+<div class="relative">
+<input class="w-full h-12 bg-surface-container-lowest border border-outline-variant rounded-lg px-md font-body-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all placeholder:text-outline" placeholder="请输入用户名/手机号" type="text"/>
+</div>
+</div>
+<!-- Password Field -->
+<div class="space-y-xs">
+<label class="text-on-surface-variant font-label-md text-label-md px-base">密码</label>
+<div class="relative flex items-center">
+<input class="w-full h-12 bg-surface-container-lowest border border-outline-variant rounded-lg px-md font-body-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all placeholder:text-outline pr-12" id="password-input" placeholder="请输入密码" type="password"/>
+<button class="absolute right-md text-on-surface-variant hover:text-primary transition-colors focus:outline-none" onclick="togglePassword()" type="button">
+<span class="material-symbols-outlined" id="password-toggle-icon">visibility</span>
+</button>
+</div>
+</div>
+<!-- Helpers -->
+<div class="flex items-center justify-between">
+<label class="flex items-center gap-sm cursor-pointer group">
+<div class="relative flex items-center">
+<input class="peer h-5 w-5 rounded border-outline-variant text-primary focus:ring-primary-container" type="checkbox"/>
+</div>
+<span class="text-on-surface-variant font-body-sm text-body-sm group-hover:text-on-surface transition-colors">记住我</span>
+</label>
+<a class="text-primary font-label-md text-label-md hover:underline transition-all" href="#">忘记密码？</a>
+</div>
+<!-- Submit Button -->
+<button class="w-full h-12 bg-primary-container text-on-primary-container font-headline-md text-body-md rounded-lg shadow-sm hover:brightness-110 active:scale-[0.98] transition-all">
+                        登录
+                    </button>
+</form>
+<!-- Divider -->
+<div class="relative my-xl">
+<div class="absolute inset-0 flex items-center">
+<span class="w-full border-t border-outline-variant"></span>
+</div>
+<div class="relative flex justify-center text-label-md font-label-md">
+<span class="bg-surface px-md text-on-surface-variant">其他方式登录</span>
+</div>
+</div>
+<!-- Social Logins -->
+<div class="flex justify-center gap-lg">
+<button class="flex flex-col items-center gap-xs group focus:outline-none">
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center border border-outline-variant group-hover:bg-primary-fixed group-hover:border-primary transition-all">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary">chat_bubble</span>
+</div>
+<span class="text-on-surface-variant font-label-md text-body-sm">企业微信</span>
+</button>
+<button class="flex flex-col items-center gap-xs group focus:outline-none">
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center border border-outline-variant group-hover:bg-primary-fixed group-hover:border-primary transition-all">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary">rocket_launch</span>
+</div>
+<span class="text-on-surface-variant font-label-md text-body-sm">钉钉</span>
+</button>
+</div>
+<!-- Footer Support -->
+<div class="mt-xl text-center">
+<p class="text-on-surface-variant font-body-sm text-body-sm opacity-60">如需开通账号，请联系系统管理员</p>
+</div>
+</div>
+</section>
+</main>
+<script>
+        function togglePassword() {
+            const input = document.getElementById('password-input');
+            const icon = document.getElementById('password-toggle-icon');
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.innerText = 'visibility_off';
+            } else {
+                input.type = 'password';
+                icon.innerText = 'visibility';
+            }
+        }
+    </script>
+</body></html>

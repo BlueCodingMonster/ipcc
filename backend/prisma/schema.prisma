@@ -1,0 +1,437 @@
+// ============================================================
+// 企业能碳管理中心 — Prisma Schema
+// 对应核心数据模型 v0.2（已确认27项待确认事项）
+// 文档参考：doc/design/核心数据模型.md
+// ============================================================
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ============================================================
+// 枚举定义
+// ============================================================
+
+/// 组织层级
+enum OrgLevel {
+  GROUP      // 集团
+  SUBSIDIARY // 子公司
+  FACTORY    // 工厂/基地
+  WORKSHOP   // 车间/部门
+  OTHER      // 其他
+
+  @@map("org_level")
+}
+
+/// 数据来源
+enum DataSource {
+  AUTO     // 仪表自动采集（预留）
+  IMPORT   // 文件批量导入
+  MANUAL   // 手工录入
+  ESTIMATE // 估算补录
+
+  @@map("data_source")
+}
+
+/// 采集周期
+enum CollectCycle {
+  HOURLY  // 小时
+  DAILY   // 日
+  MONTHLY // 月
+
+  @@map("collect_cycle")
+}
+
+/// 周期类型（能耗记录 / 产值的统计粒度）
+enum PeriodType {
+  DAILY   // 日度：YYYY-MM-DD
+  MONTHLY // 月度：YYYY-MM
+  YEARLY  // 年度：YYYY
+
+  @@map("period_type")
+}
+
+/// 记录状态
+enum RecordStatus {
+  DRAFT     // 草稿
+  PENDING   // 待审核/待确认
+  CONFIRMED // 已确认（触发实时聚合）
+  REJECTED  // 已退回
+  VOID      // 已作废
+
+  @@map("record_status")
+}
+
+/// 修正操作类型
+enum CorrectionAction {
+  UPDATE // 修正值
+  VOID   // 作废记录
+
+  @@map("correction_action")
+}
+
+/// 预警级别
+enum AlertLevel {
+  INFO     // 提示
+  WARNING  // 警告
+  CRITICAL // 严重
+
+  @@map("alert_level")
+}
+
+/// 预警状态
+enum AlertStatus {
+  OPEN     // 未处理
+  HANDLING // 处理中
+  CLOSED   // 已关闭
+
+  @@map("alert_status")
+}
+
+/// 电网区域（对应华北/东北/华东/华中/西北/南方6大区域电网）
+enum GridRegion {
+  NORTH     // 华北电网
+  NORTHEAST // 东北电网
+  EAST      // 华东电网
+  CENTRAL   // 华中电网
+  NORTHWEST // 西北电网
+  SOUTH     // 南方电网
+
+  @@map("grid_region")
+}
+
+/// 角色编码（与角色权限划分.md保持一致）
+enum RoleCode {
+  ADMIN          // 系统管理员：全系统权限
+  GROUP_MANAGER  // 集团管理人员：集团范围只读 + 报表
+  ORG_MANAGER    // 子公司管理人员：本单位全权 + 审核
+  ENERGY_OFFICER // 工厂/车间能源管理员：数据录入、修正
+  VIEWER         // 只读用户：仅查看报表
+
+  @@map("role_code")
+}
+
+// ============================================================
+// 主数据：组织台账
+// ============================================================
+
+/// 企业主体（最顶层对象）
+model Company {
+  id           String     @id @default(cuid())
+  name         String     @db.VarChar(200)           // 企业全称
+  shortName    String?    @map("short_name") @db.VarChar(50) // 企业简称
+  industryCode String     @map("industry_code") @db.VarChar(20)  // GB/T 4754 行业编码，如 C26
+  industryName String     @map("industry_name") @db.VarChar(100) // 行业名称
+  unifiedCode  String     @unique @map("unified_code") @db.VarChar(18) // 统一社会信用代码
+  contact      String?    @db.VarChar(50)
+  address      String?    @db.VarChar(300)
+  gridRegion   GridRegion @map("grid_region") // 所属区域电网，影响电力排放因子选取
+  isActive     Boolean    @default(true) @map("is_active")
+  createdAt    DateTime   @default(now()) @map("created_at")
+  updatedAt    DateTime   @updatedAt @map("updated_at")
+
+  orgUnits OrgUnit[]
+
+  @@map("companies")
+}
+
+/// 组织单元（树形结构，支持多层级：集团→子公司→工厂→车间）
+model OrgUnit {
+  id        String   @id @default(cuid())
+  companyId String   @map("company_id")
+  parentId  String?  @map("parent_id")      // 父节点 ID，顶层为 null
+  name      String   @db.VarChar(100)
+  code      String   @db.VarChar(50)        // 同一企业内唯一编码
+  level     OrgLevel
+  isActive  Boolean  @default(true) @map("is_active")
+  sortOrder Int      @default(0) @map("sort_order") // 同级排序
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  company          Company          @relation(fields: [companyId], references: [id])
+  parent           OrgUnit?         @relation("OrgTree", fields: [parentId], references: [id])
+  children         OrgUnit[]        @relation("OrgTree")
+  measurePoints    MeasurePoint[]
+  equipment        Equipment[]
+  energyRecords    EnergyRecord[]
+  productionValues ProductionValue[]
+  alertRules       AlertRule[]
+  alertRecords     AlertRecord[]
+  userRoles        UserRole[]
+
+  @@unique([companyId, code])
+  @@map("org_units")
+}
+
+/// 计量点（能耗数据的最小采集单位）
+model MeasurePoint {
+  id           String       @id @default(cuid())
+  orgUnitId    String       @map("org_unit_id")
+  energyTypeId String       @map("energy_type_id")
+  inputUnitId  String       @map("input_unit_id")  // 该计量点使用的录入单位
+  code         String       @db.VarChar(50)
+  name         String       @db.VarChar(100)
+  isMainMeter  Boolean      @default(false) @map("is_main_meter") // 是否为主计量表
+  dataSource   DataSource   @map("data_source")
+  collectCycle CollectCycle @map("collect_cycle")
+  meterId      String?      @map("meter_id") @db.VarChar(50) // 仪表编号（对接IoT预留）
+  installDate  DateTime?    @map("install_date") @db.Date
+  isActive     Boolean      @default(true) @map("is_active")
+  remarks      String?      @db.Text
+  createdAt    DateTime     @default(now()) @map("created_at")
+  updatedAt    DateTime     @updatedAt @map("updated_at")
+
+  orgUnit       OrgUnit        @relation(fields: [orgUnitId], references: [id])
+  energyType    EnergyType     @relation(fields: [energyTypeId], references: [id])
+  inputUnit     UnitConversion @relation(fields: [inputUnitId], references: [id])
+  energyRecords EnergyRecord[]
+  alertRecords  AlertRecord[]
+
+  @@unique([orgUnitId, code])
+  @@map("measure_points")
+}
+
+/// 设备台账
+model Equipment {
+  id            String    @id @default(cuid())
+  orgUnitId     String    @map("org_unit_id")
+  code          String    @db.VarChar(50)
+  name          String    @db.VarChar(100)
+  equipmentType String    @map("equipment_type") @db.VarChar(50) // 设备类型，如：空压机、锅炉
+  ratedPower    Float?    @map("rated_power")    // 额定功率（kW），可选
+  installDate   DateTime? @map("install_date") @db.Date
+  isActive      Boolean   @default(true) @map("is_active")
+  remarks       String?   @db.Text
+  createdAt     DateTime  @default(now()) @map("created_at")
+  updatedAt     DateTime  @updatedAt @map("updated_at")
+
+  orgUnit OrgUnit @relation(fields: [orgUnitId], references: [id])
+
+  @@unique([orgUnitId, code])
+  @@map("equipment")
+}
+
+// ============================================================
+// 主数据：能源品类与单位
+// ============================================================
+
+/// 能源品类字典（电/水/气/热/煤等）
+model EnergyType {
+  id           String   @id @default(cuid())
+  code         String   @unique @db.VarChar(20) // 如：ELEC / GAS / WATER / STEAM / COAL
+  name         String   @db.VarChar(50)         // 如：电力 / 天然气 / 水 / 蒸汽 / 原煤
+  standardUnit String   @map("standard_unit") @db.VarChar(20) // 标准计量单位，如：kWh / m³ / t
+  tceFactorRef Float    @map("tce_factor_ref")  // 折标煤系数参考值（GB/T 2589），如电力：0.1229 kgce/kWh
+  isActive     Boolean  @default(true) @map("is_active")
+  sortOrder    Int      @default(0) @map("sort_order")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  unitConversions UnitConversion[]
+  measurePoints   MeasurePoint[]
+  energyRecords   EnergyRecord[]
+  alertRules      AlertRule[]
+
+  @@map("energy_types")
+}
+
+/// 单位换算配置（录入单位 → 标准单位）
+/// 支持全品类自定义录入单位，解决蒸汽压力等带来的计量偏差
+model UnitConversion {
+  id               String  @id @default(cuid())
+  energyTypeId     String  @map("energy_type_id")
+  unitCode         String  @map("unit_code") @db.VarChar(20)  // 录入单位编码，如：GJ / kcal
+  unitName         String  @map("unit_name") @db.VarChar(50)  // 录入单位名称，如：吉焦 / 千卡
+  toStandardFactor Float   @map("to_standard_factor")         // 换算系数：1 录入单位 = X 标准单位
+  isCustomFactor   Boolean @default(false) @map("is_custom_factor") // 是否允许企业按实际覆盖系数
+  description      String? @db.Text
+  isActive         Boolean @default(true) @map("is_active")
+
+  energyType    EnergyType     @relation(fields: [energyTypeId], references: [id])
+  measurePoints MeasurePoint[]
+
+  @@unique([energyTypeId, unitCode])
+  @@map("unit_conversions")
+}
+
+// ============================================================
+// 业务数据：能耗记录与聚合
+// ============================================================
+
+/// 能耗记录（核心业务表）
+model EnergyRecord {
+  id             String       @id @default(cuid())
+  measurePointId String       @map("measure_point_id")
+  orgUnitId      String       @map("org_unit_id")
+  energyTypeId   String       @map("energy_type_id")
+  periodType     PeriodType   @map("period_type")
+  period         String       @db.VarChar(10)   // 日度：YYYY-MM-DD，月度：YYYY-MM
+  rawValue       Float        @map("raw_value")  // 原始录入值（录入单位）
+  rawUnit        String       @map("raw_unit") @db.VarChar(20) // 录入单位编码
+  value          Float        // 换算为标准单位后的值
+  unit           String       @db.VarChar(20)   // 标准单位
+  tceValue       Float        @map("tce_value")  // 折标煤值（tce）
+  dataSource     DataSource   @map("data_source")
+  status         RecordStatus @default(PENDING)
+  createdBy      String       @map("created_by") // 录入人用户 ID
+  createdAt      DateTime     @default(now()) @map("created_at")
+  confirmedBy    String?      @map("confirmed_by") // 审核/确认人用户 ID
+  confirmedAt    DateTime?    @map("confirmed_at")
+  isVoid         Boolean      @default(false) @map("is_void")
+  remarks        String?      @db.Text
+
+  measurePoint   MeasurePoint    @relation(fields: [measurePointId], references: [id])
+  orgUnit        OrgUnit         @relation(fields: [orgUnitId], references: [id])
+  energyType     EnergyType      @relation(fields: [energyTypeId], references: [id])
+  correctionLogs CorrectionLog[]
+
+  // 同一计量点同一周期只能有一条记录（重复导入需通过冲突处理）
+  @@unique([measurePointId, periodType, period])
+  @@index([orgUnitId, period])
+  @@index([period, energyTypeId])
+  @@map("energy_records")
+}
+
+/// 修正日志（不可删除，由系统自动写入，用于数据审计）
+model CorrectionLog {
+  id               String           @id @default(cuid())
+  recordId         String           @map("record_id")
+  action           CorrectionAction
+  originalRawValue Float            @map("original_raw_value")
+  originalValue    Float            @map("original_value")   // 修正前标准值
+  newRawValue      Float?           @map("new_raw_value")
+  newValue         Float?           @map("new_value")        // 修正后标准值（作废时为 null）
+  reason           String           @db.Text                 // 修正原因，必填不可空
+  correctedBy      String           @map("corrected_by")     // 操作人用户 ID
+  correctedAt      DateTime         @default(now()) @map("corrected_at")
+
+  record EnergyRecord @relation(fields: [recordId], references: [id])
+
+  @@index([recordId])
+  @@map("correction_logs")
+}
+
+/// 能耗聚合缓存表（实时看板数据源）
+/// 在 EnergyRecord 状态变为 CONFIRMED 时，由应用层同步触发增量更新
+model EnergyStats {
+  id           String     @id @default(cuid())
+  orgUnitId    String     @map("org_unit_id")
+  energyTypeId String     @map("energy_type_id")
+  periodType   PeriodType @map("period_type")
+  period       String     @db.VarChar(10)
+  totalValue   Float      @map("total_value") // 标准单位总量
+  totalTce     Float      @map("total_tce")   // 折标煤总量（tce）
+  recordCount  Int        @map("record_count")
+  updatedAt    DateTime   @updatedAt @map("updated_at")
+
+  @@unique([orgUnitId, energyTypeId, periodType, period])
+  @@index([orgUnitId, period])
+  @@map("energy_stats")
+}
+
+/// 产值数据（支持月度/年度两个粒度，用于计算万元产值能耗）
+model ProductionValue {
+  id          String       @id @default(cuid())
+  orgUnitId   String       @map("org_unit_id")
+  periodType  PeriodType   @map("period_type") // 仅支持 MONTHLY 或 YEARLY
+  period      String       @db.VarChar(10)     // 月度：YYYY-MM，年度：YYYY
+  value       Float        // 产值金额（万元人民币）
+  productType String?      @map("product_type") @db.VarChar(100) // 产品类型（选填）
+  status      RecordStatus @default(PENDING)
+  createdBy   String       @map("created_by")
+  createdAt   DateTime     @default(now()) @map("created_at")
+  remarks     String?      @db.Text
+
+  orgUnit OrgUnit @relation(fields: [orgUnitId], references: [id])
+
+  @@unique([orgUnitId, periodType, period])
+  @@map("production_values")
+}
+
+// ============================================================
+// 业务数据：预警
+// ============================================================
+
+/// 预警规则（阈值配置，按组织单元和能源品类独立设置）
+model AlertRule {
+  id                String   @id @default(cuid())
+  orgUnitId         String   @map("org_unit_id")
+  energyTypeId      String   @map("energy_type_id")
+  thresholdIncrease Float    @map("threshold_increase") // 突增阈值（倍数，如 3.0 = 超历史均值3倍触发）
+  thresholdDecrease Float    @map("threshold_decrease") // 突降阈值（比例，如 0.2 = 低于历史均值20%触发）
+  isActive          Boolean  @default(true) @map("is_active")
+  createdBy         String   @map("created_by")
+  createdAt         DateTime @default(now()) @map("created_at")
+  updatedAt         DateTime @updatedAt @map("updated_at")
+
+  orgUnit      OrgUnit       @relation(fields: [orgUnitId], references: [id])
+  energyType   EnergyType    @relation(fields: [energyTypeId], references: [id])
+  alertRecords AlertRecord[]
+
+  @@unique([orgUnitId, energyTypeId]) // 每个组织+品类只能有一条规则
+  @@map("alert_rules")
+}
+
+/// 预警记录
+model AlertRecord {
+  id             String      @id @default(cuid())
+  ruleId         String      @map("rule_id")
+  measurePointId String?     @map("measure_point_id")
+  orgUnitId      String      @map("org_unit_id")
+  triggeredAt    DateTime    @default(now()) @map("triggered_at")
+  level          AlertLevel
+  description    String      @db.Text
+  status         AlertStatus @default(OPEN)
+  handledBy      String?     @map("handled_by")
+  handledAt      DateTime?   @map("handled_at")
+  handleNote     String?     @map("handle_note") @db.Text
+
+  rule         AlertRule     @relation(fields: [ruleId], references: [id])
+  measurePoint MeasurePoint? @relation(fields: [measurePointId], references: [id])
+  orgUnit      OrgUnit       @relation(fields: [orgUnitId], references: [id])
+
+  @@index([orgUnitId, status])
+  @@index([triggeredAt])
+  @@map("alert_records")
+}
+
+// ============================================================
+// 用户与权限
+// ============================================================
+
+/// 用户账号
+model User {
+  id           String    @id @default(cuid())
+  username     String    @unique @db.VarChar(50)
+  passwordHash String    @map("password_hash") @db.VarChar(200)
+  realName     String    @map("real_name") @db.VarChar(50)
+  email        String?   @db.VarChar(100)
+  phone        String?   @db.VarChar(20)
+  isActive     Boolean   @default(true) @map("is_active")
+  lastLoginAt  DateTime? @map("last_login_at")
+  createdAt    DateTime  @default(now()) @map("created_at")
+  updatedAt    DateTime  @updatedAt @map("updated_at")
+
+  roles UserRole[]
+
+  @@map("users")
+}
+
+/// 用户角色关联（M:N，一个用户可拥有多个角色，权限取并集）
+model UserRole {
+  id         String   @id @default(cuid())
+  userId     String   @map("user_id")
+  roleCode   RoleCode @map("role_code")
+  orgScopeId String   @map("org_scope_id") // 该角色的数据范围（组织节点，包含其所有子节点）
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  user     User    @relation(fields: [userId], references: [id])
+  orgScope OrgUnit @relation(fields: [orgScopeId], references: [id])
+
+  @@unique([userId, roleCode, orgScopeId])
+  @@map("user_roles")
+}

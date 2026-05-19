@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-tint": "#005cbc",
+                    "on-primary": "#ffffff",
+                    "on-secondary-fixed-variant": "#2f4579",
+                    "secondary-fixed-dim": "#b1c5ff",
+                    "primary-fixed": "#d7e2ff",
+                    "surface-container-highest": "#e0e3e6",
+                    "outline-variant": "#c1c6d6",
+                    "error": "#ba1a1a",
+                    "on-error-container": "#93000a",
+                    "primary-fixed-dim": "#abc7ff",
+                    "on-secondary-container": "#394f84",
+                    "background": "#f7f9fc",
+                    "on-secondary": "#ffffff",
+                    "tertiary-fixed": "#ffdbcb",
+                    "secondary-fixed": "#dae2ff",
+                    "on-primary-fixed": "#001b3f",
+                    "surface": "#f7f9fc",
+                    "on-tertiary-container": "#fff6f3",
+                    "surface-variant": "#e0e3e6",
+                    "surface-bright": "#f7f9fc",
+                    "surface-dim": "#d8dadd",
+                    "outline": "#727785",
+                    "on-primary-container": "#f7f7ff",
+                    "inverse-primary": "#abc7ff",
+                    "on-tertiary-fixed-variant": "#793000",
+                    "surface-container-low": "#f2f4f7",
+                    "surface-container-lowest": "#ffffff",
+                    "on-error": "#ffffff",
+                    "primary-container": "#0f6fde",
+                    "tertiary-fixed-dim": "#ffb692",
+                    "primary": "#0057b3",
+                    "tertiary": "#973e00",
+                    "surface-container": "#eceef1",
+                    "secondary-container": "#adc3ff",
+                    "on-tertiary-fixed": "#341100",
+                    "on-surface": "#191c1e",
+                    "on-surface-variant": "#414753",
+                    "inverse-on-surface": "#eff1f4",
+                    "error-container": "#ffdad6",
+                    "surface-container-high": "#e6e8eb",
+                    "secondary": "#475d92",
+                    "on-primary-fixed-variant": "#004590",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-fixed": "#001947",
+                    "on-background": "#191c1e",
+                    "tertiary-container": "#be5000",
+                    "inverse-surface": "#2d3133"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "md": "16px",
+                    "gutter": "24px",
+                    "base": "4px",
+                    "container-max": "1440px",
+                    "xs": "4px",
+                    "sm": "8px",
+                    "lg": "24px",
+                    "xl": "48px"
+            },
+            "fontFamily": {
+                    "body-lg": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "body-md": ["Inter"],
+                    "label-md": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "code-md": ["monospace"]
+            },
+            "fontSize": {
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "code-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #f7f9fc; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    </style>
+</head>
+<body class="text-on-background">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full w-[240px] bg-secondary dark:bg-on-secondary-fixed-variant flex flex-col py-lg z-50">
+<div class="px-md mb-xl">
+<h1 class="text-headline-md font-headline-md font-bold text-on-primary">能碳管理中心</h1>
+<p class="text-body-sm text-on-primary/70">Enterprise Energy &amp; Carbon</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center px-md py-sm text-on-secondary dark:text-secondary-fixed-dim hover:bg-on-secondary-container/50 mx-2 transition-colors cursor-pointer duration-200" href="#">
+<span class="material-symbols-outlined mr-md">dashboard</span>
+<span class="font-body-md text-body-md">首页</span>
+</a>
+<a class="flex items-center px-md py-sm text-on-secondary dark:text-secondary-fixed-dim hover:bg-on-secondary-container/50 mx-2 transition-colors cursor-pointer duration-200" href="#">
+<span class="material-symbols-outlined mr-md">monitoring</span>
+<span class="font-body-md text-body-md">能耗监测</span>
+</a>
+<a class="flex items-center px-md py-sm text-on-secondary dark:text-secondary-fixed-dim hover:bg-on-secondary-container/50 mx-2 transition-colors cursor-pointer duration-200" href="#">
+<span class="material-symbols-outlined mr-md">co2</span>
+<span class="font-body-md text-body-md">碳排放核算</span>
+</a>
+<!-- Active State -->
+<a class="flex items-center px-md py-sm bg-primary-container text-on-primary-container font-bold rounded-lg mx-2 cursor-pointer duration-200" href="#">
+<span class="material-symbols-outlined mr-md">assessment</span>
+<span class="font-body-md text-body-md">报表中心</span>
+</a>
+<a class="flex items-center px-md py-sm text-on-secondary dark:text-secondary-fixed-dim hover:bg-on-secondary-container/50 mx-2 transition-colors cursor-pointer duration-200" href="#">
+<span class="material-symbols-outlined mr-md">notifications</span>
+<span class="font-body-md text-body-md">预警管理</span>
+</a>
+<a class="flex items-center px-md py-sm text-on-secondary dark:text-secondary-fixed-dim hover:bg-on-secondary-container/50 mx-2 transition-colors cursor-pointer duration-200" href="#">
+<span class="material-symbols-outlined mr-md">settings</span>
+<span class="font-body-md text-body-md">系统设置</span>
+</a>
+</nav>
+<div class="px-md mt-auto pt-md flex items-center space-x-sm">
+<img alt="企业Logo" class="w-10 h-10 rounded-full border border-outline-variant" data-alt="A professional corporate logo featuring clean geometric lines and a minimalist aesthetic, reflecting an energy and carbon management authority. The visual style is enterprise-grade with high-precision details and a trustworthy, analytical mood, consistent with a modern light-mode interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCg_Rn5GP11LrjfFSVt0WDyJ8arLQWXEhKWLgANdMyY8JT_q4tvz7_wfezrv8WxdiB1G81XYhHcVJEDm81oCbdqBiqW5JTL068utbv1ZDcIzpkq0AkuwNYmTwLXQ_N9iVcsraZ1a_C04ej-dHu7t6WvYmRHjPXX_9pRf-W3FT8ZL6VHxoRWZlnvL0IUnWKQozAX1-4o_zilQckQtPSCEsuM9oEznQ5xxaTeaPTbScuya-thhMc8RfrQG499UAUDf1ZBV4XJJXkmGgZ8"/>
+<div class="overflow-hidden">
+<p class="text-on-primary font-bold truncate">管理员账户</p>
+<p class="text-body-sm text-on-primary/60 truncate">admin@enterprise.com</p>
+</div>
+</div>
+</aside>
+<!-- Main Content Shell -->
+<div class="ml-[240px] min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center h-16 px-lg sticky top-0 z-40 bg-surface-container-lowest dark:bg-surface-dim border-b border-outline-variant">
+<div class="flex items-center">
+<span class="font-headline-md text-headline-md font-bold text-on-surface">报表中心</span>
+</div>
+<div class="flex items-center space-x-md">
+<div class="relative">
+<input class="w-64 pl-10 pr-4 py-1.5 rounded-lg border border-outline-variant focus:ring-2 focus:ring-primary-container outline-none text-body-sm" placeholder="搜索报表..." type="text"/>
+<span class="material-symbols-outlined absolute left-3 top-1.5 text-outline">search</span>
+</div>
+<button class="flex items-center space-x-sm px-md py-1.5 bg-primary-container text-on-primary-container rounded-lg font-label-md active:opacity-80 transition-opacity">
+<span class="material-symbols-outlined text-[20px]">add</span>
+<span>新建报表</span>
+</button>
+<div class="flex items-center space-x-sm text-on-surface-variant">
+<button class="material-symbols-outlined hover:text-primary transition-colors">notifications</button>
+<button class="material-symbols-outlined hover:text-primary transition-colors">account_circle</button>
+</div>
+</div>
+</header>
+<!-- Page Canvas -->
+<main class="p-lg space-y-lg">
+<!-- Breadcrumbs & Header -->
+<div class="space-y-sm">
+<nav class="flex items-center space-x-2 text-body-sm text-outline">
+<a class="hover:text-primary" href="#">首页</a>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+<span class="text-on-surface-variant">报表中心</span>
+</nav>
+<div class="flex justify-between items-end">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">报表中心</h2>
+<p class="text-body-md text-on-surface-variant">管理并分析企业能源消耗与碳排放数据报告</p>
+</div>
+</div>
+</div>
+<!-- Tabs -->
+<div class="flex items-center space-x-md border-b border-outline-variant">
+<button class="px-md py-sm font-label-md text-primary border-b-2 border-primary">全部报表</button>
+<button class="px-md py-sm font-label-md text-on-surface-variant hover:text-primary transition-colors">能耗报表</button>
+<button class="px-md py-sm font-label-md text-on-surface-variant hover:text-primary transition-colors">碳排报表</button>
+<button class="px-md py-sm font-label-md text-on-surface-variant hover:text-primary transition-colors">综合分析</button>
+<button class="px-md py-sm font-label-md text-on-surface-variant hover:text-primary transition-colors">我的收藏</button>
+</div>
+<!-- Report Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+<!-- Card 1 -->
+<div class="bg-surface-container-lowest border border-outline-variant p-md rounded-lg flex flex-col space-y-md hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start">
+<div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[32px]">bar_chart</span>
+</div>
+<div class="flex space-x-sm">
+<span class="px-2 py-0.5 bg-primary/10 text-primary text-[12px] font-bold rounded">能耗报表</span>
+<span class="px-2 py-0.5 bg-outline-variant/20 text-on-surface-variant text-[12px] font-bold rounded">月度</span>
+</div>
+</div>
+<div>
+<h3 class="font-headline-md text-body-lg font-bold text-on-surface">月度能耗汇总报表</h3>
+<p class="text-body-sm text-on-surface-variant mt-sm">按组织单元汇总月度各品类能耗数据，支持同比环比分析</p>
+</div>
+<div class="mt-auto pt-md border-t border-outline-variant flex justify-between items-center">
+<span class="text-[12px] text-outline">上次生成：2024-05-01</span>
+<div class="flex items-center space-x-md">
+<button class="material-symbols-outlined text-outline hover:text-tertiary">star</button>
+<button class="px-md py-1.5 bg-primary text-on-primary rounded font-label-md hover:opacity-90 active:scale-95 transition-all">立即生成</button>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-lowest border border-outline-variant p-md rounded-lg flex flex-col space-y-md hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start">
+<div class="w-12 h-12 bg-green-500/10 rounded-lg flex items-center justify-center text-green-600">
+<span class="material-symbols-outlined text-[32px]">show_chart</span>
+</div>
+<div class="flex space-x-sm">
+<span class="px-2 py-0.5 bg-green-500/10 text-green-600 text-[12px] font-bold rounded">能耗报表</span>
+<span class="px-2 py-0.5 bg-outline-variant/20 text-on-surface-variant text-[12px] font-bold rounded">年度</span>
+</div>
+</div>
+<div>
+<h3 class="font-headline-md text-body-lg font-bold text-on-surface">年度能耗趋势分析</h3>
+<p class="text-body-sm text-on-surface-variant mt-sm">展示年度能耗趋势、峰谷分布及节能目标完成情况</p>
+</div>
+<div class="mt-auto pt-md border-t border-outline-variant flex justify-between items-center">
+<span class="text-[12px] text-outline">上次生成：2024-04-15</span>
+<div class="flex items-center space-x-md">
+<button class="material-symbols-outlined text-outline hover:text-tertiary">star</button>
+<button class="px-md py-1.5 bg-primary text-on-primary rounded font-label-md hover:opacity-90 active:scale-95 transition-all">立即生成</button>
+</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container-lowest border border-outline-variant p-md rounded-lg flex flex-col space-y-md hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start">
+<div class="w-12 h-12 bg-orange-500/10 rounded-lg flex items-center justify-center text-orange-600">
+<span class="material-symbols-outlined text-[32px]">power</span>
+</div>
+<div class="flex space-x-sm">
+<span class="px-2 py-0.5 bg-orange-500/10 text-orange-600 text-[12px] font-bold rounded">能耗报表</span>
+<span class="px-2 py-0.5 bg-outline-variant/20 text-on-surface-variant text-[12px] font-bold rounded">明细</span>
+</div>
+</div>
+<div>
+<h3 class="font-headline-md text-body-lg font-bold text-on-surface">计量点能耗明细报表</h3>
+<p class="text-body-sm text-on-surface-variant mt-sm">各计量点精细化能耗数据明细，支持按时段筛选</p>
+</div>
+<div class="mt-auto pt-md border-t border-outline-variant flex justify-between items-center">
+<span class="text-[12px] text-outline">上次生成：2024-05-10</span>
+<div class="flex items-center space-x-md">
+<button class="material-symbols-outlined text-outline hover:text-tertiary">star</button>
+<button class="px-md py-1.5 bg-primary text-on-primary rounded font-label-md hover:opacity-90 active:scale-95 transition-all">立即生成</button>
+</div>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="bg-surface-container-lowest border border-outline-variant p-md rounded-lg flex flex-col space-y-md hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start">
+<div class="w-12 h-12 bg-green-500/10 rounded-lg flex items-center justify-center text-green-700">
+<span class="material-symbols-outlined text-[32px]">eco</span>
+</div>
+<div class="flex space-x-sm">
+<span class="px-2 py-0.5 bg-green-500/10 text-green-700 text-[12px] font-bold rounded">碳排报表</span>
+<span class="px-2 py-0.5 bg-tertiary-fixed text-on-tertiary-fixed-variant text-[12px] font-bold rounded">★推荐</span>
+</div>
+</div>
+<div>
+<h3 class="font-headline-md text-body-lg font-bold text-on-surface">碳排放核算报告（GHG协议）</h3>
+<p class="text-body-sm text-on-surface-variant mt-sm">基于GHG协议标准的范围一、二排放核算汇总报告</p>
+</div>
+<div class="mt-auto pt-md border-t border-outline-variant flex justify-between items-center">
+<span class="text-[12px] text-outline">上次生成：2024-04-30</span>
+<div class="flex items-center space-x-md">
+<button class="material-symbols-outlined text-outline hover:text-tertiary">star</button>
+<button class="px-md py-1.5 bg-primary text-on-primary rounded font-label-md hover:opacity-90 active:scale-95 transition-all">立即生成</button>
+</div>
+</div>
+</div>
+<!-- Card 5 -->
+<div class="bg-surface-container-lowest border border-outline-variant p-md rounded-lg flex flex-col space-y-md hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start">
+<div class="w-12 h-12 bg-blue-500/10 rounded-lg flex items-center justify-center text-blue-600">
+<span class="material-symbols-outlined text-[32px]">trending_down</span>
+</div>
+<div class="flex space-x-sm">
+<span class="px-2 py-0.5 bg-blue-500/10 text-blue-600 text-[12px] font-bold rounded">碳排报表</span>
+<span class="px-2 py-0.5 bg-outline-variant/20 text-on-surface-variant text-[12px] font-bold rounded">分析</span>
+</div>
+</div>
+<div>
+<h3 class="font-headline-md text-body-lg font-bold text-on-surface">碳排强度分析报表</h3>
+<p class="text-body-sm text-on-surface-variant mt-sm">单位产值/产量碳排强度趋势分析及行业对标</p>
+</div>
+<div class="mt-auto pt-md border-t border-outline-variant flex justify-between items-center">
+<span class="text-[12px] text-outline">从未生成</span>
+<div class="flex items-center space-x-md">
+<button class="material-symbols-outlined text-outline hover:text-tertiary">star</button>
+<button class="px-md py-1.5 bg-primary text-on-primary rounded font-label-md hover:opacity-90 active:scale-95 transition-all">立即生成</button>
+</div>
+</div>
+</div>
+<!-- Card 6 -->
+<div class="bg-surface-container-lowest border border-outline-variant p-md rounded-lg flex flex-col space-y-md hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start">
+<div class="w-12 h-12 bg-error/10 rounded-lg flex items-center justify-center text-error">
+<span class="material-symbols-outlined text-[32px]">ads_click</span>
+</div>
+<div class="flex space-x-sm">
+<span class="px-2 py-0.5 bg-error/10 text-error text-[12px] font-bold rounded">综合分析</span>
+<span class="px-2 py-0.5 bg-outline-variant/20 text-on-surface-variant text-[12px] font-bold rounded">年度</span>
+</div>
+</div>
+<div>
+<h3 class="font-headline-md text-body-lg font-bold text-on-surface">节能降碳目标考核报告</h3>
+<p class="text-body-sm text-on-surface-variant mt-sm">年度节能降碳目标完成情况考核与分解</p>
+</div>
+<div class="mt-auto pt-md border-t border-outline-variant flex justify-between items-center">
+<span class="text-[12px] text-outline">上次生成：2024-03-31</span>
+<div class="flex items-center space-x-md">
+<button class="material-symbols-outlined text-outline hover:text-tertiary">star</button>
+<button class="px-md py-1.5 bg-primary text-on-primary rounded font-label-md hover:opacity-90 active:scale-95 transition-all">立即生成</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Recent Records -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden">
+<div class="px-lg py-md border-b border-outline-variant flex justify-between items-center">
+<h3 class="font-headline-md text-body-lg font-bold text-on-surface">最近生成记录</h3>
+<button class="text-primary font-label-md hover:underline">查看全部</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-surface-container-low text-on-surface-variant font-label-md">
+<tr>
+<th class="px-lg py-sm">报表名称</th>
+<th class="px-lg py-sm">生成时间</th>
+<th class="px-lg py-sm">生成范围</th>
+<th class="px-lg py-sm">文件格式</th>
+<th class="px-lg py-sm text-right">操作</th>
+</tr>
+</thead>
+<tbody class="text-body-sm text-on-surface divide-y divide-outline-variant/30">
+<tr class="hover:bg-surface-container/30 transition-colors">
+<td class="px-lg py-md font-bold">2024年4月能耗汇总报表</td>
+<td class="px-lg py-md text-outline">2024-05-01 10:20</td>
+<td class="px-lg py-md">全公司</td>
+<td class="px-lg py-md"><span class="px-2 py-0.5 bg-red-100 text-red-600 rounded text-[12px]">PDF</span></td>
+<td class="px-lg py-md text-right space-x-md">
+<button class="text-primary hover:underline">下载</button>
+<button class="text-primary hover:underline">预览</button>
+<button class="text-error hover:underline">删除</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container/30 transition-colors">
+<td class="px-lg py-md font-bold">2023年度碳排放报告</td>
+<td class="px-lg py-md text-outline">2024-04-30 15:45</td>
+<td class="px-lg py-md">华东工厂</td>
+<td class="px-lg py-md"><span class="px-2 py-0.5 bg-green-100 text-green-600 rounded text-[12px]">Excel</span></td>
+<td class="px-lg py-md text-right space-x-md">
+<button class="text-primary hover:underline">下载</button>
+<button class="text-primary hover:underline">预览</button>
+<button class="text-error hover:underline">删除</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container/30 transition-colors">
+<td class="px-lg py-md font-bold">动力中心3月电耗明细</td>
+<td class="px-lg py-md text-outline">2024-04-10 09:12</td>
+<td class="px-lg py-md">动力中心</td>
+<td class="px-lg py-md"><span class="px-2 py-0.5 bg-red-100 text-red-600 rounded text-[12px]">PDF</span></td>
+<td class="px-lg py-md text-right space-x-md">
+<button class="text-primary hover:underline">下载</button>
+<button class="text-primary hover:underline">预览</button>
+<button class="text-error hover:underline">删除</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</main>
+<!-- Footer Footer -->
+<footer class="mt-auto py-md px-lg bg-surface-container-low border-t border-outline-variant flex justify-between items-center">
+<p class="text-body-sm text-outline">© 2024 企业能碳管理中心 版权所有</p>
+<div class="flex items-center space-x-md text-outline text-body-sm">
+<a class="hover:text-primary" href="#">服务条款</a>
+<a class="hover:text-primary" href="#">隐私政策</a>
+<a class="hover:text-primary" href="#">帮助中心</a>
+</div>
+</footer>
+</div>
+</body></html>
