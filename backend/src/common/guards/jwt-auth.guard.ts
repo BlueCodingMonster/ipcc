@@ -1,4 +1,4 @@
-﻿import { Injectable, CanActivate, ExecutionContext, UnauthorizedException } from '@nestjs/common';
+import { Injectable, CanActivate, ExecutionContext, UnauthorizedException } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
 import { AuthGuard } from '@nestjs/passport';
 import { IS_PUBLIC_KEY } from '../decorators/public.decorator';
@@ -17,7 +17,7 @@ export class JwtAuthGuard extends AuthGuard('jwt') {
   }
 
   handleRequest<TUser>(err: any, user: TUser): TUser {
-    if (err || !user) throw err || new UnauthorizedException('Token is missing or expired');
+    if (err || !user) throw err || new UnauthorizedException('未登录或登录已过期');
     return user;
   }
 }

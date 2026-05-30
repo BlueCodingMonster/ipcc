@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Layout, Tree, Card, Typography, Space, Select, Button, Table, DatePicker, Empty, Tag, Progress, Modal, Form, InputNumber, message } from 'antd';
-import { ClusterOutlined, PlusOutlined, EditOutlined, ThunderboltOutlined, CarryOutOutlined } from '@ant-design/icons';
+import { ClusterOutlined, PlusOutlined, EditOutlined, ThunderboltOutlined, CarryOutOutlined, MenuFoldOutlined, MenuUnfoldOutlined } from '@ant-design/icons';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import request from '../../../utils/request';
 import dayjs from 'dayjs';
@@ -16,6 +16,7 @@ export default function Target() {
   const [periodType, setPeriodType] = useState<'MONTHLY' | 'YEARLY'>('YEARLY');
   const [period, setPeriod] = useState<dayjs.Dayjs>(dayjs());
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [siderBroken, setSiderBroken] = useState(false);
   const [form] = Form.useForm();
 
   // 1. 获取组织架构树
@@ -35,18 +36,15 @@ export default function Target() {
   });
 
   // 组织树构建
-  const buildTree = (parentId: string | null): any[] => {
-    return orgUnits
-      .filter((u: any) => u.parentId === parentId)
-      .sort((a: any, b: any) => a.sortOrder - b.sortOrder)
-      .map((u: any) => ({
-        title: u.name,
-        key: u.id,
-        level: u.level,
-        children: buildTree(u.id),
-      }));
+  const buildTreeData = (nodes: any[]): any[] => {
+    return nodes.map((u: any) => ({
+      title: u.name,
+      key: u.id,
+      level: u.level,
+      children: u.children ? buildTreeData(u.children) : [],
+    }));
   };
-  const treeData = buildTree(null);
+  const treeData = buildTreeData(orgUnits);
 
   useEffect(() => {
     if (orgUnits.length > 0 && !selectedOrgId) {
@@ -205,17 +203,21 @@ export default function Target() {
       <Sider
         width={290}
         theme="light"
+        breakpoint="lg"
+        collapsedWidth={0}
+        trigger={null}
+        onBreakpoint={(broken) => setSiderBroken(broken)}
+        className="glass-panel"
         style={{
           padding: '24px 16px',
-          borderRight: '1px solid #e2e8f0',
-          background: '#f8fafc',
-          borderRadius: '12px 0 0 12px',
+          background: 'rgba(255, 255, 255, 0.8)',
+          marginRight: '20px',
         }}
       >
         <div style={{ marginBottom: 20 }}>
           <Space>
-            <ClusterOutlined style={{ color: '#3b82f6', fontSize: 16 }} />
-            <Text style={{ fontSize: 14, fontWeight: 600, color: '#475569' }}>范围筛选面板</Text>
+            <ClusterOutlined style={{ color: 'var(--primary-color)', fontSize: 16 }} />
+            <span style={{ fontSize: 14, fontWeight: 700, color: '#334155', fontFamily: "'Plus Jakarta Sans', sans-serif" }}>范围筛选面板</span>
           </Space>
         </div>
         <Select
@@ -244,12 +246,13 @@ export default function Target() {
       </Sider>
 
       {/* 右侧考核台账 */}
-      <Content style={{ padding: '24px 32px', background: '#fff', borderRadius: '0 12px 12px 0', overflowY: 'auto' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 24 }}>
+      <Content style={{ background: 'transparent', overflowY: 'auto' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 24 }} className="animate-fade-in">
           <div>
-            <Title level={4} style={{ margin: 0, fontWeight: 700, color: '#1e293b' }}>
+            <h2 style={{ margin: 0, fontWeight: 800, color: '#0F172A', fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: '20px' }}>
+              {siderBroken && (<span onClick={() => setSiderBroken(false)} style={{ cursor: 'pointer', fontSize: 18, marginRight: 8 }}><MenuUnfoldOutlined /></span>)}
               节能目标进度看板 — {selectedOrgName || '未选择组织'}
-            </Title>
+            </h2>
             <Text type="secondary" style={{ fontSize: 13, marginTop: 4, display: 'inline-block' }}>
               下达周期目标额度，实时对比实际消耗量，系统将自动对即将超标或已超标的节点标记红色异常。
             </Text>
@@ -276,7 +279,7 @@ export default function Target() {
               icon={<PlusOutlined />}
               onClick={handleOpenModal}
               disabled={!selectedOrgId}
-              style={{ borderRadius: 6, background: '#0F6FDE', fontWeight: 500 }}
+              style={{ height: '40px' }}
             >
               配置下发目标
             </Button>
@@ -290,6 +293,7 @@ export default function Target() {
           loading={isLoading}
           scroll={{ x: 1000 }}
           pagination={{ pageSize: 15 }}
+          className="glass-panel animate-fade-in-up"
           locale={{ emptyText: <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description="当前维度下暂未配置节能目标额度" /> }}
         />
 
@@ -297,7 +301,7 @@ export default function Target() {
         <Modal
           title={
             <Space>
-              <CarryOutOutlined style={{ color: '#0F6FDE' }} />
+              <CarryOutOutlined style={{ color: 'var(--primary-color)' }} />
               <span>下发节能考核指标 ({periodStr})</span>
             </Space>
           }

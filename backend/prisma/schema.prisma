@@ -93,6 +93,23 @@ enum AlertStatus {
 }
 
 /// 电网区域（对应华北/东北/华东/华中/西北/南方6大区域电网）
+enum EnergyCategory {
+  ELECTRICITY // 电力
+  GAS // 天然气
+  WATER // 水
+  STEAM // 蒸汽
+  COAL // 煤炭
+  OIL // 油品
+  HEAT // 热力
+  OTHER // 其他
+}
+
+enum EquipmentStatus {
+  RUNNING // 运行
+  STOPPED // 停机
+  SCRAPPED // 报废
+}
+
 enum GridRegion {
   NORTH // 华北电网
   NORTHEAST // 东北电网
@@ -147,10 +164,12 @@ model OrgUnit {
   name      String   @db.VarChar(100)
   code      String   @db.VarChar(50) // 同一企业内唯一编码
   level     OrgLevel
-  isActive  Boolean  @default(true) @map("is_active")
-  sortOrder Int      @default(0) @map("sort_order") // 同级排序
-  createdAt DateTime @default(now()) @map("created_at")
-  updatedAt DateTime @updatedAt @map("updated_at")
+  isActive      Boolean       @default(true) @map("is_active")
+  sortOrder     Int           @default(0) @map("sort_order") // 同级排序
+  region        GridRegion?   @map("region") // 所属电网区域
+  energyManager String?       @map("energy_manager") @db.VarChar(50) // 能源管理负责人
+  createdAt     DateTime      @default(now()) @map("created_at")
+  updatedAt     DateTime      @updatedAt @map("updated_at")
 
   company          Company           @relation(fields: [companyId], references: [id])
   parent           OrgUnit?          @relation("OrgTree", fields: [parentId], references: [id])
@@ -191,6 +210,8 @@ model MeasurePoint {
   inputUnit     UnitConversion @relation(fields: [inputUnitId], references: [id])
   energyRecords EnergyRecord[]
   alertRecords  AlertRecord[]
+  sourceMaps    CollectSourceMap[]
+  qualityStats  CollectQualityStats[]
 
   @@unique([orgUnitId, code])
   @@map("measure_points")
@@ -198,17 +219,18 @@ model MeasurePoint {
 
 /// 设备台账
 model Equipment {
-  id            String    @id @default(cuid())
-  orgUnitId     String    @map("org_unit_id")
-  code          String    @db.VarChar(50)
-  name          String    @db.VarChar(100)
-  equipmentType String    @map("equipment_type") @db.VarChar(50) // 设备类型，如：空压机、锅炉
-  ratedPower    Float?    @map("rated_power") // 额定功率（kW），可选
-  installDate   DateTime? @map("install_date") @db.Date
-  isActive      Boolean   @default(true) @map("is_active")
-  remarks       String?   @db.Text
-  createdAt     DateTime  @default(now()) @map("created_at")
-  updatedAt     DateTime  @updatedAt @map("updated_at")
+  id            String          @id @default(cuid())
+  orgUnitId     String          @map("org_unit_id")
+  code          String          @db.VarChar(50)
+  name          String          @db.VarChar(100)
+  equipmentType String          @map("equipment_type") @db.VarChar(50) // 设备类型，如：空压机、锅炉
+  status        EquipmentStatus @default(RUNNING) @map("status") // 设备运行状态
+  ratedPower    Float?          @map("rated_power") // 额定功率（kW），可选
+  installDate   DateTime?       @map("install_date") @db.Date
+  isActive      Boolean         @default(true) @map("is_active")
+  remarks       String?         @db.Text
+  createdAt     DateTime        @default(now()) @map("created_at")
+  updatedAt     DateTime        @updatedAt @map("updated_at")
 
   orgUnit OrgUnit @relation(fields: [orgUnitId], references: [id])
 
@@ -222,21 +244,24 @@ model Equipment {
 
 /// 能源品类字典（电/水/气/热/煤等）
 model EnergyType {
-  id           String   @id @default(cuid())
-  code         String   @unique @db.VarChar(20) // 如：ELEC / GAS / WATER / STEAM / COAL
-  name         String   @db.VarChar(50) // 如：电力 / 天然气 / 水 / 蒸汽 / 原煤
-  standardUnit String   @map("standard_unit") @db.VarChar(20) // 标准计量单位，如：kWh / m³ / t
-  tceFactorRef Float    @map("tce_factor_ref") // 折标煤系数参考值（GB/T 2589），如电力：0.1229 kgce/kWh
-  isActive     Boolean  @default(true) @map("is_active")
-  sortOrder    Int      @default(0) @map("sort_order")
-  createdAt    DateTime @default(now()) @map("created_at")
-  updatedAt    DateTime @updatedAt @map("updated_at")
+  id           String         @id @default(cuid())
+  code         String         @unique @db.VarChar(20) // 如：ELEC / GAS / WATER / STEAM / COAL
+  name         String         @db.VarChar(50) // 如：电力 / 天然气 / 水 / 蒸汽 / 原煤
+  category     EnergyCategory @default(OTHER) @map("category") // 能源品类分类
+  standardUnit String         @map("standard_unit") @db.VarChar(20) // 标准计量单位，如：kWh / m³ / t
+  tceFactorRef Float          @map("tce_factor_ref") // 折标煤系数参考值（GB/T 2589），如电力：0.1229 kgce/kWh
+  isActive     Boolean        @default(true) @map("is_active")
+  sortOrder    Int            @default(0) @map("sort_order")
+  createdAt    DateTime       @default(now()) @map("created_at")
+  updatedAt    DateTime       @updatedAt @map("updated_at")
 
   unitConversions UnitConversion[]
   measurePoints   MeasurePoint[]
   energyRecords   EnergyRecord[]
   alertRules      AlertRule[]
   energyTargets   EnergyTarget[]
+
+  carbonFactors  CarbonFactor[]
 
   @@map("energy_types")
 }
@@ -457,4 +482,155 @@ model UserRole {
 
   @@unique([userId, roleCode, orgScopeId])
   @@map("user_roles")
+}
+
+// ============================================================
+// 碳排管理
+// ============================================================
+
+/// 碳排放因子（按能源品类 + 年份 + 区域维度维护）
+model CarbonFactor {
+  id           String     @id @default(cuid())
+  energyTypeId String     @map("energy_type_id")
+  factorValue  Float      @map("factor_value") // kgCO2 per standard unit
+  factorUnit   String     @map("factor_unit") @db.VarChar(30) // e.g., kgCO2/kWh, tCO2/t
+  year         String     @db.VarChar(4) // YYYY
+  region       GridRegion? @map("region") // 区域电网因子，null 表示全国通用因子
+  source       String     @db.VarChar(100) // 来源：国家发改委 / IPCC / 企业自测
+  description  String?    @db.VarChar(200)
+  isActive     Boolean    @default(true) @map("is_active")
+  createdAt    DateTime   @default(now()) @map("created_at")
+  updatedAt    DateTime   @updatedAt @map("updated_at")
+
+  energyType EnergyType @relation(fields: [energyTypeId], references: [id])
+
+  @@unique([energyTypeId, year, region])
+  @@map("carbon_factors")
+}
+
+/// 审计日志 — 记录用户关键操作
+model AuditLog {
+  id         String   @id @default(cuid())
+  userId     String   @map("user_id")
+  username   String   @db.VarChar(50)
+  action     String   @db.VarChar(50) // CREATE / UPDATE / DELETE / LOGIN / EXPORT / IMPORT
+  resource   String   @db.VarChar(100) // 资源类型，如 EnergyRecord / AlertRule / User
+  resourceId String?  @map("resource_id") @db.VarChar(50)
+  details    Json?    // 操作详情（变更前后值等）
+  ipAddress  String?  @map("ip_address") @db.VarChar(50)
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  @@map("audit_logs")
+}
+
+// ============================================================
+// 数据采集与接入治理实体（新增）
+// ============================================================
+
+enum CollectSourceType {
+  REST_PUSH
+  MQTT_SUBSCRIBE
+  OPC_UA
+  OTHER
+
+  @@map("collect_source_type")
+}
+
+enum CollectInboundStatus {
+  SUCCESS
+  FAIL
+  DUPLICATE
+  REJECTED
+
+  @@map("collect_inbound_status")
+}
+
+/// 采集源台账
+model CollectSource {
+  id        String            @id @default(cuid())
+  name      String            @db.VarChar(100) // 来源名称
+  type      CollectSourceType @default(REST_PUSH) // 采集类型
+  manager   String?           @db.VarChar(50) // 系统负责人
+  isActive  Boolean           @default(true) @map("is_active") // 启用状态
+  remarks   String?           @db.Text // 备注
+  createdAt DateTime          @default(now()) @map("created_at")
+  updatedAt DateTime          @updatedAt @map("updated_at")
+
+  credentials  CollectCredential[]
+  sourceMaps   CollectSourceMap[]
+  inboundLogs  CollectInboundLog[]
+
+  @@map("collect_sources")
+}
+
+/// 接入凭证
+model CollectCredential {
+  id        String   @id @default(cuid())
+  sourceId  String   @map("source_id")
+  tokenHash String   @unique @map("token_hash") @db.VarChar(64) // API Token SHA-256 哈希值
+  expireAt  DateTime? @map("expire_at") // 过期时间，可选
+  isActive  Boolean  @default(true) @map("is_active") // 凭证状态：启用/停用
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  source CollectSource @relation(fields: [sourceId], references: [id], onDelete: Cascade)
+
+  @@map("collect_credentials")
+}
+
+/// 计量点路由映射
+model CollectSourceMap {
+  id              String   @id @default(cuid())
+  sourceId        String   @map("source_id")
+  measurePointId  String   @map("measure_point_id")
+  externalMeterId String   @map("external_meter_id") @db.VarChar(50) // 外部表号 meterId
+  isActive        Boolean  @default(true) @map("is_active") // 状态：启用/停用
+  createdAt       DateTime @default(now()) @map("created_at")
+  updatedAt       DateTime @updatedAt @map("updated_at")
+
+  source       CollectSource @relation(fields: [sourceId], references: [id], onDelete: Cascade)
+  measurePoint MeasurePoint  @relation(fields: [measurePointId], references: [id], onDelete: Cascade)
+
+  @@unique([sourceId, externalMeterId])
+  @@map("collect_source_maps")
+}
+
+/// 采集接收日志
+model CollectInboundLog {
+  id              String               @id @default(cuid())
+  receivedAt      DateTime             @default(now()) @map("received_at")
+  sourceId        String?              @map("source_id")
+  sourceName      String?              @map("source_name") @db.VarChar(100) // 冗余记录来源系统名称
+  externalMeterId String?              @map("external_meter_id") @db.VarChar(50)
+  payload         Json                 @map("payload") // 原始报文
+  status          CollectInboundStatus @map("status")
+  errorMessage    String?              @map("error_message") @db.Text
+  ipAddress       String?              @map("ip_address") @db.VarChar(50)
+  createdAt       DateTime             @default(now()) @map("created_at")
+
+  source CollectSource? @relation(fields: [sourceId], references: [id], onDelete: SetNull)
+
+  @@index([receivedAt])
+  @@index([sourceId])
+  @@index([externalMeterId])
+  @@map("collect_inbound_logs")
+}
+
+/// 采集质量监控数据表
+model CollectQualityStats {
+  id                        String   @id @default(cuid())
+  measurePointId            String   @map("measure_point_id")
+  date                      String   @db.VarChar(10) // 格式：YYYY-MM-DD
+  expectedCount             Int      @default(0) @map("expected_count") // 预期次数
+  actualCount               Int      @default(0) @map("actual_count") // 实采成功数
+  completionRate            Float    @default(0.0) @map("completion_rate") // 完成率
+  consecutiveMissingMinutes Int      @default(0) @map("consecutive_missing_minutes") // 连续缺失时长
+  anomalyCount              Int      @default(0) @map("anomaly_count") // 异常数量
+  pendingReviewCount        Int      @default(0) @map("pending_review_count") // 待核查数量
+  updatedAt                 DateTime @updatedAt @map("updated_at")
+
+  measurePoint MeasurePoint @relation(fields: [measurePointId], references: [id], onDelete: Cascade)
+
+  @@unique([measurePointId, date])
+  @@map("collect_quality_stats")
 }

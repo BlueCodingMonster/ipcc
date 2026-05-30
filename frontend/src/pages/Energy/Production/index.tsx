@@ -27,9 +27,12 @@ import {
   CloseCircleOutlined,
   AuditOutlined,
   BuildOutlined,
+  MenuFoldOutlined,
+  MenuUnfoldOutlined,
 } from '@ant-design/icons';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import request from '../../../utils/request';
+import { hasRole } from '../../../utils/permission';
 import dayjs from 'dayjs';
 
 const { Content, Sider } = Layout;
@@ -65,9 +68,7 @@ const ProductionValueEntry: React.FC = () => {
   const queryClient = useQueryClient();
 
   // 当前登录用户权限判断
-  const userStr = localStorage.getItem('user');
-  const currentUser = userStr ? JSON.parse(userStr) : null;
-  const isAuditor = currentUser?.roles?.some((r: string) => r === 'ADMIN' || r === 'ORG_MANAGER');
+  const isAuditor = hasRole('ADMIN', 'ORG_MANAGER');
 
   // 页面状态
   const [selectedOrgId, setSelectedOrgId] = useState<string | null>(null);
@@ -80,6 +81,7 @@ const ProductionValueEntry: React.FC = () => {
   const [editingRecord, setEditingRecord] = useState<ProductionValueRecord | null>(null);
   const [isAuditModalOpen, setIsAuditModalOpen] = useState(false);
   const [auditingRecord, setAuditingRecord] = useState<ProductionValueRecord | null>(null);
+  const [siderBroken, setSiderBroken] = useState(false);
 
   const [form] = Form.useForm();
   const [auditForm] = Form.useForm();
@@ -415,21 +417,25 @@ const ProductionValueEntry: React.FC = () => {
 
   return (
     <Layout style={{ height: '100%', background: '#F8FAFC' }}>
-      {/* 组织架构筛选侧边栏 - 重塑为 Slate 冷色质感 */}
+      {/* 组织架构筛选侧边栏 */}
       <Sider
         width={290}
         theme="light"
+        breakpoint="lg"
+        collapsedWidth={0}
+        trigger={null}
+        onBreakpoint={(broken) => setSiderBroken(broken)}
+        className="glass-panel"
         style={{
           padding: '24px 16px',
-          borderRight: '1px solid #e2e8f0',
-          background: '#f8fafc',
-          borderRadius: '12px 0 0 12px',
+          background: 'rgba(255, 255, 255, 0.8)',
+          marginRight: '20px',
         }}
       >
         <div style={{ marginBottom: 16 }}>
           <Space>
-            <BuildOutlined style={{ color: '#3b82f6', fontSize: 16 }} />
-            <Text style={{ fontSize: 14, fontWeight: 600, color: '#475569' }}>组织架构层级</Text>
+            <BuildOutlined style={{ color: 'var(--primary-color)', fontSize: 16 }} />
+            <span style={{ fontSize: 14, fontWeight: 700, color: '#334155', fontFamily: "'Plus Jakarta Sans', sans-serif" }}>组织架构层级</span>
           </Space>
         </div>
 
@@ -462,12 +468,13 @@ const ProductionValueEntry: React.FC = () => {
       </Sider>
 
       {/* 右侧数据录入台账明细 */}
-      <Content style={{ padding: '24px 32px', background: '#fff', borderRadius: '0 12px 12px 0', overflowY: 'auto' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 24 }}>
+      <Content style={{ background: 'transparent', overflowY: 'auto' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 24 }} className="animate-fade-in">
           <div>
-            <Title level={4} style={{ margin: 0, fontWeight: 700, color: '#1e293b' }}>
+            <h2 style={{ margin: 0, fontWeight: 800, color: '#0F172A', fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: '20px' }}>
+              {siderBroken && (<span onClick={() => setSiderBroken(false)} style={{ cursor: 'pointer', fontSize: 18, marginRight: 8 }}><MenuUnfoldOutlined /></span>)}
               产值数据录入台账 — {selectedOrgName || '未选择组织'}
-            </Title>
+            </h2>
             <Text type="secondary" style={{ fontSize: 13, marginTop: 4, display: 'inline-block' }}>
               录入并审核各周期组织产值数据，计算万元产值综合能耗的核心分母项。
             </Text>
@@ -486,7 +493,7 @@ const ProductionValueEntry: React.FC = () => {
               type="primary"
               icon={<PlusOutlined />}
               onClick={handleOpenAddModal}
-              style={{ borderRadius: 6, fontWeight: 500 }}
+              style={{ height: '40px' }}
             >
               录入产值
             </Button>

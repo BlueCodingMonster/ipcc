@@ -34,9 +34,13 @@ import {
   DeleteOutlined,
   HistoryOutlined,
   InfoCircleOutlined,
+  DownloadOutlined,
+  UploadOutlined,
 } from '@ant-design/icons';
 import dayjs from 'dayjs';
-import request from '../../../utils/request';
+import request, { downloadFile, uploadFile } from '../../../utils/request';
+import { hasRole } from '../../../utils/permission';
+import { Upload } from 'antd';
 
 const { Title, Paragraph, Text } = Typography;
 const { Option } = Select;
@@ -115,9 +119,7 @@ const EnergyEntry: React.FC = () => {
   const queryClient = useQueryClient();
 
   // 当前登录用户权限
-  const userStr = localStorage.getItem('user');
-  const currentUser = userStr ? JSON.parse(userStr) : null;
-  const isAuditor = currentUser?.roles?.some((r: string) => r === 'ADMIN' || r === 'ORG_MANAGER');
+  const isAuditor = hasRole('ADMIN', 'ORG_MANAGER');
 
   // 页面状态过滤
   const [selectedOrgId, setSelectedOrgId] = useState<string | null>(null);
@@ -145,6 +147,69 @@ const EnergyEntry: React.FC = () => {
   const [declareRawValue, setDeclareRawValue] = useState<number | null>(null);
 
   const [correctRawValue, setCorrectRawValue] = useState<number | null>(null);
+
+  // 导入相关 state
+  const [isImportVisible, setIsImportVisible] = useState<boolean>(false);
+  const [importFile, setImportFile] = useState<File | null>(null);
+  const [importConflictStrategy, setImportConflictStrategy] = useState<'OVERWRITE' | 'SKIP'>('SKIP');
+
+  // 下载模板
+  const handleDownloadTemplate = (type: string) => {
+    downloadFile(`/exchange/template/${type}`, type === 'energy-monthly' ? 'energy_monthly_template.xlsx' : 'energy_daily_template.xlsx');
+  };
+
+  // 导出
+  const handleExport = () => {
+    const params = new URLSearchParams();
+    if (selectedOrgId) params.set('orgUnitId', selectedOrgId);
+    if (selectedEnergyTypeId) params.set('energyTypeId', selectedEnergyTypeId);
+    params.set('periodType', periodType);
+    params.set('period', formattedPeriod);
+    downloadFile(`/exchange/export/energy-records?${params.toString()}`, `energy_records_${formattedPeriod}.xlsx`);
+  };
+
+  // 导入
+  const importMutation = useMutation({
+    mutationFn: async (params: { file: File; conflictStrategy: string }) => {
+      const formData = new FormData();
+      formData.append('file', params.file);
+      return uploadFile(`/exchange/import/energy-records?conflictStrategy=${params.conflictStrategy}`, formData);
+    },
+    onSuccess: (result: any) => {
+      setIsImportVisible(false);
+      setImportFile(null);
+
+      const { totalRows, successCount, skipCount, overwriteCount, errorCount, zeroValueCount, errors } = result;
+
+      if (errorCount > 0) {
+        const errorList = errors.slice(0, 5).map((e: any) => `第${e.row}行: ${e.message}`).join('\n');
+        Modal.warning({
+          title: '导入完成（含错误）',
+          content: (
+            <div>
+              <p>总行数: {totalRows}，成功: {successCount}，跳过: {skipCount}，覆盖: {overwriteCount}，失败: {errorCount}，零值: {zeroValueCount}</p>
+              {errorList && <pre style={{ fontSize: 12, maxHeight: 200, overflow: 'auto', marginTop: 8 }}>{errorList}{errors.length > 5 ? `\n... 还有 ${errors.length - 5} 条错误` : ''}</pre>}
+            </div>
+          ),
+        });
+      } else {
+        message.success(`导入完成：成功 ${successCount} 条，跳过 ${skipCount} 条，覆盖 ${overwriteCount} 条${zeroValueCount > 0 ? `，零值 ${zeroValueCount} 条` : ''}`);
+      }
+
+      queryClient.invalidateQueries({ queryKey: ['energyRecords'] });
+    },
+    onError: (err: any) => {
+      message.error(err.message || '导入失败');
+    },
+  });
+
+  const handleImport = () => {
+    if (!importFile) {
+      message.warning('请选择要导入的文件');
+      return;
+    }
+    importMutation.mutate({ file: importFile, conflictStrategy: importConflictStrategy });
+  };
 
   // 1. 获取组织单元树
   const { data: orgTree = [], isLoading: isOrgLoading } = useQuery<OrgUnit[]>({
@@ -368,24 +433,27 @@ const EnergyEntry: React.FC = () => {
     const tceVal = (standardVal * mp.energyType.tceFactorRef) / 1000;
 
     return (
-      <div style={{ background: '#F8FAFC', padding: '16px', borderRadius: '8px', border: '1px solid #E2E8F0', marginBottom: '24px' }}>
-        <Space direction="vertical" style={{ width: '100%' }}>
-          <Text strong style={{ color: '#0F6FDE' }}>📊 实时计算换算与折标煤预览</Text>
+      <div style={{ background: 'rgba(16, 185, 129, 0.04)', padding: '16px', borderRadius: '8px', border: '1px solid rgba(16, 185, 129, 0.15)', marginBottom: '24px' }}>
+        <Space direction="vertical" style={{ width: '100%' }} size="small">
+          <Text strong style={{ color: 'var(--primary-color)', display: 'flex', alignItems: 'center', gap: '6px' }}>
+            <span style={{ display: 'inline-block', width: '6px', height: '6px', borderRadius: '50%', background: 'var(--primary-color)' }}></span>
+            📊 实时计算换算与折标煤预览
+          </Text>
           <div>
             <Text type="secondary">输入量换算为标准计量值：</Text>
-            <Text strong>
+            <Text strong style={{ color: '#0F172A' }}>
               {standardVal.toLocaleString()} {mp.energyType.standardUnit}
             </Text>
-            <Text type="secondary" style={{ fontSize: '12px', marginLeft: '8px' }}>
+            <Text type="secondary" style={{ fontSize: '11px', marginLeft: '8px' }}>
               (换算公式: {declareRawValue} {mp.inputUnit.unitName} * {mp.inputUnit.toStandardFactor})
             </Text>
           </div>
           <div>
             <Text type="secondary">折合标准煤（tce）：</Text>
-            <Text strong style={{ color: '#E11D48' }}>
-              {tceVal.toFixed(4)} 吨标煤 (tce)
+            <Text strong style={{ color: '#EF4444' }} className="number-font">
+              {tceVal.toFixed(4)} tce
             </Text>
-            <Text type="secondary" style={{ fontSize: '12px', marginLeft: '8px' }}>
+            <Text type="secondary" style={{ fontSize: '11px', marginLeft: '8px' }}>
               (参考折标煤系数: {mp.energyType.tceFactorRef} kgce/{mp.energyType.standardUnit})
             </Text>
           </div>
@@ -405,28 +473,31 @@ const EnergyEntry: React.FC = () => {
     const tceVal = (standardVal * mp.energyType.tceFactorRef) / 1000;
 
     return (
-      <div style={{ background: '#F8FAFC', padding: '16px', borderRadius: '8px', border: '1px solid #E2E8F0', marginBottom: '24px' }}>
-        <Space direction="vertical" style={{ width: '100%' }}>
-          <Text strong style={{ color: '#0F6FDE' }}>📊 实时修改折算预览</Text>
+      <div style={{ background: 'rgba(59, 130, 246, 0.04)', padding: '16px', borderRadius: '8px', border: '1px solid rgba(59, 130, 246, 0.15)', marginBottom: '24px' }}>
+        <Space direction="vertical" style={{ width: '100%' }} size="small">
+          <Text strong style={{ color: 'var(--secondary-color)', display: 'flex', alignItems: 'center', gap: '6px' }}>
+            <span style={{ display: 'inline-block', width: '6px', height: '6px', borderRadius: '50%', background: 'var(--secondary-color)' }}></span>
+            📊 实时修改折算预览
+          </Text>
           <div>
             <Text type="secondary">原录入量：</Text>
-            <Text delete>
+            <Text delete style={{ color: '#94A3B8' }}>
               {selectedRecord.rawValue} {selectedRecord.rawUnit}
             </Text>
             <Text type="secondary" style={{ marginLeft: '16px' }}>修改后：</Text>
-            <Text strong>
+            <Text strong style={{ color: '#0F172A' }}>
               {correctRawValue} {selectedRecord.rawUnit}
             </Text>
           </div>
           <div>
             <Text type="secondary">修正后标准值：</Text>
-            <Text strong>
+            <Text strong style={{ color: '#0F172A' }}>
               {standardVal.toLocaleString()} {mp.energyType.standardUnit}
             </Text>
           </div>
           <div>
             <Text type="secondary">修正折标煤：</Text>
-            <Text strong style={{ color: '#E11D48' }}>
+            <Text strong style={{ color: '#EF4444' }} className="number-font">
               {tceVal.toFixed(4)} tce
             </Text>
           </div>
@@ -535,7 +606,7 @@ const EnergyEntry: React.FC = () => {
                 size="small"
                 icon={<EditOutlined />}
                 onClick={() => openCorrectModal(record)}
-                style={{ color: '#0F6FDE' }}
+                style={{ color: 'var(--primary-color)' }}
               >
                 修正
               </Button>
@@ -569,43 +640,58 @@ const EnergyEntry: React.FC = () => {
   ];
 
   return (
-    <div style={{ padding: '24px', background: '#F8FAFC', minHeight: '100%' }}>
+    <div style={{ padding: '0 4px', minHeight: '100%' }}>
       {/* 头部标题 */}
-      <div style={{ marginBottom: '24px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+      <div style={{ marginBottom: '24px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }} className="animate-fade-in">
         <div>
-          <Title level={3} style={{ margin: 0, fontWeight: 700, color: '#0F172A' }}>
+          <h2 style={{ margin: 0, fontWeight: 800, color: '#0F172A', fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: '20px' }}>
             能耗数据录入台账
-          </Title>
-          <Paragraph type="secondary" style={{ margin: '4px 0 0 0' }}>
+          </h2>
+          <Paragraph type="secondary" style={{ margin: '4px 0 0 0', fontSize: '13px' }}>
             手工申报和补录企业能源使用数据。系统自动映射单位换算标准，计算综合能耗折标煤（tce），并保障数据审计追溯性。
           </Paragraph>
         </div>
-        <Button
-          type="primary"
-          icon={<PlusOutlined />}
-          onClick={() => setIsDeclareVisible(true)}
-          style={{ background: '#0F6FDE', height: '40px', borderRadius: '6px' }}
-          disabled={!selectedOrgId || activeMeasurePoints.length === 0}
-        >
-          手工申报能耗
-        </Button>
+        <Space>
+          <Button
+            icon={<DownloadOutlined />}
+            onClick={handleExport}
+            disabled={!selectedOrgId}
+          >
+            导出Excel
+          </Button>
+          <Button
+            icon={<UploadOutlined />}
+            onClick={() => setIsImportVisible(true)}
+            disabled={!selectedOrgId}
+          >
+            批量导入
+          </Button>
+          <Button
+            type="primary"
+            icon={<PlusOutlined />}
+            onClick={() => setIsDeclareVisible(true)}
+            style={{ height: '40px' }}
+            disabled={!selectedOrgId || activeMeasurePoints.length === 0}
+          >
+            手工申报能耗
+          </Button>
+        </Space>
       </div>
 
-      <Row gutter={24}>
+      <Row gutter={24} className="animate-fade-in-up">
         {/* 左侧组织架构树 */}
         <Col xs={24} md={6}>
           <Card
             bordered={false}
             title={
               <Space>
-                <span style={{ color: '#0F6FDE' }}><ClusterOutlined /></span>
+                <span style={{ color: 'var(--primary-color)' }}><ClusterOutlined /></span>
                 <span style={{ fontWeight: 600 }}>核算主体边界</span>
               </Space>
             }
+            className="glass-panel"
             style={{
-              borderRadius: '12px',
-              minHeight: 'calc(100vh - 220px)',
-              boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.05)',
+              minHeight: 'calc(100vh - 180px)',
             }}
           >
             {isOrgLoading ? (
@@ -627,10 +713,9 @@ const EnergyEntry: React.FC = () => {
         <Col xs={24} md={18}>
           <Card
             bordered={false}
+            className="glass-panel"
             style={{
-              borderRadius: '12px',
-              minHeight: 'calc(100vh - 220px)',
-              boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.05)',
+              minHeight: 'calc(100vh - 180px)',
             }}
           >
             {/* 顶层过滤项 */}
@@ -970,6 +1055,62 @@ const EnergyEntry: React.FC = () => {
           <div style={{ padding: '64px', textAlign: 'center' }}><Spin tip="加载日志中..." /></div>
         )}
       </Drawer>
+
+      {/* 批量导入 Modal */}
+      <Modal
+        title="批量导入能耗数据"
+        open={isImportVisible}
+        onOk={handleImport}
+        onCancel={() => { setIsImportVisible(false); setImportFile(null); }}
+        okText="开始导入"
+        cancelText="取消"
+        confirmLoading={importMutation.isPending}
+        destroyOnClose
+        style={{ borderRadius: '12px' }}
+      >
+        <Space direction="vertical" style={{ width: '100%' }} size="middle">
+          <div>
+            <Text strong>1. 下载模板</Text>
+            <div style={{ marginTop: 8 }}>
+              <Space>
+                <Button size="small" icon={<DownloadOutlined />} onClick={() => handleDownloadTemplate('energy-monthly')}>月度模板</Button>
+                <Button size="small" icon={<DownloadOutlined />} onClick={() => handleDownloadTemplate('energy-daily')}>日度模板</Button>
+              </Space>
+            </div>
+          </div>
+
+          <div>
+            <Text strong>2. 上传填好的文件</Text>
+            <div style={{ marginTop: 8 }}>
+              <Upload
+                accept=".xlsx"
+                maxCount={1}
+                beforeUpload={(file) => {
+                  setImportFile(file);
+                  return false;
+                }}
+                onRemove={() => setImportFile(null)}
+                fileList={importFile ? [{ uid: '-1', name: importFile.name, status: 'done' as const }] : []}
+              >
+                <Button icon={<UploadOutlined />}>选择 Excel 文件</Button>
+              </Upload>
+            </div>
+          </div>
+
+          <div>
+            <Text strong>3. 重复数据处理策略</Text>
+            <div style={{ marginTop: 8 }}>
+              <Radio.Group
+                value={importConflictStrategy}
+                onChange={(e) => setImportConflictStrategy(e.target.value)}
+              >
+                <Radio.Button value="SKIP">跳过冲突行</Radio.Button>
+                <Radio.Button value="OVERWRITE">覆盖已有数据（生成留痕）</Radio.Button>
+              </Radio.Group>
+            </div>
+          </div>
+        </Space>
+      </Modal>
     </div>
   );
 };

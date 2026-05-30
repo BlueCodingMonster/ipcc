@@ -30,9 +30,12 @@ import {
   CloseCircleOutlined,
   InfoCircleOutlined,
   BuildOutlined,
+  MenuFoldOutlined,
+  MenuUnfoldOutlined,
 } from '@ant-design/icons';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import request from '../../../utils/request';
+import { hasRole } from '../../../utils/permission';
 
 const { Content, Sider } = Layout;
 const { Title, Text } = Typography;
@@ -77,13 +80,12 @@ interface AlertRule {
 const AlertRules: React.FC = () => {
   const queryClient = useQueryClient();
 
-  // 当前登录用户权限判断
-  const userStr = localStorage.getItem('user');
-  const currentUser = userStr ? JSON.parse(userStr) : null;
-  const canEdit = currentUser?.roles?.some((r: string) => r === 'ADMIN' || r === 'ENERGY_OFFICER' || r === 'ORG_MANAGER');
+  // 当前登录用户权限判断（预警规则配置仅 ADMIN 和 ORG_MANAGER 可操作）
+  const canEdit = hasRole('ADMIN', 'ORG_MANAGER');
 
   // 页面状态
   const [selectedOrgId, setSelectedOrgId] = useState<string | null>(null);
+  const [siderBroken, setSiderBroken] = useState(false);
   const [selectedOrgName, setSelectedOrgName] = useState<string>('');
   
   // 弹窗状态
@@ -284,7 +286,7 @@ const AlertRules: React.FC = () => {
       key: 'energyName',
       render: (text: string, record: AlertRule) => (
         <Space>
-          <BuildOutlined style={{ color: '#0F6FDE' }} />
+          <BuildOutlined style={{ color: 'var(--primary-color)' }} />
           <span style={{ fontWeight: 600, color: '#1e293b' }}>{text}</span>
           <span style={{ color: '#64748b', fontSize: '12px' }}>({record.energyType.standardUnit})</span>
         </Space>
@@ -337,7 +339,7 @@ const AlertRules: React.FC = () => {
                 type="text"
                 icon={<EditOutlined />}
                 onClick={() => showEditModal(record)}
-                style={{ color: '#0f6fde', padding: 0 }}
+                style={{ color: 'var(--primary-color)', padding: 0 }}
               >
                 配置
               </Button>
@@ -363,21 +365,25 @@ const AlertRules: React.FC = () => {
   ];
 
   return (
-    <Layout style={{ minHeight: 'calc(100vh - 64px)', background: '#f8fafc' }}>
+    <Layout style={{ minHeight: '100%', background: 'transparent' }}>
       <Sider
         width={280}
         theme="light"
+        breakpoint="lg"
+        collapsedWidth={0}
+        trigger={null}
+        onBreakpoint={(broken) => setSiderBroken(broken)}
+        className="glass-panel"
         style={{
-          background: '#f8fafc',
-          borderRight: '1px solid #e2e8f0',
           padding: '24px 16px',
           overflowY: 'auto',
+          marginRight: '20px',
         }}
       >
-        <div style={{ marginBottom: 16 }}>
-          <Text style={{ fontSize: 13, fontWeight: 600, color: '#475569', letterSpacing: 0.5 }}>
+        <div style={{ paddingBottom: '16px', borderBottom: '1px solid var(--border-color)', marginBottom: '16px' }}>
+          <span style={{ fontSize: 14, fontWeight: 700, color: 'var(--text-title)', fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
             组织架构筛选
-          </Text>
+          </span>
         </div>
         {orgUnits.length > 0 ? (
           <Tree
@@ -392,13 +398,14 @@ const AlertRules: React.FC = () => {
         )}
       </Sider>
 
-      <Content style={{ padding: '30px 40px', overflowY: 'auto' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 24 }}>
+      <Content style={{ background: 'transparent', overflowY: 'auto' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 24 }} className="animate-fade-in">
           <div>
-            <Title level={4} style={{ margin: 0, color: '#0f172a', fontWeight: 700 }}>
+            <h2 style={{ margin: 0, fontWeight: 800, color: 'var(--text-title)', fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: '22px' }}>
+              {siderBroken && (<span onClick={() => setSiderBroken(false)} style={{ cursor: 'pointer', fontSize: 18, marginRight: 8 }}><MenuUnfoldOutlined /></span>)}
               预警规则配置 — {selectedOrgName || '未选择组织'}
-            </Title>
-            <Text type="secondary" style={{ fontSize: 13 }}>
+            </h2>
+            <Text type="secondary" style={{ fontSize: 13, marginTop: 4, display: 'inline-block' }}>
               针对各级组织单元设定电力、天然气、水能等不同能源品类的消费突增与突降异常值警报规则。
             </Text>
           </div>
@@ -411,8 +418,8 @@ const AlertRules: React.FC = () => {
               style={{
                 borderRadius: 6,
                 height: 38,
-                background: '#0F6FDE',
-                boxShadow: '0 4px 12px rgba(15, 111, 222, 0.15)',
+                background: 'var(--primary-color)',
+                boxShadow: '0 4px 12px rgba(16, 185, 129, 0.15)',
                 border: 'none',
               }}
             >
@@ -423,11 +430,7 @@ const AlertRules: React.FC = () => {
 
         <Card
           bordered={false}
-          style={{
-            borderRadius: 12,
-            boxShadow: '0 4px 20px rgba(0, 0, 0, 0.03)',
-            background: '#ffffff',
-          }}
+          className="glass-panel animate-fade-in-up"
         >
           <Table
             dataSource={rules}
@@ -459,7 +462,7 @@ const AlertRules: React.FC = () => {
         <Modal
           title={
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, paddingBottom: 10, borderBottom: '1px solid #f1f5f9' }}>
-              <SlidersOutlined style={{ color: '#0F6FDE', fontSize: 18 }} />
+              <SlidersOutlined style={{ color: 'var(--primary-color)', fontSize: 18 }} />
               <span style={{ fontWeight: 700, color: '#0f172a' }}>
                 {editingRule ? '修改预警规则阈值' : '新增预警监测规则'}
               </span>

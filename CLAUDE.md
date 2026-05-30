@@ -4,11 +4,13 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## 设计文档优先
 
-本项目的设计文档在 `doc/design/` 中。接到任何开发任务时：
+本项目的设计文档在 `docs/design/` 中。接到任何开发任务时：
 
 1. **先读设计文档，再写代码**。设计文档是约束，不是参考。
 2. 设计文档定义了菜单、路由、字段、角色、流程——必须遵守。
 3. 如果设计模糊，标注假设并确认，不要自行填补后静默提交。
+4. **工作进度与 TODO** 见 `docs/工作进度与TODO清单.md`，所有任务按 P0→P1→P2→P3 优先级推进。
+5. **API 接口文档** 见 `docs/design/API接口文档.md`，覆盖全部 63 个端点。
 
 给 AI 子代理下发任务时，**必须将相关设计文档内容作为 prompt 上下文传递**，并包含：
 
@@ -62,10 +64,11 @@ npm run test            # Vitest
 - **入口**：`src/main.ts` — 全局前缀 `/api`，CORS 开放，Swagger 挂载 `/api/docs`
 - **全局管道**：`ValidationPipe`（whitelist + transform）
 - **全局守卫**：`JwtAuthGuard`（默认启用，`@Public()` 跳过）+ `RolesGuard`（`@Roles(RoleCode.ADMIN)` 控制）
-- **全局拦截器**：`ResponseInterceptor` 自动包装为 `{ code: 0, message: 'success', data: ... }`
+- **全局拦截器**：`ResponseInterceptor` 自动包装为 `{ code: 0, message: 'success', data: ... }`；`@SkipResponseWrapper()` 标记的端点透传原始响应（用于文件下载）
 - **全局异常过滤器**：`GlobalExceptionFilter` 捕获所有异常并返回统一格式
+- **Redis 缓存**：`CacheModule`（基于 ioredis），组织树和能源品类列表已启用缓存，写操作自动失效
 
-**模块结构**（11 个业务模块，每个模块 4 文件：Module / Controller / Service / DTO）：
+**模块结构**（16 个业务模块，每个模块 4 文件：Module / Controller / Service / DTO）：
 
 | 模块 | 职责 |
 |------|------|
@@ -81,6 +84,11 @@ npm run test            # Vitest
 | `energy-target/` | 节能目标考核 |
 | `alert/` | 预警规则 CRUD + 预警记录处理 |
 | `user/` | 用户 CRUD + 角色关联 + 权限校验 |
+| `exchange/` | Excel 导入导出：模板下载 + 批量导入 + 筛选导出 |
+| `report/` | 报表中心：月度/年度/能效对标/自定义报表 + Excel 导出 |
+| `equipment/` | 设备台账 CRUD（按组织单元管理） |
+| `instrument/` | 仪表采集：读数提交 + 采集状态监控 + 历史查询 |
+| `audit/` | 操作审计日志：记录关键操作，支持分页筛选查询 |
 
 **关键约定**：
 - 所有端点返回 Promise，由全局拦截器包装
@@ -88,7 +96,7 @@ npm run test            # Vitest
 - 数据库操作通过 PrismaService，禁止拼接 SQL
 - 角色编码使用 `RoleCode` 枚举：ADMIN / GROUP_MANAGER / ORG_MANAGER / ENERGY_OFFICER / VIEWER
 
-### 数据模型（14 实体）
+### 数据模型（15 实体）
 
 Schema 文件：`backend/prisma/schema.prisma`
 
@@ -98,12 +106,13 @@ Schema 文件：`backend/prisma/schema.prisma`
 - **产值与考核**：ProductionValue / EnergyTarget
 - **预警**：AlertRule（按 OrgUnit+EnergyType 唯一）→ AlertRecord
 - **用户权限**：User + UserRole（M:N，含 orgScope 数据范围）
-- **8 个枚举**：OrgLevel / DataSource / CollectCycle / PeriodType / RecordStatus / CorrectionAction / AlertLevel / AlertStatus / GridRegion / RoleCode
+- **审计日志**：AuditLog（记录用户关键操作，支持 JSON 详情）
+- **9 个枚举**：OrgLevel / DataSource / CollectCycle / PeriodType / RecordStatus / CorrectionAction / AlertLevel / AlertStatus / GridRegion / RoleCode
 
 ### 前端（React 18 + Vite 5 + Ant Design 5）
 
 - **入口**：`src/main.tsx` → RouterProvider + QueryClientProvider
-- **路由**：`src/router/index.tsx` — 12 路由，懒加载，`/` 重定向到 `/dashboard`
+- **路由**：`src/router/index.tsx` — 17 路由，懒加载，`/` 重定向到 `/dashboard`
 - **布局**：`src/layouts/AppLayout.tsx` — Ant Design Layout：侧边菜单（6 组）+ 顶栏 + Outlet
 - **请求封装**：`src/utils/request.ts` — Axios 实例，自动注入 JWT Token，自动解包响应 `{ code: 0, data }`，401 时清除 Token 并跳转登录页
 
@@ -123,6 +132,11 @@ Schema 文件：`backend/prisma/schema.prisma`
 | `/system/energy-config` | System/EnergyConfig | 品类 + 计量点 两 Tab |
 | `/system/permission` | System/Permission | 用户列表 + 角色配置 |
 | `/system/info` | System/Info | 企业基础信息 |
+| `/system/equipment` | System/Equipment | 设备台账 CRUD |
+| `/system/audit` | System/Audit | 操作审计日志查询 |
+| `/report` | Report | 报表中心：月度/年度/对标/自定义 四 Tab |
+| `/carbon/accounting` | Carbon/Accounting | 碳排核算（Phase 2 占位） |
+| `/carbon/factor` | Carbon/Factor | 排放因子管理（Phase 2 占位） |
 
 **关键约定**：
 - 所有 API 请求必须通过 `utils/request.ts`，禁止直接 `import axios from 'axios'`
@@ -134,5 +148,5 @@ Schema 文件：`backend/prisma/schema.prisma`
 
 - 如果代码偏离了设计，且有充分理由 → 同一变更中更新设计文档（版本号递增 + 修订记录）。
 - 如果代码偏离了设计，且无充分理由 → 修复代码对齐设计。
-- 涉及接口、数据模型、配置项变更时，必须同步更新 `doc/design/` 中对应文档。
+- 涉及接口、数据模型、配置项变更时，必须同步更新 `docs/design/` 中对应文档。
 - 详细规则见 AGENTS.md §8.4（文档修订规范）和 §8.6（跨文档同步约束矩阵）。

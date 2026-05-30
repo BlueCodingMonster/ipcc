@@ -65,3 +65,61 @@ request.interceptors.response.use(
 );
 
 export default request;
+
+// 文件下载（返回 blob，不经过 JSON 响应拦截器）
+export async function downloadFile(url: string, filename?: string): Promise<void> {
+  const token = localStorage.getItem('token');
+  const baseURL = (import.meta as any).env.VITE_API_URL || 'http://localhost:3000/api';
+
+  const response = await axios.get(url, {
+    baseURL,
+    responseType: 'blob',
+    headers: token ? { Authorization: `Bearer ${token}` } : {},
+  });
+
+  const blob = new Blob([response.data]);
+  const downloadUrl = window.URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = downloadUrl;
+
+  // 尝试从 Content-Disposition 解析文件名
+  const disposition = response.headers['content-disposition'];
+  if (disposition) {
+    const match = disposition.match(/filename\*?=(?:UTF-8'')?([^;\s]+)/i);
+    if (match) {
+      filename = decodeURIComponent(match[1]);
+    }
+  }
+
+  link.download = filename || 'download.xlsx';
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  window.URL.revokeObjectURL(downloadUrl);
+}
+
+// 文件上传（返回标准 JSON 结果）
+export async function uploadFile<T = any>(
+  url: string,
+  formData: FormData,
+): Promise<T> {
+  const token = localStorage.getItem('token');
+  const baseURL = (import.meta as any).env.VITE_API_URL || 'http://localhost:3000/api';
+
+  const response = await axios.post(url, formData, {
+    baseURL,
+    headers: {
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+    },
+  });
+
+  const res = response.data;
+  if (res && res.code !== undefined) {
+    if (res.code === 0) {
+      return res.data as T;
+    }
+    throw new Error(res.message || '上传失败');
+  }
+  return res;
+}
+

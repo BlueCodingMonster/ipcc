@@ -1,4 +1,4 @@
-import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
+import { BadRequestException, Injectable, NotFoundException, ForbiddenException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import { CreateAlertRuleDto } from './dto/create-alert-rule.dto';
 import { UpdateAlertRuleDto } from './dto/update-alert-rule.dto';
@@ -8,6 +8,13 @@ import { AlertLevel, AlertStatus, PeriodType } from '@prisma/client';
 @Injectable()
 export class AlertService {
   constructor(private readonly prisma: PrismaService) {}
+
+  // 辅助函数：校验组织数据范围权限
+  private checkOrgScope(orgUnitId: string, orgScopeIds?: string[]) {
+    if (orgScopeIds && orgScopeIds.length > 0 && !orgScopeIds.includes(orgUnitId)) {
+      throw new ForbiddenException('无权操作该组织单元的数据');
+    }
+  }
 
   // 递归获取子组织单元 ID 列表
   private async getDescendantOrgUnitIds(orgUnitId: string): Promise<string[]> {
@@ -25,7 +32,8 @@ export class AlertService {
 
   // === 预警规则 (AlertRule) 业务逻辑 ===
 
-  async upsertRule(dto: CreateAlertRuleDto, userId: string) {
+  async upsertRule(dto: CreateAlertRuleDto, userId: string, orgScopeIds?: string[]) {
+    this.checkOrgScope(dto.orgUnitId, orgScopeIds);
     const thresholdIncrease = dto.thresholdIncrease !== undefined ? dto.thresholdIncrease : 3.0;
     const thresholdDecrease = dto.thresholdDecrease !== undefined ? dto.thresholdDecrease : 0.2;
     const isActive = dto.isActive !== undefined ? dto.isActive : true;
@@ -54,11 +62,13 @@ export class AlertService {
     });
   }
 
-  async updateRule(id: string, dto: UpdateAlertRuleDto) {
+  async updateRule(id: string, dto: UpdateAlertRuleDto, orgScopeIds?: string[]) {
     const rule = await this.prisma.alertRule.findUnique({ where: { id } });
     if (!rule) {
-      throw new NotFoundException(`AlertRule with ID ${id} not found`);
+      throw new NotFoundException(`未找到ID为 ${id} 的预警规则`);
     }
+
+    this.checkOrgScope(rule.orgUnitId, orgScopeIds);
 
     return this.prisma.alertRule.update({
       where: { id },
@@ -66,9 +76,19 @@ export class AlertService {
     });
   }
 
-  async findAllRules(query: { orgUnitId?: string }) {
+  async findAllRules(query: { orgUnitId?: string; orgScopeIds?: string[] }) {
     const where: any = {};
-    if (query.orgUnitId) {
+
+    if (query.orgScopeIds && query.orgScopeIds.length > 0) {
+      if (query.orgUnitId) {
+        if (!query.orgScopeIds.includes(query.orgUnitId)) {
+          return [];
+        }
+        where.orgUnitId = query.orgUnitId;
+      } else {
+        where.orgUnitId = { in: query.orgScopeIds };
+      }
+    } else if (query.orgUnitId) {
       where.orgUnitId = query.orgUnitId;
     }
 
@@ -81,11 +101,13 @@ export class AlertService {
     });
   }
 
-  async removeRule(id: string) {
+  async removeRule(id: string, orgScopeIds?: string[]) {
     const rule = await this.prisma.alertRule.findUnique({ where: { id } });
     if (!rule) {
-      throw new NotFoundException(`AlertRule with ID ${id} not found`);
+      throw new NotFoundException(`未找到ID为 ${id} 的预警规则`);
     }
+
+    this.checkOrgScope(rule.orgUnitId, orgScopeIds);
 
     // 先删除级联的告警记录或解除关联，Prisma 模型中 alertRecords 关联了 alertRules
     // 我们先删除关联的 alertRecords，或者让数据库做级联
@@ -107,10 +129,25 @@ export class AlertService {
     status?: AlertStatus;
     level?: AlertLevel;
     includeChildren?: string;
+    orgScopeIds?: string[];
   }) {
     const where: any = {};
 
-    if (query.orgUnitId) {
+    if (query.orgScopeIds && query.orgScopeIds.length > 0) {
+      if (query.orgUnitId) {
+        if (!query.orgScopeIds.includes(query.orgUnitId)) {
+          return [];
+        }
+        if (query.includeChildren === 'true') {
+          const descendantIds = await this.getDescendantOrgUnitIds(query.orgUnitId);
+          where.orgUnitId = { in: descendantIds.filter((id) => query.orgScopeIds!.includes(id)) };
+        } else {
+          where.orgUnitId = query.orgUnitId;
+        }
+      } else {
+        where.orgUnitId = { in: query.orgScopeIds };
+      }
+    } else if (query.orgUnitId) {
       if (query.includeChildren === 'true') {
         const orgUnitIds = await this.getDescendantOrgUnitIds(query.orgUnitId);
         where.orgUnitId = { in: orgUnitIds };
@@ -144,11 +181,13 @@ export class AlertService {
     });
   }
 
-  async handleRecord(id: string, dto: HandleAlertRecordDto, userId: string) {
+  async handleRecord(id: string, dto: HandleAlertRecordDto, userId: string, orgScopeIds?: string[]) {
     const record = await this.prisma.alertRecord.findUnique({ where: { id } });
     if (!record) {
-      throw new NotFoundException(`AlertRecord with ID ${id} not found`);
+      throw new NotFoundException(`未找到ID为 ${id} 的预警记录`);
     }
+
+    this.checkOrgScope(record.orgUnitId, orgScopeIds);
 
     return this.prisma.alertRecord.update({
       where: { id },

@@ -9,7 +9,7 @@ export class CompanyService {
   async getFirst() {
     const company = await this.prisma.company.findFirst();
     if (!company) {
-      throw new NotFoundException('Company not found. Please run seed script first.');
+      throw new NotFoundException('未找到企业主体，请先运行数据初始化脚本');
     }
     return company;
   }
@@ -17,7 +17,7 @@ export class CompanyService {
   async update(id: string, dto: UpdateCompanyDto) {
     const company = await this.prisma.company.findUnique({ where: { id } });
     if (!company) {
-      throw new NotFoundException(`Company with ID ${id} not found`);
+      throw new NotFoundException(`未找到ID为 ${id} 的企业主体`);
     }
     return this.prisma.company.update({
       where: { id },

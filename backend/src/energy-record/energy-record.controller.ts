@@ -26,6 +26,7 @@ export class EnergyRecordController {
     @Query('period') period?: string,
     @Query('status') status?: RecordStatus,
     @Query('includeChildren') includeChildren?: string,
+    @CurrentUser() user?: AuthUser,
   ) {
     return this.energyRecordService.findAll({
       orgUnitId,
@@ -34,6 +35,7 @@ export class EnergyRecordController {
       period,
       status,
       includeChildren,
+      orgScopeIds: user?.orgScopeIds,
     });
   }
 
@@ -47,7 +49,7 @@ export class EnergyRecordController {
   @Roles(RoleCode.ADMIN, RoleCode.ENERGY_OFFICER, RoleCode.ORG_MANAGER)
   @ApiOperation({ summary: 'Create an energy consumption record (ENERGY_OFFICER/ORG_MANAGER/ADMIN only)' })
   async create(@Body() dto: CreateEnergyRecordDto, @CurrentUser() user: AuthUser) {
-    return this.energyRecordService.create(dto, user.id);
+    return this.energyRecordService.create(dto, user.id, user.orgScopeIds);
   }
 
   @Put(':id/correct')
@@ -58,7 +60,7 @@ export class EnergyRecordController {
     @Body() dto: CorrectEnergyRecordDto,
     @CurrentUser() user: AuthUser,
   ) {
-    return this.energyRecordService.correct(id, dto, user.id);
+    return this.energyRecordService.correct(id, dto, user.id, user.orgScopeIds);
   }
 
   @Post(':id/audit')
@@ -69,7 +71,7 @@ export class EnergyRecordController {
     @Body() dto: AuditEnergyRecordDto,
     @CurrentUser() user: AuthUser,
   ) {
-    return this.energyRecordService.audit(id, dto, user.id);
+    return this.energyRecordService.audit(id, dto, user.id, user.orgScopeIds);
   }
 
   @Delete(':id')
@@ -80,6 +82,6 @@ export class EnergyRecordController {
     @Query('reason') reason: string,
     @CurrentUser() user: AuthUser,
   ) {
-    return this.energyRecordService.voidRecord(id, reason || 'User requested deletion', user.id);
+    return this.energyRecordService.voidRecord(id, reason || 'User requested deletion', user.id, user.orgScopeIds);
   }
 }

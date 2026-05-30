@@ -5,6 +5,8 @@ import { CreateMeasurePointDto } from './dto/create-measure-point.dto';
 import { UpdateMeasurePointDto } from './dto/update-measure-point.dto';
 import { Roles } from '../common/decorators/roles.decorator';
 import { RolesGuard } from '../common/guards/roles.guard';
+import { CurrentUser } from '../common/decorators/current-user.decorator';
+import { AuthUser } from '../auth/strategies/jwt.strategy';
 import { RoleCode } from '@prisma/client';
 
 @ApiTags('MeasurePoint')
@@ -20,8 +22,9 @@ export class MeasurePointController {
     @Query('orgUnitId') orgUnitId?: string,
     @Query('energyTypeId') energyTypeId?: string,
     @Query('isActive') isActive?: string,
+    @CurrentUser() user?: AuthUser,
   ) {
-    return this.measurePointService.findAll({ orgUnitId, energyTypeId, isActive });
+    return this.measurePointService.findAll({ orgUnitId, energyTypeId, isActive, orgScopeIds: user?.orgScopeIds });
   }
 
   @Get(':id')

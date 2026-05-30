@@ -5,6 +5,7 @@ import { ConfigProvider } from 'antd';
 import zhCN from 'antd/locale/zh_CN';
 import App from './App';
 import './index.css';
+import EcoEmpty from './components/EcoEmpty';
 
 // 初始化 React Query Client
 const queryClient = new QueryClient({
@@ -21,11 +22,12 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
     <QueryClientProvider client={queryClient}>
       <ConfigProvider
         locale={zhCN}
+        renderEmpty={() => <EcoEmpty />}
         theme={{
           token: {
-            colorPrimary: '#0F6FDE', // Lumina 主色
-            fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
-            borderRadius: 6,
+            colorPrimary: '#10B981', // Eco Emerald 主色
+            fontFamily: "'Inter', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
+            borderRadius: 8,
           },
         }}
       >

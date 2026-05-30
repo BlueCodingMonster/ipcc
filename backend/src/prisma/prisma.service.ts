@@ -30,6 +30,13 @@ export class PrismaService implements OnModuleInit, OnModuleDestroy {
   get alertRecord() { return this._prisma.alertRecord; }
   get user() { return this._prisma.user; }
   get userRole() { return this._prisma.userRole; }
+  get auditLog() { return this._prisma.auditLog; }
+  get carbonFactor() { return this._prisma.carbonFactor; }
+  get collectSource() { return this._prisma.collectSource; }
+  get collectCredential() { return this._prisma.collectCredential; }
+  get collectSourceMap() { return this._prisma.collectSourceMap; }
+  get collectInboundLog() { return this._prisma.collectInboundLog; }
+  get collectQualityStats() { return this._prisma.collectQualityStats; }
   get $transaction() { return this._prisma.$transaction.bind(this._prisma); }
 
   async onModuleInit() { await (this._prisma as any)['$connect'](); }

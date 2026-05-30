@@ -23,9 +23,16 @@ import {
   BarChartOutlined,
 } from '@ant-design/icons';
 import { useQuery } from '@tanstack/react-query';
+import { useNavigate } from 'react-router-dom';
 import ReactECharts from 'echarts-for-react';
 import request from '../../utils/request';
+import EcoSkeleton from '../../components/EcoSkeleton';
 import dayjs from 'dayjs';
+import relativeTime from 'dayjs/plugin/relativeTime';
+import 'dayjs/locale/zh-cn';
+
+dayjs.extend(relativeTime);
+dayjs.locale('zh-cn');
 
 const { Title, Text } = Typography;
 
@@ -71,10 +78,19 @@ interface RankingItem {
   totalTce: number;
 }
 
+interface AlertRecordItem {
+  id: string;
+  description: string;
+  level: string;
+  triggeredAt: string;
+  status: string;
+  orgUnit: { id: string; name: string };
+}
+
 const Dashboard: React.FC = () => {
-  // 过滤状态
+  const navigate = useNavigate();
   const [selectedOrgId, setSelectedOrgId] = useState<string | null>(null);
-  const [period, setPeriod] = useState<dayjs.Dayjs>(dayjs('2026-05', 'YYYY-MM'));
+  const [period, setPeriod] = useState<dayjs.Dayjs>(dayjs());
 
   // 1. 查询所有组织单元（平面列表用于下拉选择）
   const { data: orgUnits = [] } = useQuery<OrgNode[]>({
@@ -149,11 +165,20 @@ const Dashboard: React.FC = () => {
     enabled: !!selectedOrgId,
   });
 
+  // 6. 查询实时告警记录
+  const { data: alertRecords = [] } = useQuery<AlertRecordItem[]>({
+    queryKey: ['/alert-records/dashboard', selectedOrgId],
+    queryFn: async () => {
+      return (await request.get('/alert-records', {
+        params: { orgUnitId: selectedOrgId, status: 'OPEN', limit: 5, includeChildren: 'true' },
+      })) as any;
+    },
+    enabled: !!selectedOrgId,
+  });
+
   // Trend Chart 配置
   const getTrendChartOption = () => {
-    // 提取不重复的月份
     const periods = Array.from(new Set(trendData.map((item) => item.period))).sort();
-    // 提取能耗类型
     const typeNames = Array.from(new Set(trendData.map((item) => item.energyTypeName)));
 
     const series = typeNames.map((typeName) => {
@@ -167,48 +192,70 @@ const Dashboard: React.FC = () => {
         stack: 'total',
         emphasis: { focus: 'series' },
         data: dataForType,
+        barWidth: 16,
       };
     });
 
     return {
       tooltip: {
         trigger: 'axis',
-        axisPointer: { type: 'shadow' },
+        axisPointer: { type: 'none' },
+        backgroundColor: 'rgba(255, 255, 255, 0.95)',
+        borderWidth: 0,
+        shadowBlur: 15,
+        shadowColor: 'rgba(0, 0, 0, 0.08)',
+        borderRadius: 8,
+        textStyle: { color: '#334155', fontFamily: 'Inter' },
         formatter: (params: any) => {
-          let html = `<div>${params[0].axisValueLabel} 综合能耗</div>`;
+          let html = `<div style="font-weight: 600; margin-bottom: 6px; font-size: 13px;">${params[0].axisValueLabel} 综合能耗</div>`;
           let total = 0;
           params.forEach((p: any) => {
-            html += `<div style="margin-top:4px;">
-              <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background-color:${p.color};margin-right:6px;"></span>
-              ${p.seriesName}: <b>${p.value} tce</b>
+            html += `<div style="margin-top: 4px; display: flex; align-items: center; justify-content: space-between; gap: 20px; font-size: 12px;">
+              <span>
+                <span style="display:inline-block;width:8px;height:8px;border-radius:50%;background-color:${p.color};margin-right:6px;"></span>
+                ${p.seriesName}
+              </span>
+              <span style="font-weight: 600;">${p.value} tce</span>
             </div>`;
             total += p.value;
           });
-          html += `<div style="margin-top:6px;border-top:1px solid #eee;padding-top:4px;">合计: <b>${total.toFixed(2)} tce</b></div>`;
+          html += `<div style="margin-top: 8px; border-top: 1px solid #E2E8F0; padding-top: 6px; display: flex; align-items: center; justify-content: space-between; font-size: 12px; font-weight: 700; color: #0F172A;">
+            <span>合计</span>
+            <span>${total.toFixed(2)} tce</span>
+          </div>`;
           return html;
         },
       },
-      legend: { bottom: 0 },
-      grid: { left: '3%', right: '4%', bottom: '10%', top: '8%', containLabel: true },
+      legend: {
+        bottom: 0,
+        icon: 'circle',
+        itemWidth: 8,
+        itemHeight: 8,
+        textStyle: { color: '#64748B', fontFamily: 'Inter' },
+      },
+      grid: { left: '2%', right: '2%', bottom: '12%', top: '8%', containLabel: true },
       xAxis: [
         {
           type: 'category',
           data: periods,
-          axisLine: { lineStyle: { color: '#e0e0e0' } },
-          axisLabel: { color: '#64748B' },
+          axisLine: { show: false },
+          axisTick: { show: false },
+          axisLabel: { color: '#94A3B8', fontFamily: 'Inter', margin: 10 },
         },
       ],
       yAxis: [
         {
           type: 'value',
           name: 'tce',
+          nameTextStyle: { color: '#94A3B8', fontSize: 11, align: 'right' },
           axisLine: { show: false },
-          splitLine: { lineStyle: { type: 'dashed', color: '#f0f0f0' } },
-          axisLabel: { color: '#64748B' },
+          axisTick: { show: false },
+          splitLine: { lineStyle: { type: 'dashed', color: 'rgba(226, 232, 240, 0.6)' } },
+          axisLabel: { color: '#94A3B8', fontFamily: 'Inter' },
         },
       ],
       series,
-      color: ['#1677ff', '#52c41a', '#faad14', '#13c2c2', '#eb2f96'],
+      color: ['#10B981', '#3B82F6', '#F59E0B', '#06B6D4', '#EC4899'],
     };
   };
 
@@ -222,81 +269,90 @@ const Dashboard: React.FC = () => {
     return {
       tooltip: {
         trigger: 'item',
-        formatter: '{b}: <b>{c} tce</b> ({d}%)',
+        backgroundColor: 'rgba(255, 255, 255, 0.95)',
+        borderWidth: 0,
+        shadowBlur: 15,
+        shadowColor: 'rgba(0, 0, 0, 0.08)',
+        borderRadius: 8,
+        textStyle: { color: '#334155', fontFamily: 'Inter' },
+        formatter: '{b}: <span style="font-weight: 600; margin-left: 8px;">{c} tce</span> ({d}%)',
       },
       legend: {
-        orient: 'vertical',
-        left: 'left',
-        top: 'center',
-        textStyle: { color: '#64748B' },
+        orient: 'horizontal',
+        bottom: 0,
+        left: 'center',
+        icon: 'circle',
+        itemWidth: 8,
+        itemHeight: 8,
+        textStyle: { color: '#64748B', fontFamily: 'Inter' },
       },
       series: [
         {
           name: '能源消费结构',
           type: 'pie',
-          radius: ['45%', '70%'],
-          center: ['60%', '50%'],
+          radius: ['50%', '72%'],
+          center: ['50%', '45%'],
           avoidLabelOverlap: false,
           itemStyle: {
-            borderRadius: 8,
+            borderRadius: 6,
             borderColor: '#fff',
             borderWidth: 2,
           },
-          label: {
-            show: false,
-            position: 'center',
-          },
+          label: { show: false },
           emphasis: {
             label: {
               show: true,
-              fontSize: 16,
+              fontSize: 14,
               fontWeight: 'bold',
               formatter: '{b}\n{d}%',
+              color: '#334155',
             },
           },
           labelLine: { show: false },
           data,
         },
       ],
-      color: ['#1677ff', '#52c41a', '#faad14', '#13c2c2', '#eb2f96'],
+      color: ['#10B981', '#3B82F6', '#F59E0B', '#06B6D4', '#EC4899'],
     };
   };
 
-  // 模拟警报数据
-  const mockAlerts = [
-    { id: '1', title: '轧钢生产线用电荷载突增异常', org: '钢轧第一厂', time: '10分钟前', level: 'HIGH' },
-    { id: '2', title: '空压机系统运行效率偏低警告', org: '动力车间', time: '1小时前', level: 'MEDIUM' },
-    { id: '3', title: '蒸汽管道3号阀门瞬时流量剧降', org: '炼铁二厂', time: '2小时前', level: 'HIGH' },
-    { id: '4', title: '本月综合能耗超过预算预警线 (80%)', org: '集团总部', time: '今天 09:15', level: 'LOW' },
-    { id: '5', title: '4号水表无流量信号中断', org: '机修分厂', time: '昨天 17:30', level: 'LOW' },
-  ];
-
   return (
-    <div style={{ padding: '4px' }}>
+    <div style={{ padding: '0 4px', display: 'flex', flexDirection: 'column', gap: '20px' }}>
       {/* 头部筛选区域 */}
       <div
+        className="glass-panel animate-fade-in"
         style={{
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
-          marginBottom: 20,
-          background: '#fff',
           padding: '16px 24px',
-          borderRadius: '8px',
-          boxShadow: '0 1px 2px 0 rgba(0, 0, 0, 0.03)',
+          background: 'rgba(255, 255, 255, 0.8)',
         }}
       >
         <Space size="middle">
-          <DashboardOutlined style={{ fontSize: '20px', color: '#1677ff' }} />
-          <Title level={4} style={{ margin: 0 }}>企业能碳综合监控看板</Title>
+          <div style={{
+            width: 32,
+            height: 32,
+            borderRadius: '8px',
+            background: 'linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(59, 130, 246, 0.1) 100%)',
+            display: 'flex',
+            justifyContent: 'center',
+            alignItems: 'center',
+          }}>
+            <DashboardOutlined style={{ fontSize: '16px', color: '#10B981' }} />
+          </div>
+          <span style={{ fontSize: '18px', fontWeight: 800, color: '#0F172A', fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
+            企业能碳综合监控看板
+          </span>
         </Space>
         <Space size="middle">
           <Select
             value={selectedOrgId}
             onChange={(val) => setSelectedOrgId(val)}
-            style={{ width: 220 }}
+            style={{ width: 200 }}
             placeholder="请选择组织单元"
             options={orgUnits.map((u) => ({ value: u.id, label: u.name }))}
+            dropdownStyle={{ borderRadius: '8px' }}
           />
           <DatePicker
             value={period}
@@ -309,132 +365,180 @@ const Dashboard: React.FC = () => {
       </div>
 
       {/* 核心指标卡行 */}
-      <Row gutter={[16, 16]} style={{ marginBottom: 20 }}>
+      <Row gutter={[16, 16]} className="animate-fade-in-up">
         <Col xs={24} sm={12} md={6}>
-          <Card bordered={false} hoverable style={{ borderRadius: 8 }}>
-            <Spin spinning={isOverviewLoading}>
-              <Statistic
-                title="本月综合能耗"
-                value={overview?.totalTce || 0}
-                precision={2}
-                valueStyle={{ color: '#0F172A', fontWeight: 'bold' }}
-                suffix=" tce"
-              />
-              <div style={{ marginTop: 12, fontSize: 13, color: '#64748B' }}>
-                同比{' '}
-                {overview?.yoyTceChange !== null && overview?.yoyTceChange !== undefined ? (
-                  overview.yoyTceChange >= 0 ? (
-                    <span style={{ color: '#ff4d4f', fontWeight: '600' }}>
-                      <ArrowUpOutlined /> {overview.yoyTceChange.toFixed(1)}%
-                    </span>
-                  ) : (
-                    <span style={{ color: '#52c41a', fontWeight: '600' }}>
-                      <ArrowDownOutlined /> {Math.abs(overview.yoyTceChange).toFixed(1)}%
-                    </span>
-                  )
-                ) : (
-                  '-'
-                )}
-                <span style={{ margin: '0 6px', color: '#E2E8F0' }}>|</span>
-                环比{' '}
-                {overview?.momTceChange !== null && overview?.momTceChange !== undefined ? (
-                  overview.momTceChange >= 0 ? (
-                    <span style={{ color: '#ff4d4f', fontWeight: '600' }}>
-                      <ArrowUpOutlined /> {overview.momTceChange.toFixed(1)}%
-                    </span>
-                  ) : (
-                    <span style={{ color: '#52c41a', fontWeight: '600' }}>
-                      <ArrowDownOutlined /> {Math.abs(overview.momTceChange).toFixed(1)}%
-                    </span>
-                  )
-                ) : (
-                  '-'
-                )}
-              </div>
-            </Spin>
-          </Card>
-        </Col>
-
-        <Col xs={24} sm={12} md={6}>
-          <Card bordered={false} hoverable style={{ borderRadius: 8 }}>
-            <Spin spinning={isOverviewLoading}>
-              <Statistic
-                title="万元产值综合能耗"
-                value={overview?.intensity || 0}
-                precision={4}
-                valueStyle={{ color: '#1677ff', fontWeight: 'bold' }}
-                suffix=" tce/万元"
-              />
-              <div style={{ marginTop: 12, fontSize: 13, color: '#64748B' }}>
-                核算产值：
-                <span style={{ color: '#334155', fontWeight: '600' }}>
-                  {overview?.totalProductionValue ? `${overview.totalProductionValue.toFixed(1)} 万元` : '未录入'}
-                </span>
-              </div>
-            </Spin>
-          </Card>
-        </Col>
-
-        <Col xs={24} sm={12} md={6}>
-          <Card bordered={false} hoverable style={{ borderRadius: 8 }}>
-            <Spin spinning={isOverviewLoading}>
-              <Statistic
-                title="本年累计综合能耗"
-                value={overview?.yearTce || 0}
-                precision={2}
-                valueStyle={{ color: '#475569', fontWeight: 'bold' }}
-                suffix=" tce"
-              />
-              <div style={{ marginTop: 12, fontSize: 13, color: '#64748B' }}>
-                自当前自然年1月起累计能耗消费量
-              </div>
-            </Spin>
-          </Card>
-        </Col>
-
-        <Col xs={24} sm={12} md={6}>
-          <Card bordered={false} hoverable style={{ borderRadius: 8 }}>
-            <Spin spinning={isOverviewLoading}>
-              <Statistic
-                title="数据上报完整率"
-                value={overview?.completeness || 0}
-                precision={1}
-                valueStyle={{ color: '#52c41a', fontWeight: 'bold' }}
-                suffix=" %"
-              />
-              <div style={{ marginTop: 12 }}>
-                <Progress
-                  percent={overview?.completeness || 0}
-                  showInfo={false}
-                  strokeColor="#52c41a"
-                  size="small"
+          <Card
+            bordered={false}
+            hoverable
+            className="glass-card-emerald"
+            onClick={() => navigate('/energy/analysis')}
+          >
+            {isOverviewLoading ? (
+              <EcoSkeleton.Card height={92} />
+            ) : (
+              <>
+                <Statistic
+                  title={<span style={{ color: '#64748B', fontWeight: 500, fontSize: '13px' }}>本月综合能耗</span>}
+                  value={overview?.totalTce || 0}
+                  precision={2}
+                  valueStyle={{ color: '#0F172A', fontSize: '24px' }}
+                  className="number-font"
+                  suffix={<span style={{ fontSize: '13px', fontWeight: 500, color: '#94A3B8', marginLeft: '4px' }}>tce</span>}
                 />
-              </div>
-            </Spin>
+                <div style={{ marginTop: 12, fontSize: 12, color: '#64748B', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                  <span>
+                    同比{' '}
+                    {overview?.yoyTceChange !== null && overview?.yoyTceChange !== undefined ? (
+                      overview.yoyTceChange >= 0 ? (
+                        <span style={{ color: '#EF4444', fontWeight: 600 }}>
+                          <ArrowUpOutlined /> {overview.yoyTceChange.toFixed(1)}%
+                        </span>
+                      ) : (
+                        <span style={{ color: '#10B981', fontWeight: 600 }}>
+                          <ArrowDownOutlined /> {Math.abs(overview.yoyTceChange).toFixed(1)}%
+                        </span>
+                      )
+                    ) : (
+                      '-'
+                    )}
+                  </span>
+                  <span style={{ color: '#E2E8F0' }}>|</span>
+                  <span>
+                    环比{' '}
+                    {overview?.momTceChange !== null && overview?.momTceChange !== undefined ? (
+                      overview.momTceChange >= 0 ? (
+                        <span style={{ color: '#EF4444', fontWeight: 600 }}>
+                          <ArrowUpOutlined /> {overview.momTceChange.toFixed(1)}%
+                        </span>
+                      ) : (
+                        <span style={{ color: '#10B981', fontWeight: 600 }}>
+                          <ArrowDownOutlined /> {Math.abs(overview.momTceChange).toFixed(1)}%
+                        </span>
+                      )
+                    ) : (
+                      '-'
+                    )}
+                  </span>
+                </div>
+              </>
+            )}
+          </Card>
+        </Col>
+
+        <Col xs={24} sm={12} md={6}>
+          <Card
+            bordered={false}
+            hoverable
+            className="glass-card-blue"
+            onClick={() => navigate('/energy/analysis')}
+          >
+            {isOverviewLoading ? (
+              <EcoSkeleton.Card height={92} />
+            ) : (
+              <>
+                <Statistic
+                  title={<span style={{ color: '#64748B', fontWeight: 500, fontSize: '13px' }}>万元产值综合能耗</span>}
+                  value={overview?.intensity || 0}
+                  precision={4}
+                  valueStyle={{ color: '#3B82F6', fontSize: '24px' }}
+                  className="number-font"
+                  suffix={<span style={{ fontSize: '12px', fontWeight: 500, color: '#94A3B8', marginLeft: '4px' }}>tce/万元</span>}
+                />
+                <div style={{ marginTop: 12, fontSize: 12, color: '#64748B' }}>
+                  核算产值:{' '}
+                  <span style={{ color: '#334155', fontWeight: 600 }}>
+                    {overview?.totalProductionValue ? `${overview.totalProductionValue.toFixed(1)} 万元` : '未录入'}
+                  </span>
+                </div>
+              </>
+            )}
+          </Card>
+        </Col>
+
+        <Col xs={24} sm={12} md={6}>
+          <Card
+            bordered={false}
+            hoverable
+            className="glass-card-blue"
+            onClick={() => navigate('/energy/analysis')}
+          >
+            {isOverviewLoading ? (
+              <EcoSkeleton.Card height={92} />
+            ) : (
+              <>
+                <Statistic
+                  title={<span style={{ color: '#64748B', fontWeight: 500, fontSize: '13px' }}>本年累计综合能耗</span>}
+                  value={overview?.yearTce || 0}
+                  precision={2}
+                  valueStyle={{ color: '#334155', fontSize: '24px' }}
+                  className="number-font"
+                  suffix={<span style={{ fontSize: '13px', fontWeight: 500, color: '#94A3B8', marginLeft: '4px' }}>tce</span>}
+                />
+                <div style={{ marginTop: 12, fontSize: 12, color: '#94A3B8' }}>
+                  当前自然年1月起累计能耗总量
+                </div>
+              </>
+            )}
+          </Card>
+        </Col>
+
+        <Col xs={24} sm={12} md={6}>
+          <Card
+            bordered={false}
+            hoverable
+            className="glass-card-emerald"
+            onClick={() => navigate('/energy/analysis')}
+          >
+            {isOverviewLoading ? (
+              <EcoSkeleton.Card height={92} />
+            ) : (
+              <>
+                <Statistic
+                  title={<span style={{ color: '#64748B', fontWeight: 500, fontSize: '13px' }}>数据上报完整率</span>}
+                  value={overview?.completeness || 0}
+                  precision={1}
+                  valueStyle={{ color: '#10B981', fontSize: '24px' }}
+                  className="number-font"
+                  suffix={<span style={{ fontSize: '13px', fontWeight: 500, color: '#94A3B8', marginLeft: '4px' }}>%</span>}
+                />
+                <div style={{ marginTop: 16 }}>
+                  <Progress
+                    percent={overview?.completeness || 0}
+                    showInfo={false}
+                    strokeColor={{
+                      '0%': '#10B981',
+                      '100%': '#3B82F6',
+                    }}
+                    size="small"
+                    style={{ margin: 0 }}
+                  />
+                </div>
+              </>
+            )}
           </Card>
         </Col>
       </Row>
 
       {/* 图表行 */}
-      <Row gutter={[16, 16]} style={{ marginBottom: 20 }}>
+      <Row gutter={[16, 16]}>
         <Col xs={24} lg={16}>
           <Card
             title={
               <Space>
-                <BarChartOutlined style={{ color: '#1677ff' }} />
-                <span>综合能耗消费量分组趋势 (过去12个月)</span>
+                <BarChartOutlined style={{ color: '#10B981' }} />
+                <span style={{ fontSize: '14px', fontWeight: 600 }}>综合能耗消费量分组趋势 (过去12个月)</span>
               </Space>
             }
             bordered={false}
-            style={{ borderRadius: 8 }}
+            className="glass-panel"
           >
-            <Spin spinning={isTrendLoading}>
-              {trendData.length > 0 ? (
-                <ReactECharts option={getTrendChartOption()} style={{ height: 350 }} />
-              ) : (
-                <Empty description="暂无历史趋势数据" style={{ height: 350, display: 'flex', flexDirection: 'column', justifyContent: 'center' }} />
-              )}
-            </Spin>
+            {isTrendLoading ? (
+              <EcoSkeleton.Chart height={320} />
+            ) : trendData.length > 0 ? (
+              <ReactECharts option={getTrendChartOption()} style={{ height: 320 }} />
+            ) : (
+              <Empty description="暂无历史趋势数据" style={{ height: 320, display: 'flex', flexDirection: 'column', justifyContent: 'center' }} />
+            )}
           </Card>
         </Col>
 
@@ -442,20 +546,20 @@ const Dashboard: React.FC = () => {
           <Card
             title={
               <Space>
-                <ThunderboltOutlined style={{ color: '#52c41a' }} />
-                <span>本月消费能源品类结构</span>
+                <ThunderboltOutlined style={{ color: '#10B981' }} />
+                <span style={{ fontSize: '14px', fontWeight: 600 }}>本月消费能源品类结构</span>
               </Space>
             }
             bordered={false}
-            style={{ borderRadius: 8 }}
+            className="glass-panel"
           >
-            <Spin spinning={isStructureLoading}>
-              {structureData.some((d) => d.currentTce > 0) ? (
-                <ReactECharts option={getStructureChartOption()} style={{ height: 350 }} />
-              ) : (
-                <Empty description="暂无当前期间结构占比" style={{ height: 350, display: 'flex', flexDirection: 'column', justifyContent: 'center' }} />
-              )}
-            </Spin>
+            {isStructureLoading ? (
+              <EcoSkeleton.Chart height={320} />
+            ) : structureData.some((d) => d.currentTce > 0) ? (
+              <ReactECharts option={getStructureChartOption()} style={{ height: 320 }} />
+            ) : (
+              <Empty description="暂无当前期间结构占比" style={{ height: 320, display: 'flex', flexDirection: 'column', justifyContent: 'center' }} />
+            )}
           </Card>
         </Col>
       </Row>
@@ -464,44 +568,66 @@ const Dashboard: React.FC = () => {
       <Row gutter={[16, 16]}>
         <Col xs={24} lg={12}>
           <Card
-            title="下属子公司/厂级能耗排行"
+            title={
+              <span style={{ fontSize: '14px', fontWeight: 600 }}>下属子公司/厂级能耗排行</span>
+            }
             bordered={false}
-            style={{ borderRadius: 8, height: '100%' }}
+            className="glass-panel"
+            style={{ height: '100%' }}
           >
-            <Spin spinning={isRankingLoading}>
-              {rankingData.length > 0 ? (
-                <List
-                  dataSource={rankingData}
-                  renderItem={(item, index) => {
-                    const maxTce = rankingData[0]?.totalTce || 1;
-                    const percent = Math.min(100, Math.round((item.totalTce / maxTce) * 100));
-                    return (
-                      <List.Item style={{ borderBottom: '1px solid #f8fafc', padding: '12px 0' }}>
-                        <div style={{ width: '100%' }}>
-                          <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 4 }}>
-                            <span>
-                              <Text strong style={{ marginRight: 8, color: index < 3 ? '#1677ff' : '#94a3b8' }}>
-                                #{index + 1}
-                              </Text>
-                              {item.orgUnitName}
+            {isRankingLoading ? (
+              <EcoSkeleton.Table rows={5} />
+            ) : rankingData.length > 0 ? (
+              <List
+                dataSource={rankingData}
+                renderItem={(item, index) => {
+                  const maxTce = rankingData[0]?.totalTce || 1;
+                  const percent = Math.min(100, Math.round((item.totalTce / maxTce) * 100));
+                  const isTopThree = index < 3;
+                  return (
+                    <List.Item
+                      style={{ borderBottom: '1px solid var(--border-color)', padding: '12px 0', cursor: 'pointer' }}
+                      onClick={() => navigate(`/energy/analysis?orgUnitId=${item.orgUnitId}`)}
+                    >
+                      <div style={{ width: '100%' }}>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 6, alignItems: 'center' }}>
+                          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                            <span style={{
+                              width: '20px',
+                              height: '20px',
+                              borderRadius: '50%',
+                              display: 'flex',
+                              justifyContent: 'center',
+                              alignItems: 'center',
+                              fontSize: '11px',
+                              fontWeight: 800,
+                              background: isTopThree ? 'linear-gradient(135deg, #10B981 0%, #059669 100%)' : '#E2E8F0',
+                              color: isTopThree ? '#fff' : '#64748B',
+                              boxShadow: isTopThree ? '0 2px 8px rgba(16, 185, 129, 0.2)' : 'none',
+                            }} className="number-font">
+                              {index + 1}
                             </span>
-                            <Text strong style={{ color: '#0f172a' }}>{item.totalTce.toFixed(2)} tce</Text>
+                            <span style={{ fontWeight: 500, color: '#334155', fontSize: '13px' }}>{item.orgUnitName}</span>
                           </div>
-                          <Progress
-                            percent={percent}
-                            showInfo={false}
-                            strokeColor={index === 0 ? '#1677ff' : index === 1 ? '#52c41a' : '#94a3b8'}
-                            size="small"
-                          />
+                          <span className="number-font" style={{ color: '#0F172A', fontSize: '13px' }}>
+                            {item.totalTce.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} tce
+                          </span>
                         </div>
-                      </List.Item>
-                    );
-                  }}
-                />
-              ) : (
-                <Empty description="无子级用能数据对比" style={{ margin: '40px 0' }} />
-              )}
-            </Spin>
+                        <Progress
+                          percent={percent}
+                          showInfo={false}
+                          strokeColor={isTopThree ? { '0%': '#10B981', '100%': '#3B82F6' } : '#CBD5E1'}
+                          size="small"
+                          style={{ margin: 0 }}
+                        />
+                      </div>
+                    </List.Item>
+                  );
+                }}
+              />
+            ) : (
+              <Empty description="无子级用能数据对比" style={{ margin: '40px 0' }} />
+            )}
           </Card>
         </Col>
 
@@ -509,29 +635,39 @@ const Dashboard: React.FC = () => {
           <Card
             title={
               <Space>
-                <AlertOutlined style={{ color: '#ff4d4f' }} />
-                <span>实时能源消耗异常预警</span>
+                <AlertOutlined style={{ color: '#EF4444' }} />
+                <span style={{ fontSize: '14px', fontWeight: 600 }}>实时能源消耗异常预警</span>
+                <span className="state-dot-active" style={{ marginLeft: 4 }} />
               </Space>
             }
             bordered={false}
-            style={{ borderRadius: 8, height: '100%' }}
+            className="glass-panel"
+            style={{ height: '100%' }}
           >
             <List
-              dataSource={mockAlerts}
+              dataSource={alertRecords}
+              locale={{ emptyText: '暂无实时告警记录' }}
               renderItem={(item) => (
-                <List.Item style={{ borderBottom: '1px solid #f8fafc', padding: '12px 0' }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', width: '100%', alignItems: 'center' }}>
-                    <Space direction="vertical" size={2}>
-                      <Text strong style={{ fontSize: 14 }}>{item.title}</Text>
-                      <Space>
-                        <Tag color="blue">{item.org}</Tag>
-                        <Text type="secondary" style={{ fontSize: 12 }}>{item.time}</Text>
+                <List.Item
+                  style={{ borderBottom: '1px solid var(--border-color)', padding: '14px 0', cursor: 'pointer' }}
+                  onClick={() => navigate('/alert/list')}
+                >
+                  <div style={{ display: 'flex', justifyContent: 'space-between', width: '100%', alignItems: 'flex-start' }}>
+                    <Space direction="vertical" size={4}>
+                      <span style={{ fontSize: '13px', fontWeight: 600, color: '#334155', lineHeight: 1.4 }}>
+                        {item.description.length > 50 ? item.description.slice(0, 50) + '...' : item.description}
+                      </span>
+                      <Space size="middle">
+                        <Tag color="cyan" style={{ borderRadius: '4px', border: 'none', background: 'rgba(6, 182, 212, 0.08)', color: '#0891B2', fontSize: '11px', fontWeight: 500 }}>
+                          {item.orgUnit?.name || '-'}
+                        </Tag>
+                        <span style={{ fontSize: '11px', color: '#94A3B8' }}>{dayjs(item.triggeredAt).fromNow()}</span>
                       </Space>
                     </Space>
                     <div>
-                      {item.level === 'HIGH' && <Tag color="error">高危</Tag>}
-                      {item.level === 'MEDIUM' && <Tag color="warning">中危</Tag>}
-                      {item.level === 'LOW' && <Tag color="default">低危</Tag>}
+                      {item.level === 'CRITICAL' && <Tag color="error" style={{ borderRadius: '12px', border: 'none', padding: '1px 8px' }}>严重</Tag>}
+                      {item.level === 'WARNING' && <Tag color="warning" style={{ borderRadius: '12px', border: 'none', padding: '1px 8px' }}>警告</Tag>}
+                      {item.level === 'INFO' && <Tag color="default" style={{ borderRadius: '12px', border: 'none', padding: '1px 8px' }}>提示</Tag>}
                     </div>
                   </div>
                 </List.Item>

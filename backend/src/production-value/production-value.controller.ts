@@ -25,6 +25,7 @@ export class ProductionValueController {
     @Query('period') period?: string,
     @Query('status') status?: RecordStatus,
     @Query('includeChildren') includeChildren?: string,
+    @CurrentUser() user?: AuthUser,
   ) {
     return this.productionValueService.findAll({
       orgUnitId,
@@ -32,6 +33,7 @@ export class ProductionValueController {
       period,
       status,
       includeChildren,
+      orgScopeIds: user?.orgScopeIds,
     });
   }
 
@@ -45,27 +47,35 @@ export class ProductionValueController {
   @Roles(RoleCode.ADMIN, RoleCode.ENERGY_OFFICER, RoleCode.ORG_MANAGER)
   @ApiOperation({ summary: 'Create a production value record (ADMIN/ORG_MANAGER/ENERGY_OFFICER only)' })
   async create(@Body() dto: CreateProductionValueDto, @CurrentUser() user: AuthUser) {
-    return this.productionValueService.create(dto, user.id);
+    return this.productionValueService.create(dto, user.id, user.orgScopeIds);
   }
 
   @Put(':id')
   @Roles(RoleCode.ADMIN, RoleCode.ENERGY_OFFICER, RoleCode.ORG_MANAGER)
   @ApiOperation({ summary: 'Update a production value record (ADMIN/ORG_MANAGER/ENERGY_OFFICER only)' })
-  async update(@Param('id') id: string, @Body() dto: UpdateProductionValueDto) {
-    return this.productionValueService.update(id, dto);
+  async update(
+    @Param('id') id: string,
+    @Body() dto: UpdateProductionValueDto,
+    @CurrentUser() user: AuthUser,
+  ) {
+    return this.productionValueService.update(id, dto, user.orgScopeIds);
   }
 
   @Post(':id/audit')
   @Roles(RoleCode.ADMIN, RoleCode.ORG_MANAGER)
   @ApiOperation({ summary: 'Audit a production value record (ADMIN/ORG_MANAGER only)' })
-  async audit(@Param('id') id: string, @Body() dto: AuditProductionValueDto) {
-    return this.productionValueService.audit(id, dto);
+  async audit(
+    @Param('id') id: string,
+    @Body() dto: AuditProductionValueDto,
+    @CurrentUser() user: AuthUser,
+  ) {
+    return this.productionValueService.audit(id, dto, user.orgScopeIds);
   }
 
   @Delete(':id')
   @Roles(RoleCode.ADMIN, RoleCode.ENERGY_OFFICER, RoleCode.ORG_MANAGER)
   @ApiOperation({ summary: 'Delete a production value record (ADMIN/ORG_MANAGER/ENERGY_OFFICER only)' })
-  async remove(@Param('id') id: string) {
-    return this.productionValueService.remove(id);
+  async remove(@Param('id') id: string, @CurrentUser() user: AuthUser) {
+    return this.productionValueService.remove(id, user.orgScopeIds);
   }
 }

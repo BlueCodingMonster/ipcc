@@ -219,11 +219,11 @@ const OrgManager: React.FC = () => {
   }
 
   return (
-    <div style={{ padding: '24px', background: '#F8FAFC', minHeight: '100%' }}>
+    <div style={{ minHeight: '100%', background: 'transparent' }} className="animate-fade-in">
       {/* 头部标题 */}
       <div style={{ marginBottom: '24px' }}>
-        <Title level={3} style={{ margin: 0, fontWeight: 700, color: '#0F172A' }}>组织架构管理</Title>
-        <Paragraph type="secondary" style={{ margin: '4px 0 0 0' }}>管理集团内部的所有法人公司、生产厂区、车间与重点用能设备节点。</Paragraph>
+        <h2 style={{ margin: 0, fontWeight: 800, color: 'var(--text-title)', fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: '22px' }}>组织架构管理</h2>
+        <Text type="secondary" style={{ marginTop: 4, display: 'inline-block', fontSize: 13 }}>管理集团内部的所有法人公司、生产厂区、车间与重点用能设备节点。</Text>
       </div>
 
       <Row gutter={24}>
@@ -234,24 +234,25 @@ const OrgManager: React.FC = () => {
             title={
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <Space>
-                  <span style={{ color: '#0F6FDE' }}><ClusterOutlined /></span>
+                  <span style={{ color: 'var(--primary-color)' }}><ClusterOutlined /></span>
                   <span style={{ fontWeight: 600 }}>组织关系树</span>
                 </Space>
                 <Button
                   type="text"
                   icon={<PlusOutlined />}
                   onClick={handleAddRoot}
-                  style={{ color: '#0F6FDE', padding: 0 }}
+                  style={{ color: 'var(--primary-color)', padding: 0 }}
                 >
                   顶级组织
                 </Button>
               </div>
             }
-            style={{ borderRadius: '12px', height: 'calc(100vh - 220px)', overflowY: 'auto', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.05)' }}
+            className="glass-panel"
+            style={{ height: 'calc(100vh - 220px)', overflowY: 'auto' }}
           >
             {treeData.length === 0 ? (
               <Empty description="暂无组织架构数据" style={{ marginTop: '32px' }}>
-                <Button type="primary" onClick={handleAddRoot} style={{ background: '#0F6FDE' }}>初始化根节点</Button>
+                <Button type="primary" onClick={handleAddRoot}>初始化根节点</Button>
               </Empty>
             ) : (
               <Tree
@@ -272,13 +273,12 @@ const OrgManager: React.FC = () => {
           {(!selectedNode && isEditMode) ? (
             <Card
               bordered={false}
+              className="glass-panel"
               style={{
-                borderRadius: '12px',
                 height: 'calc(100vh - 220px)',
                 display: 'flex',
                 justifyContent: 'center',
                 alignItems: 'center',
-                boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.05)'
               }}
             >
               <Empty
@@ -291,18 +291,19 @@ const OrgManager: React.FC = () => {
               bordered={false}
               title={
                 <Space>
-                  <span style={{ color: '#0F6FDE' }}><ClusterOutlined /></span>
+                  <span style={{ color: 'var(--primary-color)' }}><ClusterOutlined /></span>
                   <span style={{ fontWeight: 600 }}>
                     {isEditMode ? `编辑组织节点: ${selectedNode?.name}` : `在 [${selectedNode?.name || '根目录'}] 下新增子节点`}
                   </span>
                 </Space>
               }
-              style={{ borderRadius: '12px', minHeight: 'calc(100vh - 220px)', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.05)' }}
+              className="glass-panel"
+              style={{ minHeight: 'calc(100vh - 220px)' }}
             >
               {isEditMode && selectedNode && (
                 <div style={{ marginBottom: '24px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                   <Space>
-                    <Button type="primary" icon={<PlusOutlined />} onClick={handleAddChild} style={{ background: '#0F6FDE' }}>
+                    <Button type="primary" icon={<PlusOutlined />} onClick={handleAddChild}>
                       新增子组织
                     </Button>
                     <Popconfirm
@@ -318,8 +319,8 @@ const OrgManager: React.FC = () => {
                       </Button>
                     </Popconfirm>
                   </Space>
-                  <Text type="secondary">
-                    节点ID: <code style={{ background: '#F1F5F9', padding: '2px 6px', borderRadius: '4px' }}>{selectedNode.id}</code>
+                  <Text type="secondary" style={{ fontSize: 13 }}>
+                    节点ID: <code style={{ background: 'rgba(0,0,0,0.04)', padding: '2px 6px', borderRadius: '4px' }}>{selectedNode.id}</code>
                   </Text>
                 </div>
               )}
@@ -328,7 +329,7 @@ const OrgManager: React.FC = () => {
                 form={form}
                 layout="vertical"
                 onFinish={onFinish}
-                requiredMark="optional"
+                requiredMark={false}
                 size="large"
               >
                 <Row gutter={16}>
@@ -402,7 +403,7 @@ const OrgManager: React.FC = () => {
                       htmlType="submit"
                       icon={<SaveOutlined />}
                       loading={createMutation.isPending || updateMutation.isPending}
-                      style={{ background: '#0F6FDE', borderRadius: '6px', height: '40px', padding: '0 24px' }}
+                      style={{ borderRadius: '6px', height: '40px', padding: '0 24px' }}
                     >
                       {isEditMode ? '保存修改' : '确认创建'}
                     </Button>
@@ -415,12 +416,12 @@ const OrgManager: React.FC = () => {
                 </Form.Item>
               </Form>
 
-              <div style={{ marginTop: '32px', padding: '16px', background: '#F0F9FF', borderRadius: '8px', border: '1px solid #BAE6FD' }}>
+              <div style={{ marginTop: '32px', padding: '16px', background: 'var(--secondary-glow)', borderRadius: '8px', border: '1px solid rgba(59, 130, 246, 0.2)' }}>
                 <Space align="start">
-                  <InfoCircleOutlined style={{ color: '#0284C7', marginTop: '3px' }} />
+                  <InfoCircleOutlined style={{ color: 'var(--secondary-color)', marginTop: '3px' }} />
                   <div>
-                    <Text strong style={{ color: '#0369A1' }}>组织架构关系能碳核算边界联动规则：</Text>
-                    <Paragraph style={{ margin: '4px 0 0 0', color: '#0E7490', fontSize: '13px', lineHeight: 1.6 }}>
+                    <Text strong style={{ color: 'var(--text-title)' }}>组织架构关系能碳核算边界联动规则：</Text>
+                    <Paragraph style={{ margin: '4px 0 0 0', color: 'var(--text-body)', fontSize: '13px', lineHeight: 1.6 }}>
                       1. <strong>集团级 (GROUP)</strong> 可以包含多个 <strong>分子公司 (COMPANY)</strong> 或 <strong>工厂 (FACTORY)</strong>。
                       <br />
                       2. <strong>车间级 (WORKSHOP)</strong> 下可划分挂载重点计量点及 <strong>用能设备 (EQUIPMENT)</strong>。

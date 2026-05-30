@@ -28,9 +28,12 @@ import {
   SearchOutlined,
   ExclamationCircleOutlined,
   AuditOutlined,
+  MenuFoldOutlined,
+  MenuUnfoldOutlined,
 } from '@ant-design/icons';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import request from '../../../utils/request';
+import { hasRole } from '../../../utils/permission';
 import dayjs from 'dayjs';
 
 const { Content, Sider } = Layout;
@@ -79,9 +82,7 @@ const AlertList: React.FC = () => {
   const queryClient = useQueryClient();
 
   // 当前登录用户权限判断
-  const userStr = localStorage.getItem('user');
-  const currentUser = userStr ? JSON.parse(userStr) : null;
-  const canHandle = currentUser?.roles?.some((r: string) => r === 'ADMIN' || r === 'ENERGY_OFFICER' || r === 'ORG_MANAGER');
+  const canHandle = hasRole('ADMIN', 'ENERGY_OFFICER', 'ORG_MANAGER');
 
   // 页面过滤状态
   const [selectedOrgId, setSelectedOrgId] = useState<string | null>(null);
@@ -89,6 +90,7 @@ const AlertList: React.FC = () => {
   const [filterStatus, setFilterStatus] = useState<string>('ALL');
   const [filterLevel, setFilterLevel] = useState<string>('ALL');
   const [includeChildren, setIncludeChildren] = useState<boolean>(true);
+  const [siderBroken, setSiderBroken] = useState(false);
 
   // 处理抽屉状态
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
@@ -367,7 +369,7 @@ const AlertList: React.FC = () => {
               type="text"
               icon={<AuditOutlined />}
               onClick={() => openHandleDrawer(record)}
-              style={{ color: record.status === 'CLOSED' ? '#94a3b8' : '#0f6fde', padding: 0 }}
+              style={{ color: record.status === 'CLOSED' ? '#94a3b8' : 'var(--primary-color)', padding: 0 }}
             >
               {record.status === 'CLOSED' ? '查看' : '处理'}
             </Button>
@@ -380,21 +382,25 @@ const AlertList: React.FC = () => {
   ];
 
   return (
-    <Layout style={{ minHeight: 'calc(100vh - 64px)', background: '#f8fafc' }}>
+    <Layout style={{ minHeight: '100%', background: 'transparent' }}>
       <Sider
         width={280}
         theme="light"
+        breakpoint="lg"
+        collapsedWidth={0}
+        trigger={null}
+        onBreakpoint={(broken) => setSiderBroken(broken)}
+        className="glass-panel"
         style={{
-          background: '#f8fafc',
-          borderRight: '1px solid #e2e8f0',
           padding: '24px 16px',
           overflowY: 'auto',
+          marginRight: '20px',
         }}
       >
-        <div style={{ marginBottom: 16 }}>
-          <Text style={{ fontSize: 13, fontWeight: 600, color: '#475569', letterSpacing: 0.5 }}>
+        <div style={{ paddingBottom: '16px', borderBottom: '1px solid var(--border-color)', marginBottom: '16px' }}>
+          <span style={{ fontSize: 14, fontWeight: 700, color: 'var(--text-title)', fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
             组织架构筛选
-          </Text>
+          </span>
         </div>
         {orgUnits.length > 0 ? (
           <Tree
@@ -409,66 +415,67 @@ const AlertList: React.FC = () => {
         )}
       </Sider>
 
-      <Content style={{ padding: '30px 40px', overflowY: 'auto' }}>
-        <div style={{ marginBottom: 24 }}>
-          <Title level={4} style={{ margin: 0, color: '#0f172a', fontWeight: 700 }}>
+      <Content style={{ background: 'transparent', overflowY: 'auto' }}>
+        <div style={{ marginBottom: 24 }} className="animate-fade-in">
+          <h2 style={{ margin: 0, fontWeight: 800, color: 'var(--text-title)', fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: '22px' }}>
+            {siderBroken && (<span onClick={() => setSiderBroken(false)} style={{ cursor: 'pointer', fontSize: 18, marginRight: 8 }}><MenuUnfoldOutlined /></span>)}
             预警消息列表 — {selectedOrgName || '未选择组织'}
-          </Title>
-          <Text type="secondary" style={{ fontSize: 13 }}>
+          </h2>
+          <Text type="secondary" style={{ fontSize: 13, marginTop: 4, display: 'inline-block' }}>
             系统根据预警规则自动计算出的能耗突增/突降列表，支持手工排查、写入排查记录并归档关闭。
           </Text>
         </div>
 
         {/* 顶部统计卡片 */}
-        <Row gutter={16} style={{ marginBottom: 24 }}>
+        <Row gutter={16} style={{ marginBottom: 24 }} className="animate-fade-in-up">
           <Col span={6}>
-            <Card bordered={false} style={{ borderRadius: 12, boxShadow: '0 4px 12px rgba(0,0,0,0.02)', borderLeft: '4px solid #ef4444' }}>
+            <Card bordered={false} className="glass-card-emerald">
               <Statistic
-                title={<span style={{ color: '#64748b', fontWeight: 500 }}>未处理预警</span>}
+                title={<span style={{ color: 'var(--text-muted)', fontSize: 13, fontWeight: 500 }}>未处理预警</span>}
                 value={openCount}
-                valueStyle={{ color: '#ef4444', fontWeight: 700 }}
-                prefix={<ExclamationCircleOutlined />}
+                valueStyle={{ color: '#EF4444', fontWeight: 800, fontFamily: "'Plus Jakarta Sans', sans-serif" }}
+                prefix={<ExclamationCircleOutlined style={{ marginRight: 6 }} />}
               />
             </Card>
           </Col>
           <Col span={6}>
-            <Card bordered={false} style={{ borderRadius: 12, boxShadow: '0 4px 12px rgba(0,0,0,0.02)', borderLeft: '4px solid #f59e0b' }}>
+            <Card bordered={false} className="glass-card-blue">
               <Statistic
-                title={<span style={{ color: '#64748b', fontWeight: 500 }}>处理中预警</span>}
+                title={<span style={{ color: 'var(--text-muted)', fontSize: 13, fontWeight: 500 }}>处理中预警</span>}
                 value={handlingCount}
-                valueStyle={{ color: '#f59e0b', fontWeight: 700 }}
-                prefix={<ClockCircleOutlined />}
+                valueStyle={{ color: '#F59E0B', fontWeight: 800, fontFamily: "'Plus Jakarta Sans', sans-serif" }}
+                prefix={<ClockCircleOutlined style={{ marginRight: 6 }} />}
               />
             </Card>
           </Col>
           <Col span={6}>
-            <Card bordered={false} style={{ borderRadius: 12, boxShadow: '0 4px 12px rgba(0,0,0,0.02)', borderLeft: '4px solid #3b82f6' }}>
+            <Card bordered={false} className="glass-card-blue">
               <Statistic
-                title={<span style={{ color: '#64748b', fontWeight: 500 }}>今日新增告警</span>}
+                title={<span style={{ color: 'var(--text-muted)', fontSize: 13, fontWeight: 500 }}>今日新增告警</span>}
                 value={todayCount}
-                valueStyle={{ color: '#3b82f6', fontWeight: 700 }}
-                prefix={<BellOutlined />}
+                valueStyle={{ color: '#3B82F6', fontWeight: 800, fontFamily: "'Plus Jakarta Sans', sans-serif" }}
+                prefix={<BellOutlined style={{ marginRight: 6 }} />}
               />
             </Card>
           </Col>
           <Col span={6}>
-            <Card bordered={false} style={{ borderRadius: 12, boxShadow: '0 4px 12px rgba(0,0,0,0.02)', borderLeft: '4px solid #10b981' }}>
+            <Card bordered={false} className="glass-card-emerald">
               <Statistic
-                title={<span style={{ color: '#64748b', fontWeight: 500 }}>本月累计告警</span>}
+                title={<span style={{ color: 'var(--text-muted)', fontSize: 13, fontWeight: 500 }}>本月累计告警</span>}
                 value={monthCount}
-                valueStyle={{ color: '#10b981', fontWeight: 700 }}
-                prefix={<CheckCircleOutlined />}
+                valueStyle={{ color: 'var(--primary-color)', fontWeight: 800, fontFamily: "'Plus Jakarta Sans', sans-serif" }}
+                prefix={<CheckCircleOutlined style={{ marginRight: 6 }} />}
               />
             </Card>
           </Col>
         </Row>
 
         {/* 筛选过滤工具栏 */}
-        <Card bordered={false} style={{ borderRadius: 12, marginBottom: 20, boxShadow: '0 4px 12px rgba(0,0,0,0.02)' }} bodyStyle={{ padding: '16px 24px' }}>
+        <Card bordered={false} className="glass-panel animate-fade-in" bodyStyle={{ padding: '16px 24px' }} style={{ marginBottom: 20 }}>
           <Space size="large" wrap>
             <Space>
               <span style={{ fontSize: 13, fontWeight: 500, color: '#475569' }}>状态:</span>
-              <Select value={filterStatus} onChange={setFilterStatus} style={{ width: 130, borderRadius: 6 }}>
+              <Select value={filterStatus} onChange={setFilterStatus} style={{ width: 130 }}>
                 <Select.Option value="ALL">全部状态</Select.Option>
                 <Select.Option value="OPEN">未处理</Select.Option>
                 <Select.Option value="HANDLING">处理中</Select.Option>
@@ -477,7 +484,7 @@ const AlertList: React.FC = () => {
             </Space>
             <Space>
               <span style={{ fontSize: 13, fontWeight: 500, color: '#475569' }}>级别:</span>
-              <Select value={filterLevel} onChange={setFilterLevel} style={{ width: 130, borderRadius: 6 }}>
+              <Select value={filterLevel} onChange={setFilterLevel} style={{ width: 130 }}>
                 <Select.Option value="ALL">全部级别</Select.Option>
                 <Select.Option value="CRITICAL">严重突增</Select.Option>
                 <Select.Option value="WARNING">警告突降</Select.Option>
@@ -490,7 +497,7 @@ const AlertList: React.FC = () => {
         </Card>
 
         {/* 告警列表表格 */}
-        <Card bordered={false} style={{ borderRadius: 12, boxShadow: '0 4px 20px rgba(0,0,0,0.03)' }}>
+        <Card bordered={false} className="glass-panel animate-fade-in-up">
           <Table
             dataSource={records}
             columns={columns}
@@ -506,7 +513,7 @@ const AlertList: React.FC = () => {
         <Drawer
           title={
             <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-              <AuditOutlined style={{ color: '#0F6FDE', fontSize: 18 }} />
+              <AuditOutlined style={{ color: 'var(--primary-color)', fontSize: 18 }} />
               <span style={{ fontWeight: 700, color: '#0f172a' }}>预警协调处置</span>
             </div>
           }
@@ -590,7 +597,7 @@ const AlertList: React.FC = () => {
                       style={{
                         height: 40,
                         borderRadius: 6,
-                        background: '#0F6FDE',
+                        background: 'var(--primary-color)',
                         border: 'none',
                         boxShadow: '0 4px 12px rgba(15, 111, 222, 0.15)',
                       }}

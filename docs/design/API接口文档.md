@@ -1,6 +1,6 @@
 # API 接口文档
 
-> 文档版本：v0.3 | 最后更新：2026-05-29 | 基于后端实现代码自动提取
+> 文档版本：v0.4 | 最后更新：2026-05-30 | 基于后端实现代码自动提取
 
 ## 1. 说明
 
@@ -232,6 +232,7 @@
 | POST | `/api/instrument/reading`  | 提交仪表读数（自动生成能耗记录）           | ADMIN, ENERGY_OFFICER | Body: `SubmitReadingDto` { meterId, rawValue, timestamp, remarks? }      |
 | GET  | `/api/instrument/status`   | 获取仪表采集状态（在线状态、最后读数时间） | 已登录                | Query: `orgUnitId?`                                                      |
 | GET  | `/api/instrument/readings` | 查询仪表采集历史记录                       | 已登录                | Query: `meterId?`, `measurePointId?`, `startDate?`, `endDate?`, `limit?` |
+| GET  | `/api/instrument/logs`     | 【新增】查询采集接收排错时序日志           | ADMIN                 | Query: `meterId?`, `status?`, `page?`, `limit?`                          |
 
 ---
 
@@ -329,6 +330,7 @@ DELETE /api/equipment/:id       → 删除设备
 POST   /api/instrument/reading  → 仪表读数
 GET    /api/instrument/status   → 采集状态
 GET    /api/instrument/readings → 采集历史
+GET    /api/instrument/logs     → 采集接收排错日志
 GET    /api/audit-logs          → 审计日志
 GET    /api/audit-logs/actions  → 操作类型
 GET    /api/audit-logs/resources → 资源类型
@@ -343,3 +345,4 @@ GET    /api/audit-logs/resources → 资源类型
 | v0.1 | 2026-05-26 | 初稿：覆盖全部 16 模块、63 端点                                                           | —                                                       |
 | v0.2 | 2026-05-29 | 【新增】补充全局写操作审计约定，更新 Audit 操作类型枚举，明确登录与仪表采集接口的审计边界 | NestJS 全局 AuditInterceptor 实现完成，需同步接口文档   |
 | v0.3 | 2026-05-29 | 【新增】补充能源品类 DTO 字段长度校验说明                                                 | 修复能源品类创建接口因超长字段落到数据库返回 500 的问题 |
+| v0.4 | 2026-05-30 | 【新增】增加 GET /api/instrument/logs 查询采集日志端点                                    | 为前端提供调试排除错误和数据分析支持                    |

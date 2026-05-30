@@ -7,11 +7,22 @@ import { UpdateMeasurePointDto } from './dto/update-measure-point.dto';
 export class MeasurePointService {
   constructor(private readonly prisma: PrismaService) {}
 
-  async findAll(query: { orgUnitId?: string; energyTypeId?: string; isActive?: string }) {
+  async findAll(query: { orgUnitId?: string; energyTypeId?: string; isActive?: string; orgScopeIds?: string[] }) {
     const where: any = {};
-    if (query.orgUnitId) {
+
+    if (query.orgScopeIds && query.orgScopeIds.length > 0) {
+      if (query.orgUnitId) {
+        if (!query.orgScopeIds.includes(query.orgUnitId)) {
+          return [];
+        }
+        where.orgUnitId = query.orgUnitId;
+      } else {
+        where.orgUnitId = { in: query.orgScopeIds };
+      }
+    } else if (query.orgUnitId) {
       where.orgUnitId = query.orgUnitId;
     }
+
     if (query.energyTypeId) {
       where.energyTypeId = query.energyTypeId;
     }
@@ -63,7 +74,7 @@ export class MeasurePointService {
     });
 
     if (!measurePoint) {
-      throw new NotFoundException(`MeasurePoint with ID ${id} not found`);
+      throw new NotFoundException(`未找到ID为 ${id} 的计量点`);
     }
 
     return measurePoint;
@@ -73,22 +84,22 @@ export class MeasurePointService {
     // 1. 验证组织机构是否存在
     const orgUnit = await this.prisma.orgUnit.findUnique({ where: { id: dto.orgUnitId } });
     if (!orgUnit) {
-      throw new BadRequestException(`OrgUnit with ID ${dto.orgUnitId} does not exist`);
+      throw new BadRequestException(`ID为 ${dto.orgUnitId} 的组织单元不存在`);
     }
 
     // 2. 验证能源介质类型是否存在
     const energyType = await this.prisma.energyType.findUnique({ where: { id: dto.energyTypeId } });
     if (!energyType) {
-      throw new BadRequestException(`EnergyType with ID ${dto.energyTypeId} does not exist`);
+      throw new BadRequestException(`ID为 ${dto.energyTypeId} 的能源品类不存在`);
     }
 
     // 3. 验证录入单位换算配置是否存在，且关联正确的能源介质
     const unitConversion = await this.prisma.unitConversion.findUnique({ where: { id: dto.inputUnitId } });
     if (!unitConversion) {
-      throw new BadRequestException(`UnitConversion with ID ${dto.inputUnitId} does not exist`);
+      throw new BadRequestException(`ID为 ${dto.inputUnitId} 的单位换算不存在`);
     }
     if (unitConversion.energyTypeId !== dto.energyTypeId) {
-      throw new BadRequestException(`UnitConversion does not belong to the selected EnergyType`);
+      throw new BadRequestException('单位换算不属于所选的能源品类');
     }
 
     // 4. 校验唯一约束：同一组织单元下计量点 code 唯一
@@ -101,7 +112,7 @@ export class MeasurePointService {
       },
     });
     if (existing) {
-      throw new BadRequestException(`MeasurePoint code "${dto.code}" already exists in this OrgUnit`);
+      throw new BadRequestException(`该组织单元下已存在编码为 "${dto.code}" 的计量点`);
     }
 
     // 5. 组装数据并创建
@@ -116,7 +127,7 @@ export class MeasurePointService {
   async update(id: string, dto: UpdateMeasurePointDto) {
     const measurePoint = await this.prisma.measurePoint.findUnique({ where: { id } });
     if (!measurePoint) {
-      throw new NotFoundException(`MeasurePoint with ID ${id} not found`);
+      throw new NotFoundException(`未找到ID为 ${id} 的计量点`);
     }
 
     const orgUnitId = dto.orgUnitId || measurePoint.orgUnitId;
@@ -128,7 +139,7 @@ export class MeasurePointService {
     if (dto.orgUnitId) {
       const org = await this.prisma.orgUnit.findUnique({ where: { id: dto.orgUnitId } });
       if (!org) {
-        throw new BadRequestException(`OrgUnit with ID ${dto.orgUnitId} does not exist`);
+        throw new BadRequestException(`ID为 ${dto.orgUnitId} 的组织单元不存在`);
       }
     }
 
@@ -136,7 +147,7 @@ export class MeasurePointService {
     if (dto.energyTypeId) {
       const energy = await this.prisma.energyType.findUnique({ where: { id: dto.energyTypeId } });
       if (!energy) {
-        throw new BadRequestException(`EnergyType with ID ${dto.energyTypeId} does not exist`);
+        throw new BadRequestException(`ID为 ${dto.energyTypeId} 的能源品类不存在`);
       }
     }
 
@@ -144,10 +155,10 @@ export class MeasurePointService {
     if (dto.inputUnitId || dto.energyTypeId) {
       const conversion = await this.prisma.unitConversion.findUnique({ where: { id: inputUnitId } });
       if (!conversion) {
-        throw new BadRequestException(`UnitConversion with ID ${inputUnitId} does not exist`);
+        throw new BadRequestException(`ID为 ${inputUnitId} 的单位换算不存在`);
       }
       if (conversion.energyTypeId !== energyTypeId) {
-        throw new BadRequestException(`UnitConversion does not match the selected EnergyType`);
+        throw new BadRequestException('单位换算不匹配所选的能源品类');
       }
     }
 
@@ -162,7 +173,7 @@ export class MeasurePointService {
         },
       });
       if (existing && existing.id !== id) {
-        throw new BadRequestException(`MeasurePoint code "${code}" already exists in this OrgUnit`);
+        throw new BadRequestException(`该组织单元下已存在编码为 "${code}" 的计量点`);
       }
     }
 
@@ -178,7 +189,7 @@ export class MeasurePointService {
   async remove(id: string) {
     const measurePoint = await this.prisma.measurePoint.findUnique({ where: { id } });
     if (!measurePoint) {
-      throw new NotFoundException(`MeasurePoint with ID ${id} not found`);
+      throw new NotFoundException(`未找到ID为 ${id} 的计量点`);
     }
 
     // 校验关联数据：是否有关联的用能数据记录
@@ -186,7 +197,7 @@ export class MeasurePointService {
       where: { measurePointId: id },
     });
     if (recordsCount > 0) {
-      throw new BadRequestException('Cannot delete MeasurePoint because it is associated with energy records');
+      throw new BadRequestException('无法删除该计量点，因为它已关联了用能记录');
     }
 
     // 校验关联数据：是否有关联的预警记录
@@ -194,7 +205,7 @@ export class MeasurePointService {
       where: { measurePointId: id },
     });
     if (alertsCount > 0) {
-      throw new BadRequestException('Cannot delete MeasurePoint because it is associated with alert records');
+      throw new BadRequestException('无法删除该计量点，因为它已关联了预警记录');
     }
 
     return this.prisma.measurePoint.delete({ where: { id } });

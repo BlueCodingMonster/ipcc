@@ -1,6 +1,6 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { IsEnum, IsInt, IsOptional, IsString, IsNotEmpty } from 'class-validator';
-import { OrgLevel } from '@prisma/client';
+import { OrgLevel, GridRegion } from '@prisma/client';
 
 export class CreateOrgUnitDto {
   @ApiProperty({ description: '所属企业 ID' })
@@ -26,6 +26,16 @@ export class CreateOrgUnitDto {
   @ApiProperty({ description: '组织层级', enum: OrgLevel })
   @IsEnum(OrgLevel)
   level: OrgLevel;
+
+  @ApiPropertyOptional({ description: '所属电网区域', enum: GridRegion })
+  @IsOptional()
+  @IsEnum(GridRegion)
+  region?: GridRegion;
+
+  @ApiPropertyOptional({ description: '能源管理负责人' })
+  @IsOptional()
+  @IsString()
+  energyManager?: string;
 
   @ApiPropertyOptional({ description: '排序号' })
   @IsOptional()

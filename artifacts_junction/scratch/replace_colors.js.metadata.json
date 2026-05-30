@@ -1,0 +1,5 @@
+{
+  "artifactType":  "ARTIFACT_TYPE_OTHER",
+  "summary":  "Node script to replace hardcoded primary colors with CSS variables or emerald green in the frontend source files.",
+  "updatedAt":  "2026-05-26T09:07:01.101970Z"
+}

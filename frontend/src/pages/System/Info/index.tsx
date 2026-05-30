@@ -4,7 +4,7 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { BankOutlined, ThunderboltOutlined, EnvironmentOutlined, SaveOutlined } from '@ant-design/icons';
 import request from '../../../utils/request';
 
-const { Title, Paragraph } = Typography;
+const { Title, Paragraph, Text } = Typography;
 const { Option } = Select;
 
 interface Company {
@@ -70,14 +70,14 @@ const CompanyInfo: React.FC = () => {
   }
 
   return (
-    <div style={{ padding: '24px', background: '#F8FAFC', minHeight: '100%' }}>
+    <div style={{ minHeight: '100%', background: 'transparent' }} className="animate-fade-in">
       {/* 头部标题区域 */}
       <div style={{ marginBottom: '24px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <div>
-          <Title level={3} style={{ margin: 0, fontWeight: 700, color: '#0F172A' }}>企业基础信息</Title>
-          <Paragraph type="secondary" style={{ margin: '4px 0 0 0' }}>管理企业法人、社会信用代码、所属行业与用电电网区域等底层主数据配置。</Paragraph>
+          <h2 style={{ margin: 0, fontWeight: 800, color: 'var(--text-title)', fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: '22px' }}>企业基础信息</h2>
+          <Text type="secondary" style={{ marginTop: 4, display: 'inline-block', fontSize: 13 }}>管理企业法人、社会信用代码、所属行业与用电电网区域等底层主数据配置。</Text>
         </div>
-        <Tag color="blue" icon={<BankOutlined />} style={{ padding: '4px 12px', fontSize: '14px', borderRadius: '6px' }}>
+        <Tag color="blue" icon={<BankOutlined />} style={{ padding: '4px 12px', fontSize: 13, borderRadius: 6 }}>
           主数据维护
         </Tag>
       </div>
@@ -86,7 +86,7 @@ const CompanyInfo: React.FC = () => {
         form={form}
         layout="vertical"
         onFinish={onFinish}
-        requiredMark="optional"
+        requiredMark={false}
         size="large"
       >
         <Row gutter={[24, 24]}>
@@ -95,12 +95,12 @@ const CompanyInfo: React.FC = () => {
             <Card
               title={
                 <Space>
-                  <span style={{ color: '#0F6FDE', fontSize: '18px' }}><BankOutlined /></span>
+                  <span style={{ color: 'var(--primary-color)', fontSize: '18px' }}><BankOutlined /></span>
                   <span style={{ fontWeight: 600 }}>工商登记及基础信息</span>
                 </Space>
               }
               bordered={false}
-              style={{ borderRadius: '12px', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05)' }}
+              className="glass-panel"
             >
               <Row gutter={16}>
                 <Col span={24}>
@@ -188,7 +188,7 @@ const CompanyInfo: React.FC = () => {
                     </Space>
                   }
                   bordered={false}
-                  style={{ borderRadius: '12px', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05)' }}
+                  className="glass-panel"
                 >
                   <Form.Item
                     name="gridRegion"
@@ -211,16 +211,16 @@ const CompanyInfo: React.FC = () => {
                 <Card
                   bordered={false}
                   style={{
-                    background: 'linear-gradient(135deg, #0A2558 0%, #1A4A8A 100%)',
+                    background: 'linear-gradient(135deg, #064E3B 0%, #1E3A8A 100%)',
                     color: '#fff',
-                    borderRadius: '12px',
-                    boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.05)'
+                    borderRadius: '16px',
+                    boxShadow: 'var(--shadow-md)'
                   }}
                 >
-                  <Title level={5} style={{ color: '#fff', margin: 0, display: 'flex', alignItems: 'center' }}>
+                  <h3 style={{ color: '#fff', margin: 0, display: 'flex', alignItems: 'center', fontSize: 15, fontWeight: 700 }}>
                     <EnvironmentOutlined style={{ marginRight: '8px' }} /> 温馨提示
-                  </Title>
-                  <Paragraph style={{ color: 'rgba(255,255,255,0.85)', fontSize: '14px', marginTop: '12px', marginBottom: 0, lineHeight: 1.6 }}>
+                  </h3>
+                  <Paragraph style={{ color: 'rgba(255,255,255,0.85)', fontSize: '13px', marginTop: '12px', marginBottom: 0, lineHeight: 1.6 }}>
                     企业基础信息是系统计算二氧化碳排放量（基于能耗因子折算）和判断管理边界的底层依据。
                     <br />
                     修改电网区域后，系统将自动调整对应电力消费的碳排放因子。若电网公布了最新的排放因子，请前往排放因子管理中手动覆写。
@@ -235,18 +235,19 @@ const CompanyInfo: React.FC = () => {
         <div style={{
           marginTop: '24px',
           padding: '16px 24px',
-          background: '#fff',
+          background: 'rgba(255, 255, 255, 0.4)',
+          backdropFilter: 'blur(8px)',
+          border: '1px solid var(--border-color)',
           borderRadius: '12px',
           display: 'flex',
           justifyContent: 'flex-end',
-          boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.05)'
         }}>
           <Button
             type="primary"
             htmlType="submit"
             icon={<SaveOutlined />}
             loading={updateMutation.isPending}
-            style={{ borderRadius: '6px', padding: '0 24px', height: '40px', background: '#0F6FDE' }}
+            style={{ borderRadius: '6px', padding: '0 24px', height: '40px' }}
           >
             保存基础配置
           </Button>

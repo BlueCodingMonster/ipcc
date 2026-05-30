@@ -1,0 +1,6 @@
+{
+  "artifactType":  "ARTIFACT_TYPE_IMPLEMENTATION_PLAN",
+  "summary":  "审计日志全链路接入方案：采用 NestJS 全局拦截器 (AuditInterceptor) 自动记录所有 POST/PUT/DELETE 请求的审计日志，避免逐模块手工注入。覆盖 13 个业务模块共 30+ 个写操作，包括用户登录、用户管理、能耗录入/修正/审核、预警规则/处理、碳排放因子等。方案分为两步：1) 创建全局 AuditInterceptor 自动拦截；2) 对 Auth 模块的登录操作单独注入。",
+  "updatedAt":  "2026-05-29T03:07:27.723695400Z",
+  "requestFeedback":  true
+}

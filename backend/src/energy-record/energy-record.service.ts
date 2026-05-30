@@ -1,4 +1,4 @@
-import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
+import { BadRequestException, Injectable, NotFoundException, ForbiddenException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import { CreateEnergyRecordDto } from './dto/create-energy-record.dto';
 import { CorrectEnergyRecordDto } from './dto/correct-energy-record.dto';
@@ -12,6 +12,13 @@ export class EnergyRecordService {
     private readonly prisma: PrismaService,
     private readonly alertService: AlertService,
   ) {}
+
+  // 辅助函数：校验组织数据范围权限
+  private checkOrgScope(orgUnitId: string, orgScopeIds?: string[]) {
+    if (orgScopeIds && orgScopeIds.length > 0 && !orgScopeIds.includes(orgUnitId)) {
+      throw new ForbiddenException('无权操作该组织单元的数据');
+    }
+  }
 
   // 辅助函数：递归获取子级所有组织单元ID
   private async getDescendantOrgUnitIds(orgUnitId: string): Promise<string[]> {
@@ -34,10 +41,25 @@ export class EnergyRecordService {
     period?: string;
     status?: RecordStatus;
     includeChildren?: string;
+    orgScopeIds?: string[];
   }) {
     const where: any = { isVoid: false };
 
-    if (query.orgUnitId) {
+    if (query.orgScopeIds && query.orgScopeIds.length > 0) {
+      if (query.orgUnitId) {
+        if (!query.orgScopeIds.includes(query.orgUnitId)) {
+          return [];
+        }
+        if (query.includeChildren === 'true') {
+          const descendantIds = await this.getDescendantOrgUnitIds(query.orgUnitId);
+          where.orgUnitId = { in: descendantIds.filter((id) => query.orgScopeIds!.includes(id)) };
+        } else {
+          where.orgUnitId = query.orgUnitId;
+        }
+      } else {
+        where.orgUnitId = { in: query.orgScopeIds };
+      }
+    } else if (query.orgUnitId) {
       if (query.includeChildren === 'true') {
         const orgUnitIds = await this.getDescendantOrgUnitIds(query.orgUnitId);
         where.orgUnitId = { in: orgUnitIds };
@@ -108,13 +130,13 @@ export class EnergyRecordService {
     });
 
     if (!record) {
-      throw new NotFoundException(`EnergyRecord with ID ${id} not found`);
+      throw new NotFoundException(`未找到ID为 ${id} 的能耗记录`);
     }
 
     return record;
   }
 
-  async create(dto: CreateEnergyRecordDto, userId: string) {
+  async create(dto: CreateEnergyRecordDto, userId: string, orgScopeIds?: string[]) {
     // 1. 获取计量点信息及其关联的主数据
     const measurePoint = await this.prisma.measurePoint.findUnique({
       where: { id: dto.measurePointId },
@@ -125,11 +147,13 @@ export class EnergyRecordService {
     });
 
     if (!measurePoint) {
-      throw new BadRequestException(`MeasurePoint with ID ${dto.measurePointId} not found`);
+      throw new BadRequestException(`未找到ID为 ${dto.measurePointId} 的计量点`);
     }
 
+    this.checkOrgScope(measurePoint.orgUnitId, orgScopeIds);
+
     if (!measurePoint.isActive) {
-      throw new BadRequestException('Selected MeasurePoint is inactive');
+      throw new BadRequestException('所选计量点未启用');
     }
 
     // 2. 校验唯一性约束：同一计量点、周期粒度、具体周期内只能有一条记录
@@ -145,7 +169,7 @@ export class EnergyRecordService {
 
     if (existing && !existing.isVoid) {
       throw new BadRequestException(
-        `A record for this measure point and period (${dto.period}) already exists. Please correct the existing record instead.`,
+        `该计量点在周期 (${dto.period}) 内已存在记录，请直接修正现有记录。`,
       );
     }
 
@@ -181,7 +205,7 @@ export class EnergyRecordService {
     });
   }
 
-  async correct(id: string, dto: CorrectEnergyRecordDto, userId: string) {
+  async correct(id: string, dto: CorrectEnergyRecordDto, userId: string, orgScopeIds?: string[]) {
     const record = await this.prisma.energyRecord.findUnique({
       where: { id },
       include: {
@@ -195,8 +219,10 @@ export class EnergyRecordService {
     });
 
     if (!record || record.isVoid) {
-      throw new NotFoundException(`EnergyRecord with ID ${id} not found`);
+      throw new NotFoundException(`未找到ID为 ${id} 的能耗记录`);
     }
+
+    this.checkOrgScope(record.orgUnitId, orgScopeIds);
 
     // 计算新的标准值和折标煤
     const toStandardFactor = record.measurePoint.inputUnit.toStandardFactor;
@@ -243,14 +269,16 @@ export class EnergyRecordService {
     return updatedRecord;
   }
 
-  async audit(id: string, dto: AuditEnergyRecordDto, userId: string) {
+  async audit(id: string, dto: AuditEnergyRecordDto, userId: string, orgScopeIds?: string[]) {
     const record = await this.prisma.energyRecord.findUnique({
       where: { id },
     });
 
     if (!record || record.isVoid) {
-      throw new NotFoundException(`EnergyRecord with ID ${id} not found`);
+      throw new NotFoundException(`未找到ID为 ${id} 的能耗记录`);
     }
+
+    this.checkOrgScope(record.orgUnitId, orgScopeIds);
 
     const updatedRecord = await this.prisma.energyRecord.update({
       where: { id },
@@ -268,14 +296,16 @@ export class EnergyRecordService {
     return updatedRecord;
   }
 
-  async voidRecord(id: string, reason: string, userId: string) {
+  async voidRecord(id: string, reason: string, userId: string, orgScopeIds?: string[]) {
     const record = await this.prisma.energyRecord.findUnique({
       where: { id },
     });
 
     if (!record || record.isVoid) {
-      throw new NotFoundException(`EnergyRecord with ID ${id} not found`);
+      throw new NotFoundException(`未找到ID为 ${id} 的能耗记录`);
     }
+
+    this.checkOrgScope(record.orgUnitId, orgScopeIds);
 
     const originalStatus = record.status;
 

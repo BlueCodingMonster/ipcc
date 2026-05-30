@@ -47,17 +47,14 @@ export default function Permission() {
     },
   });
 
-  const buildTreeData = (parentId: string | null): any[] => {
-    return orgUnits
-      .filter((u: any) => u.parentId === parentId)
-      .sort((a: any, b: any) => a.sortOrder - b.sortOrder)
-      .map((u: any) => ({
-        title: u.name,
-        value: u.id,
-        children: buildTreeData(u.id),
-      }));
+  const buildTreeData = (nodes: any[]): any[] => {
+    return nodes.map((u: any) => ({
+      title: u.name,
+      value: u.id,
+      children: u.children ? buildTreeData(u.children) : [],
+    }));
   };
-  const orgTreeData = buildTreeData(null);
+  const orgTreeData = buildTreeData(orgUnits);
 
   // 3. API Mutations
   const createMutation = useMutation({
@@ -179,7 +176,7 @@ export default function Permission() {
       width: 140,
       render: (_: any, record: any) => (
         <Space size="middle">
-          <Button type="text" icon={<EditOutlined />} onClick={() => handleOpenEdit(record)} style={{ color: '#0f6fde', padding: 0 }}>
+          <Button type="text" icon={<EditOutlined />} onClick={() => handleOpenEdit(record)} style={{ color: 'var(--primary-color)', padding: 0 }}>
             编辑授权
           </Button>
           {record.username !== 'admin' && (
@@ -198,12 +195,12 @@ export default function Permission() {
   ];
 
   return (
-    <div style={{ padding: '24px 32px', background: '#F8FAFC', minHeight: 'calc(100vh - 64px)' }}>
+    <div style={{ minHeight: '100%', background: 'transparent' }} className="animate-fade-in">
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 24 }}>
         <div>
-          <Title level={4} style={{ margin: 0, fontWeight: 700, color: '#1e293b' }}>
+          <h2 style={{ margin: 0, fontWeight: 800, color: 'var(--text-title)', fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: '22px' }}>
             系统用户与权限边界管理
-          </Title>
+          </h2>
           <Text type="secondary" style={{ fontSize: 13, marginTop: 4, display: 'inline-block' }}>
             采用 RBAC 设计，通过角色代码分配功能权限，同时绑定指定的组织节点约束其管辖的数据边界。
           </Text>
@@ -212,27 +209,26 @@ export default function Permission() {
           type="primary"
           icon={<PlusOutlined />}
           onClick={handleOpenAdd}
-          style={{ borderRadius: 6, background: '#0F6FDE', fontWeight: 500 }}
+          style={{ borderRadius: 6 }}
         >
           创建新系统账号
         </Button>
       </div>
 
-      <Card bordered={false} style={{ borderRadius: 12, boxShadow: '0 4px 20px rgba(0,0,0,0.03)' }} bodyStyle={{ padding: 0 }}>
+      <Card bordered={false} className="glass-panel" bodyStyle={{ padding: 0 }}>
         <Table
           dataSource={users}
           columns={columns}
           rowKey="id"
           loading={isLoading}
           pagination={{ pageSize: 15 }}
-          style={{ borderTopLeftRadius: 12, borderTopRightRadius: 12, overflow: 'hidden' }}
         />
       </Card>
 
       <Modal
         title={
           <Space>
-            <SafetyCertificateOutlined style={{ color: '#0F6FDE' }} />
+            <SafetyCertificateOutlined style={{ color: 'var(--primary-color)' }} />
             <span style={{ fontWeight: 600 }}>{editingUserId ? '编辑账号与权限体系' : '注册新员工账号'}</span>
           </Space>
         }

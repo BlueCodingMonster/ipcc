@@ -277,7 +277,7 @@ const EnergyConfig: React.FC = () => {
       key: 'name',
       render: (text: string, record: EnergyType) => (
         <Space>
-          <span style={{ fontSize: '18px', color: record.isActive ? '#0F6FDE' : '#94A3B8' }}>
+          <span style={{ fontSize: '18px', color: record.isActive ? 'var(--primary-color)' : '#94A3B8' }}>
             <ThunderboltOutlined />
           </span>
           <Text strong>{text}</Text>
@@ -325,7 +325,7 @@ const EnergyConfig: React.FC = () => {
       key: 'action',
       render: (_: any, record: EnergyType) => (
         <Space size="middle">
-          <Button type="text" icon={<EditOutlined />} onClick={() => handleEdit(record)} style={{ color: '#0F6FDE' }}>
+          <Button type="text" icon={<EditOutlined />} onClick={() => handleEdit(record)} style={{ color: 'var(--primary-color)' }}>
             编辑
           </Button>
           <Popconfirm
@@ -426,7 +426,7 @@ const EnergyConfig: React.FC = () => {
       key: 'action',
       render: (_: any, record: MeasurePoint) => (
         <Space size="middle">
-          <Button type="text" icon={<EditOutlined />} onClick={() => handleEditPoint(record)} style={{ color: '#0F6FDE' }}>
+          <Button type="text" icon={<EditOutlined />} onClick={() => handleEditPoint(record)} style={{ color: 'var(--primary-color)' }}>
             编辑
           </Button>
           <Popconfirm
@@ -455,15 +455,15 @@ const EnergyConfig: React.FC = () => {
   }
 
   return (
-    <div style={{ padding: '24px', background: '#F8FAFC', minHeight: '100%' }}>
+    <div style={{ minHeight: '100%', background: 'transparent' }} className="animate-fade-in">
       {/* 头部 */}
       <div style={{ marginBottom: '24px' }}>
-        <Title level={3} style={{ margin: 0, fontWeight: 700, color: '#0F172A' }}>
+        <h2 style={{ margin: 0, fontWeight: 800, color: 'var(--text-title)', fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: '22px' }}>
           能源配置管理
-        </Title>
-        <Paragraph type="secondary" style={{ margin: '4px 0 0 0' }}>
+        </h2>
+        <Text type="secondary" style={{ marginTop: 4, display: 'inline-block', fontSize: 13 }}>
           维护系统支持的能源品类及单位换算标准，管理企业内所有能源计量网点及仪表的映射规则。
-        </Paragraph>
+        </Text>
       </div>
 
       <Tabs
@@ -483,13 +483,14 @@ const EnergyConfig: React.FC = () => {
             children: (
               <Card
                 bordered={false}
-                style={{ borderRadius: '0 12px 12px 12px', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.05)' }}
+                className="glass-panel"
+                style={{ borderRadius: '0 16px 16px 16px' }}
                 extra={
                   <Button
                     type="primary"
                     icon={<PlusOutlined />}
                     onClick={handleCreate}
-                    style={{ background: '#0F6FDE', borderRadius: '6px' }}
+                    style={{ borderRadius: '6px' }}
                   >
                     新增品类
                   </Button>
@@ -500,7 +501,6 @@ const EnergyConfig: React.FC = () => {
                   columns={columns}
                   rowKey="id"
                   pagination={false}
-                  style={{ borderRadius: '8px', overflow: 'hidden' }}
                 />
               </Card>
             ),
@@ -516,13 +516,14 @@ const EnergyConfig: React.FC = () => {
             children: (
               <Card
                 bordered={false}
-                style={{ borderRadius: '0 12px 12px 12px', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.05)' }}
+                className="glass-panel"
+                style={{ borderRadius: '0 16px 16px 16px' }}
                 extra={
                   <Button
                     type="primary"
                     icon={<PlusOutlined />}
                     onClick={handleCreatePoint}
-                    style={{ background: '#0F6FDE', borderRadius: '6px' }}
+                    style={{ borderRadius: '6px' }}
                   >
                     新增计量点
                   </Button>
@@ -533,7 +534,6 @@ const EnergyConfig: React.FC = () => {
                   columns={pointColumns}
                   rowKey="id"
                   pagination={{ pageSize: 10 }}
-                  style={{ borderRadius: '8px', overflow: 'hidden' }}
                 />
               </Card>
             ),

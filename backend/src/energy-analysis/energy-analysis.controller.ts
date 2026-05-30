@@ -2,6 +2,8 @@ import { Controller, Get, Query, UseGuards } from '@nestjs/common';
 import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { EnergyAnalysisService } from './energy-analysis.service';
 import { RolesGuard } from '../common/guards/roles.guard';
+import { CurrentUser } from '../common/decorators/current-user.decorator';
+import { AuthUser } from '../auth/strategies/jwt.strategy';
 import { PeriodType } from '@prisma/client';
 
 @ApiTags('EnergyAnalysis')
@@ -17,8 +19,9 @@ export class EnergyAnalysisController {
     @Query('orgUnitId') orgUnitId: string,
     @Query('periodType') periodType: PeriodType,
     @Query('period') period: string,
+    @CurrentUser() user?: AuthUser,
   ) {
-    return this.analysisService.getOverviewMetrics(orgUnitId, periodType, period);
+    return this.analysisService.getOverviewMetrics(orgUnitId, periodType, period, user?.orgScopeIds);
   }
 
   @Get('trend')
@@ -27,8 +30,9 @@ export class EnergyAnalysisController {
     @Query('orgUnitId') orgUnitId: string,
     @Query('periodType') periodType: PeriodType,
     @Query('period') period: string,
+    @CurrentUser() user?: AuthUser,
   ) {
-    return this.analysisService.getTrendData(orgUnitId, periodType, period);
+    return this.analysisService.getTrendData(orgUnitId, periodType, period, user?.orgScopeIds);
   }
 
   @Get('structure')
@@ -37,8 +41,9 @@ export class EnergyAnalysisController {
     @Query('orgUnitId') orgUnitId: string,
     @Query('periodType') periodType: PeriodType,
     @Query('period') period: string,
+    @CurrentUser() user?: AuthUser,
   ) {
-    return this.analysisService.getStructureData(orgUnitId, periodType, period);
+    return this.analysisService.getStructureData(orgUnitId, periodType, period, user?.orgScopeIds);
   }
 
   @Get('ranking')
@@ -47,7 +52,8 @@ export class EnergyAnalysisController {
     @Query('orgUnitId') orgUnitId: string,
     @Query('periodType') periodType: PeriodType,
     @Query('period') period: string,
+    @CurrentUser() user?: AuthUser,
   ) {
-    return this.analysisService.getRankingData(orgUnitId, periodType, period);
+    return this.analysisService.getRankingData(orgUnitId, periodType, period, user?.orgScopeIds);
   }
 }

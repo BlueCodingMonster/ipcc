@@ -1,9 +1,16 @@
-import { Injectable, BadRequestException } from '@nestjs/common';
+import { Injectable, BadRequestException, ForbiddenException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 
 @Injectable()
 export class EnergyTargetService {
   constructor(private readonly prisma: PrismaService) {}
+
+  // 辅助函数：校验组织数据范围权限
+  private checkOrgScope(orgUnitId: string, orgScopeIds?: string[]) {
+    if (orgScopeIds && orgScopeIds.length > 0 && !orgScopeIds.includes(orgUnitId)) {
+      throw new ForbiddenException('无权操作该组织单元的数据');
+    }
+  }
 
   // 1. 设置/更新考核目标
   async upsertTarget(data: {
@@ -14,7 +21,9 @@ export class EnergyTargetService {
     targetValue: number;
     targetTce: number;
     userId: string;
+    orgScopeIds?: string[];
   }) {
+    this.checkOrgScope(data.orgUnitId, data.orgScopeIds);
     return this.prisma.energyTarget.upsert({
       where: {
         orgUnitId_energyTypeId_periodType_period: {
@@ -47,16 +56,20 @@ export class EnergyTargetService {
     includeChildren: boolean;
     periodType: 'MONTHLY' | 'YEARLY';
     period: string;
+    orgScopeIds?: string[];
   }) {
+    if (query.orgScopeIds && query.orgScopeIds.length > 0 && !query.orgScopeIds.includes(query.orgUnitId)) {
+      return [];
+    }
+
     let targetOrgIds = [query.orgUnitId];
 
     if (query.includeChildren) {
-      // 获取自身及所有子节点
       const orgUnits = await this.prisma.orgUnit.findMany({
         where: { isActive: true },
         select: { id: true, parentId: true },
       });
-      
+
       const getAllChildren = (parentId: string): string[] => {
         const children = orgUnits.filter((u) => u.parentId === parentId);
         let ids = children.map((c) => c.id);
@@ -65,8 +78,12 @@ export class EnergyTargetService {
         });
         return ids;
       };
-      
-      targetOrgIds = targetOrgIds.concat(getAllChildren(query.orgUnitId));
+
+      let childIds = getAllChildren(query.orgUnitId);
+      if (query.orgScopeIds && query.orgScopeIds.length > 0) {
+        childIds = childIds.filter((id) => query.orgScopeIds!.includes(id));
+      }
+      targetOrgIds = targetOrgIds.concat(childIds);
     }
 
     // 1. 获取目标

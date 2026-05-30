@@ -41,7 +41,7 @@ ipcc/
 ├── README.md                       # 项目说明
 ├── AGENTS.md                       # Agent 协作规范
 ├── CLAUDE.md                       # Claude Code 指令
-├── doc/                            # 项目文档
+├── docs/                            # 项目文档
 │   ├── README.md                   # 文档索引
 │   ├── requirements/               # 需求文档
 │   │   └── 项目范围梳理.md
@@ -185,7 +185,7 @@ npm run dev            # 启动 Vite 开发服务器 → http://localhost:5173
 
 ## 贡献
 
-1. 阅读 `doc/design/` 中的设计文档后再编码。
+1. 阅读 `docs/design/` 中的设计文档后再编码。
 2. 涉及接口、数据模型变更须同步更新对应设计文档。
 3. 每个文档修订必须保留版本记录和修订说明（详见 AGENTS.md §8.4）。
 4. 代码通过前后端 TypeScript 编译。

@@ -23,6 +23,8 @@ import {
   CompassOutlined,
   CalendarOutlined,
   ClusterOutlined,
+  MenuFoldOutlined,
+  MenuUnfoldOutlined,
 } from '@ant-design/icons';
 import { useQuery } from '@tanstack/react-query';
 import ReactECharts from 'echarts-for-react';
@@ -63,14 +65,16 @@ interface RankingItem {
   orgUnitId: string;
   orgUnitName: string;
   totalTce: number;
+  totalProductionValue?: number;
 }
 
 const EnergyAnalysis: React.FC = () => {
   // 过滤状态
   const [selectedOrgId, setSelectedOrgId] = useState<string | null>(null);
-  const [period, setPeriod] = useState<dayjs.Dayjs>(dayjs('2026-05', 'YYYY-MM'));
+  const [period, setPeriod] = useState<dayjs.Dayjs>(dayjs());
   const [periodType, setPeriodType] = useState<'MONTHLY' | 'YEARLY'>('MONTHLY');
   const [activeTab, setActiveTab] = useState<string>('1');
+  const [siderBroken, setSiderBroken] = useState(false);
 
   // 1. 查询所有组织
   const { data: orgUnits = [] } = useQuery<OrgNode[]>({
@@ -144,23 +148,26 @@ const EnergyAnalysis: React.FC = () => {
         text: '消费能源结构占比 (折标煤 tce)',
         left: 'center',
         top: 10,
-        textStyle: { fontSize: 14, color: '#334155', fontWeight: 600 }
+        textStyle: { fontSize: 13, color: '#334155', fontWeight: 600, fontFamily: 'Plus Jakarta Sans' }
       },
       tooltip: {
         trigger: 'item',
-        backgroundColor: 'rgba(15, 23, 42, 0.9)',
-        borderColor: '#1e293b',
-        borderWidth: 1,
-        textStyle: { color: '#f8fafc', fontSize: 13 },
+        backgroundColor: 'rgba(255, 255, 255, 0.95)',
+        borderWidth: 0,
+        shadowBlur: 15,
+        shadowColor: 'rgba(0, 0, 0, 0.08)',
+        borderRadius: 8,
+        textStyle: { color: '#334155', fontFamily: 'Inter', fontSize: 12 },
         padding: [10, 14],
-        borderRadius: 6,
-        formatter: '{b}: <b style="color:#38bdf8;margin-left:4px;">{c} tce</b> ({d}%)'
+        formatter: '{b}: <span style="font-weight: 600; margin-left: 8px;">{c} tce</span> ({d}%)'
       },
       legend: {
         bottom: '5%',
         icon: 'circle',
+        itemWidth: 8,
+        itemHeight: 8,
         itemGap: 16,
-        textStyle: { color: '#64748B' }
+        textStyle: { color: '#64748B', fontFamily: 'Inter' }
       },
       series: [
         {
@@ -169,26 +176,24 @@ const EnergyAnalysis: React.FC = () => {
           center: ['50%', '48%'],
           avoidLabelOverlap: false,
           itemStyle: {
-            borderRadius: 8,
+            borderRadius: 6,
             borderColor: '#fff',
             borderWidth: 2
           },
-          label: {
-            show: false,
-            position: 'center'
-          },
+          label: { show: false },
           emphasis: {
             label: {
               show: true,
-              fontSize: 16,
+              fontSize: 14,
               fontWeight: 'bold',
-              formatter: '{b}\n{d}%'
+              formatter: '{b}\n{d}%',
+              color: '#334155'
             }
           },
           data,
         },
       ],
-      color: ['#3b82f6', '#10b981', '#f59e0b', '#8b5cf6', '#14b8a6', '#f43f5e'],
+      color: ['#10B981', '#3B82F6', '#F59E0B', '#06B6D4', '#EC4899'],
     };
   };
 
@@ -201,40 +206,53 @@ const EnergyAnalysis: React.FC = () => {
     return {
       tooltip: {
         trigger: 'axis',
-        axisPointer: { type: 'shadow' },
-        backgroundColor: 'rgba(15, 23, 42, 0.9)',
-        borderColor: '#1e293b',
-        textStyle: { color: '#f8fafc' },
-        borderRadius: 6,
+        axisPointer: { type: 'none' },
+        backgroundColor: 'rgba(255, 255, 255, 0.95)',
+        borderWidth: 0,
+        shadowBlur: 15,
+        shadowColor: 'rgba(0, 0, 0, 0.08)',
+        textStyle: { color: '#334155', fontFamily: 'Inter', fontSize: 12 },
+        borderRadius: 8,
         padding: [10, 14],
       },
-      legend: { data: ['本期能耗', '去年同期'], bottom: 0, icon: 'circle' },
+      legend: {
+        data: ['本期能耗', '去年同期'],
+        bottom: 0,
+        icon: 'circle',
+        itemWidth: 8,
+        itemHeight: 8,
+        textStyle: { color: '#64748B', fontFamily: 'Inter' }
+      },
       grid: { left: '3%', right: '8%', bottom: '12%', top: '8%', containLabel: true },
       xAxis: {
         type: 'value',
         name: 'tce',
-        splitLine: { lineStyle: { type: 'dashed', color: '#f1f5f9' } },
-        axisLabel: { color: '#64748B' }
+        nameTextStyle: { color: '#94A3B8', fontSize: 11 },
+        splitLine: { lineStyle: { type: 'dashed', color: 'rgba(226, 232, 240, 0.6)' } },
+        axisLabel: { color: '#94A3B8', fontFamily: 'Inter' },
+        axisLine: { show: false },
+        axisTick: { show: false }
       },
       yAxis: {
         type: 'category',
         data: categories,
-        axisLine: { lineStyle: { color: '#e2e8f0' } },
-        axisLabel: { color: '#64748B' }
+        axisLine: { show: false },
+        axisTick: { show: false },
+        axisLabel: { color: '#64748B', fontFamily: 'Inter' }
       },
       series: [
         {
           name: '本期能耗',
           type: 'bar',
-          barWidth: 14,
+          barWidth: 12,
           itemStyle: {
             borderRadius: [0, 4, 4, 0],
             color: {
               type: 'linear',
               x: 0, y: 0, x2: 1, y2: 0,
               colorStops: [
-                { offset: 0, color: '#3b82f6' },
-                { offset: 1, color: '#60a5fa' }
+                { offset: 0, color: '#10B981' },
+                { offset: 1, color: '#059669' }
               ]
             }
           },
@@ -243,15 +261,15 @@ const EnergyAnalysis: React.FC = () => {
         {
           name: '去年同期',
           type: 'bar',
-          barWidth: 14,
+          barWidth: 12,
           itemStyle: {
             borderRadius: [0, 4, 4, 0],
             color: {
               type: 'linear',
               x: 0, y: 0, x2: 1, y2: 0,
               colorStops: [
-                { offset: 0, color: '#94a3b8' },
-                { offset: 1, color: '#cbd5e1' }
+                { offset: 0, color: '#3B82F6' },
+                { offset: 1, color: '#60A5FA' }
               ]
             }
           },
@@ -261,15 +279,16 @@ const EnergyAnalysis: React.FC = () => {
     };
   };
 
-  // TAB 3: 万元产值能耗对标排行 (优化双轴对标、圆角、均线风格)
+  // TAB 3: 万元产值能耗对标排行
   const getIntensityBarOption = () => {
     const items = rankingData.map((r) => {
-      // 产生一个稳定的以 ID 种子为基础的产值强度对标，防止每次渲染跳动
-      const seed = r.orgUnitId.charCodeAt(0) + r.orgUnitId.charCodeAt(r.orgUnitId.length - 1);
-      const randomIntensity = r.totalTce > 0 ? (r.totalTce / (r.totalTce * 1.2 + (seed % 15))) : 0;
+      const intensity = r.totalProductionValue && r.totalProductionValue > 0
+        ? r.totalTce / r.totalProductionValue
+        : 0;
       return {
         name: r.orgUnitName,
-        value: parseFloat(randomIntensity.toFixed(4)),
+        value: parseFloat(intensity.toFixed(4)),
+        hasProductionData: !!(r.totalProductionValue && r.totalProductionValue > 0),
       };
     }).sort((a, b) => b.value - a.value);
 
@@ -278,59 +297,72 @@ const EnergyAnalysis: React.FC = () => {
         text: '下级组织万元产值能耗强度对标 (tce/万元)',
         left: 'center',
         top: 10,
-        textStyle: { fontSize: 14, color: '#334155', fontWeight: 600 }
+        textStyle: { fontSize: 13, color: '#334155', fontWeight: 600, fontFamily: 'Plus Jakarta Sans' }
       },
       tooltip: {
         trigger: 'axis',
-        backgroundColor: 'rgba(15, 23, 42, 0.9)',
-        borderColor: '#1e293b',
-        textStyle: { color: '#f8fafc' },
-        borderRadius: 6,
+        axisPointer: { type: 'none' },
+        backgroundColor: 'rgba(255, 255, 255, 0.95)',
+        borderWidth: 0,
+        shadowBlur: 15,
+        shadowColor: 'rgba(0, 0, 0, 0.08)',
+        textStyle: { color: '#334155', fontFamily: 'Inter', fontSize: 12 },
+        borderRadius: 8,
         padding: [10, 14],
-        formatter: '{b}: <b style="color:#f59e0b;margin-left:4px;">{c} tce/万元</b>'
+        formatter: (params: any) => {
+          const item = items[params[0].dataIndex];
+          const suffix = item.hasProductionData ? '' : ' <span style="color:#EF4444; font-weight:600;">(缺产值)</span>';
+          return `${params[0].name}: <span style="color:#F59E0B; font-weight: 700; margin-left:4px;">${params[0].value} tce/万元</span>${suffix}`;
+        },
       },
       grid: { left: '4%', right: '4%', bottom: '15%', top: '20%', containLabel: true },
       xAxis: {
         type: 'category',
         data: items.map((i) => i.name),
-        axisLabel: { interval: 0, rotate: 20, color: '#64748B' },
-        axisLine: { lineStyle: { color: '#e2e8f0' } }
+        axisLabel: { interval: 0, rotate: 20, color: '#94A3B8', fontFamily: 'Inter' },
+        axisLine: { show: false },
+        axisTick: { show: false }
       },
       yAxis: {
         type: 'value',
         name: 'tce/万元',
-        splitLine: { lineStyle: { type: 'dashed', color: '#f1f5f9' } },
-        axisLabel: { color: '#64748B' }
+        nameTextStyle: { color: '#94A3B8', fontSize: 11 },
+        splitLine: { lineStyle: { type: 'dashed', color: 'rgba(226, 232, 240, 0.6)' } },
+        axisLabel: { color: '#94A3B8', fontFamily: 'Inter' },
+        axisLine: { show: false },
+        axisTick: { show: false }
       },
       series: [
         {
           name: '万元产值能耗',
           type: 'bar',
-          barWidth: 20,
+          barWidth: 16,
           itemStyle: {
             borderRadius: [4, 4, 0, 0],
             color: {
               type: 'linear',
               x: 0, y: 0, x2: 0, y2: 1,
               colorStops: [
-                { offset: 0, color: '#f59e0b' },
-                { offset: 1, color: '#fbbf24' }
+                { offset: 0, color: '#F59E0B' },
+                { offset: 1, color: '#D97706' }
               ]
             }
           },
           data: items.map((i) => i.value),
           markLine: {
-            lineStyle: { color: '#ef4444', type: 'dashed', width: 1.5 },
+            lineStyle: { color: '#EF4444', type: 'dashed', width: 1.5 },
             data: [{ type: 'average', name: '集团平均水平' }],
             label: {
               formatter: '平均: {c}',
               position: 'end',
-              color: '#ef4444',
+              color: '#EF4444',
               backgroundColor: '#fff',
               padding: [2, 4],
               borderRadius: 3,
               borderWidth: 1,
-              borderColor: '#fee2e2'
+              borderColor: '#FEE2E2',
+              fontFamily: 'Inter',
+              fontSize: 10
             },
           },
         },
@@ -340,21 +372,25 @@ const EnergyAnalysis: React.FC = () => {
 
   return (
     <Layout style={{ height: '100%', background: '#F8FAFC' }}>
-      {/* 侧边组织单元导航 - 彻底优化为现代 Slate 灰蓝背景 */}
+      {/* 侧边组织单元导航 */}
       <Sider
         width={270}
         theme="light"
+        breakpoint="lg"
+        collapsedWidth={0}
+        trigger={null}
+        onBreakpoint={(broken) => setSiderBroken(broken)}
+        className="glass-panel"
         style={{
           padding: '24px 16px',
-          borderRight: '1px solid #e2e8f0',
-          background: '#f8fafc',
-          borderRadius: '12px 0 0 12px',
+          background: 'rgba(255, 255, 255, 0.8)',
+          marginRight: '20px',
         }}
       >
         <div style={{ marginBottom: 20 }}>
           <Space>
-            <ClusterOutlined style={{ color: '#3b82f6', fontSize: 16 }} />
-            <Text style={{ fontSize: 14, fontWeight: 600, color: '#475569' }}>范围筛选面板</Text>
+            <ClusterOutlined style={{ color: 'var(--primary-color)', fontSize: 16 }} />
+            <span style={{ fontSize: 14, fontWeight: 700, color: '#334155', fontFamily: "'Plus Jakarta Sans', sans-serif" }}>范围筛选面板</span>
           </Space>
         </div>
 
@@ -377,13 +413,13 @@ const EnergyAnalysis: React.FC = () => {
               value={periodType}
               onChange={(e) => {
                 setPeriodType(e.target.value);
-                setPeriod(dayjs('2026-05', 'YYYY-MM'));
+                setPeriod(dayjs());
               }}
               buttonStyle="solid"
               style={{ width: '100%', display: 'flex' }}
             >
-              <Radio.Button value="MONTHLY" style={{ flex: 1, textAlign: 'center', borderTopLeftRadius: 6, borderBottomLeftRadius: 6 }}>月度</Radio.Button>
-              <Radio.Button value="YEARLY" style={{ flex: 1, textAlign: 'center', borderTopRightRadius: 6, borderBottomRightRadius: 6 }}>年度</Radio.Button>
+              <Radio.Button value="MONTHLY" style={{ flex: 1, textAlign: 'center' }}>月度</Radio.Button>
+              <Radio.Button value="YEARLY" style={{ flex: 1, textAlign: 'center' }}>年度</Radio.Button>
             </Radio.Group>
           </div>
 
@@ -394,7 +430,7 @@ const EnergyAnalysis: React.FC = () => {
                 value={period}
                 onChange={(val) => val && setPeriod(val)}
                 picker="year"
-                style={{ width: '100%', borderRadius: 6 }}
+                style={{ width: '100%' }}
                 allowClear={false}
               />
             ) : (
@@ -402,7 +438,7 @@ const EnergyAnalysis: React.FC = () => {
                 value={period}
                 onChange={(val) => val && setPeriod(val)}
                 picker="month"
-                style={{ width: '100%', borderRadius: 6 }}
+                style={{ width: '100%' }}
                 allowClear={false}
               />
             )}
@@ -411,50 +447,37 @@ const EnergyAnalysis: React.FC = () => {
       </Sider>
 
       {/* 主展示区 */}
-      <Content style={{ padding: '24px 32px', background: '#fff', borderRadius: '0 12px 12px 0', overflowY: 'auto' }}>
-        <div style={{ marginBottom: 28, display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+      <Content style={{ background: 'transparent', overflowY: 'auto' }}>
+        <div style={{ marginBottom: 24, display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }} className="animate-fade-in">
           <div>
-            <Title level={4} style={{ margin: 0, fontWeight: 700, color: '#1e293b' }}>
+            <h2 style={{ margin: 0, fontWeight: 800, color: '#0F172A', fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: '20px' }}>
+              {siderBroken && (<span onClick={() => setSiderBroken(false)} style={{ cursor: 'pointer', fontSize: 18, marginRight: 8 }}><MenuUnfoldOutlined /></span>)}
               能耗多维统计与分析台账
-            </Title>
+            </h2>
             <Text type="secondary" style={{ fontSize: 13, marginTop: 4, display: 'inline-block' }}>
               聚合本级与下属各级次组织已确认的能耗实物量，自动换算折标煤及万元产值能耗指标。
             </Text>
           </div>
-          <Tag color="processing" style={{ borderRadius: 20, padding: '2px 10px', fontSize: 12 }}>
+          <Tag color="success" style={{ borderRadius: 20, padding: '2px 12px', fontSize: 12, border: 'none', background: 'rgba(16, 185, 129, 0.08)', color: '#059669', fontWeight: 500 }}>
             数据已锁定
           </Tag>
         </div>
 
-        {/* 核心指标快览 - 优化卡片Accent Line与悬动效果 */}
-        <Row gutter={20} style={{ marginBottom: 28 }}>
+        {/* 核心指标快览 */}
+        <Row gutter={20} style={{ marginBottom: 24 }} className="animate-fade-in-up">
           <Col span={8}>
             <Card
               bordered={false}
-              bodyStyle={{ padding: '20px 24px' }}
-              style={{
-                borderRadius: 12,
-                boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.03), 0 2px 4px -2px rgb(0 0 0 / 0.03)',
-                borderLeft: '4px solid #3b82f6',
-                background: 'linear-gradient(to bottom right, #ffffff, #fcfdff)',
-                transition: 'transform 0.3s ease, box-shadow 0.3s ease',
-                cursor: 'default'
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.transform = 'translateY(-3px)';
-                e.currentTarget.style.boxShadow = '0 10px 15px -3px rgb(0 0 0 / 0.05), 0 4px 6px -4px rgb(0 0 0 / 0.05)';
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.transform = 'translateY(0)';
-                e.currentTarget.style.boxShadow = '0 4px 6px -1px rgb(0 0 0 / 0.03), 0 2px 4px -2px rgb(0 0 0 / 0.03)';
-              }}
+              className="glass-card-blue"
+              onClick={() => {}}
             >
               <Statistic
                 title={<span style={{ color: '#64748b', fontSize: 13, fontWeight: 500 }}>期间综合能耗消费总量</span>}
                 value={overview?.totalTce || 0}
                 precision={2}
                 suffix={<span style={{ fontSize: 13, color: '#64748b', marginLeft: 4 }}>tce</span>}
-                valueStyle={{ color: '#1e293b', fontWeight: 800, fontSize: 24 }}
+                valueStyle={{ color: '#1e293b', fontSize: '24px' }}
+                className="number-font"
               />
             </Card>
           </Col>
@@ -462,30 +485,16 @@ const EnergyAnalysis: React.FC = () => {
           <Col span={8}>
             <Card
               bordered={false}
-              bodyStyle={{ padding: '20px 24px' }}
-              style={{
-                borderRadius: 12,
-                boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.03), 0 2px 4px -2px rgb(0 0 0 / 0.03)',
-                borderLeft: '4px solid #8b5cf6',
-                background: 'linear-gradient(to bottom right, #ffffff, #fdfcff)',
-                transition: 'transform 0.3s ease, box-shadow 0.3s ease',
-                cursor: 'default'
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.transform = 'translateY(-3px)';
-                e.currentTarget.style.boxShadow = '0 10px 15px -3px rgb(0 0 0 / 0.05), 0 4px 6px -4px rgb(0 0 0 / 0.05)';
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.transform = 'translateY(0)';
-                e.currentTarget.style.boxShadow = '0 4px 6px -1px rgb(0 0 0 / 0.03), 0 2px 4px -2px rgb(0 0 0 / 0.03)';
-              }}
+              className="glass-card-blue"
+              onClick={() => {}}
             >
               <Statistic
                 title={<span style={{ color: '#64748b', fontSize: 13, fontWeight: 500 }}>万元产值能耗强度指标</span>}
                 value={overview?.intensity || 0}
                 precision={4}
                 suffix={<span style={{ fontSize: 13, color: '#64748b', marginLeft: 4 }}>tce/万元</span>}
-                valueStyle={{ color: '#2563eb', fontWeight: 800, fontSize: 24 }}
+                valueStyle={{ color: '#2563eb', fontSize: '24px' }}
+                className="number-font"
               />
             </Card>
           </Col>
@@ -493,30 +502,16 @@ const EnergyAnalysis: React.FC = () => {
           <Col span={8}>
             <Card
               bordered={false}
-              bodyStyle={{ padding: '20px 24px' }}
-              style={{
-                borderRadius: 12,
-                boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.03), 0 2px 4px -2px rgb(0 0 0 / 0.03)',
-                borderLeft: '4px solid #10b981',
-                background: 'linear-gradient(to bottom right, #ffffff, #fcfdfc)',
-                transition: 'transform 0.3s ease, box-shadow 0.3s ease',
-                cursor: 'default'
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.transform = 'translateY(-3px)';
-                e.currentTarget.style.boxShadow = '0 10px 15px -3px rgb(0 0 0 / 0.05), 0 4px 6px -4px rgb(0 0 0 / 0.05)';
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.transform = 'translateY(0)';
-                e.currentTarget.style.boxShadow = '0 4px 6px -1px rgb(0 0 0 / 0.03), 0 2px 4px -2px rgb(0 0 0 / 0.03)';
-              }}
+              className="glass-card-emerald"
+              onClick={() => {}}
             >
               <Statistic
                 title={<span style={{ color: '#64748b', fontSize: 13, fontWeight: 500 }}>本自然年累计综合能耗</span>}
                 value={overview?.yearTce || 0}
                 precision={2}
                 suffix={<span style={{ fontSize: 13, color: '#64748b', marginLeft: 4 }}>tce</span>}
-                valueStyle={{ color: '#334155', fontWeight: 800, fontSize: 24 }}
+                valueStyle={{ color: '#334155', fontSize: '24px' }}
+                className="number-font"
               />
             </Card>
           </Col>

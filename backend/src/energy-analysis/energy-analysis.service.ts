@@ -80,9 +80,22 @@ export class EnergyAnalysisService {
     return getChildren(orgUnitId);
   }
 
+  private applyOrgScope(descendantIds: string[], orgScopeIds?: string[]): string[] {
+    if (orgScopeIds && orgScopeIds.length > 0) {
+      return descendantIds.filter((id) => orgScopeIds.includes(id));
+    }
+    return descendantIds;
+  }
+
   // 1. 获取核心汇总指标
-  async getOverviewMetrics(orgUnitId: string, periodType: PeriodType, period: string) {
-    const orgUnitIds = await this.getDescendantOrgUnitIds(orgUnitId);
+  async getOverviewMetrics(orgUnitId: string, periodType: PeriodType, period: string, orgScopeIds?: string[]) {
+    if (orgScopeIds && orgScopeIds.length > 0 && !orgScopeIds.includes(orgUnitId)) {
+      return {
+        totalTce: 0, yearTce: 0, intensity: null, yoyTceChange: null,
+        momTceChange: null, completeness: 0, totalProductionValue: 0,
+      };
+    }
+    const orgUnitIds = this.applyOrgScope(await this.getDescendantOrgUnitIds(orgUnitId), orgScopeIds);
 
     // a. 本期总能耗 (tce)
     const statsCurrent = await this.prisma.energyStats.findMany({
@@ -181,8 +194,11 @@ export class EnergyAnalysisService {
   }
 
   // 2. 获取能耗分组趋势数据 (12个月 / 30天 / 5年)
-  async getTrendData(orgUnitId: string, periodType: PeriodType, period: string) {
-    const orgUnitIds = await this.getDescendantOrgUnitIds(orgUnitId);
+  async getTrendData(orgUnitId: string, periodType: PeriodType, period: string, orgScopeIds?: string[]) {
+    if (orgScopeIds && orgScopeIds.length > 0 && !orgScopeIds.includes(orgUnitId)) {
+      return [];
+    }
+    const orgUnitIds = this.applyOrgScope(await this.getDescendantOrgUnitIds(orgUnitId), orgScopeIds);
     const periods: string[] = [];
 
     if (periodType === PeriodType.MONTHLY) {
@@ -248,8 +264,11 @@ export class EnergyAnalysisService {
   }
 
   // 3. 获取能源品类结构占比 (当前期 vs 去年同期)
-  async getStructureData(orgUnitId: string, periodType: PeriodType, period: string) {
-    const orgUnitIds = await this.getDescendantOrgUnitIds(orgUnitId);
+  async getStructureData(orgUnitId: string, periodType: PeriodType, period: string, orgScopeIds?: string[]) {
+    if (orgScopeIds && orgScopeIds.length > 0 && !orgScopeIds.includes(orgUnitId)) {
+      return [];
+    }
+    const orgUnitIds = this.applyOrgScope(await this.getDescendantOrgUnitIds(orgUnitId), orgScopeIds);
     const lastYearPeriod = getLastYearPeriod(period, periodType);
 
     const stats = await this.prisma.energyStats.findMany({
@@ -290,28 +309,46 @@ export class EnergyAnalysisService {
   }
 
   // 4. 获取下级组织用能排名
-  async getRankingData(orgUnitId: string, periodType: PeriodType, period: string) {
-    // 仅获取 immediate children 的排名
+  async getRankingData(orgUnitId: string, periodType: PeriodType, period: string, orgScopeIds?: string[]) {
+    if (orgScopeIds && orgScopeIds.length > 0 && !orgScopeIds.includes(orgUnitId)) {
+      return [];
+    }
     const childUnits = await this.prisma.orgUnit.findMany({
       where: { parentId: orgUnitId, isActive: true },
       select: { id: true, name: true },
     });
 
+    const scopedChildren = orgScopeIds && orgScopeIds.length > 0
+      ? childUnits.filter((c) => orgScopeIds.includes(c.id))
+      : childUnits;
+
     const ranking: any[] = [];
-    for (const child of childUnits) {
-      const descendants = await this.getDescendantOrgUnitIds(child.id);
-      const stats = await this.prisma.energyStats.findMany({
-        where: {
-          orgUnitId: { in: descendants },
-          periodType,
-          period,
-        },
-      });
+    for (const child of scopedChildren) {
+      const descendants = this.applyOrgScope(await this.getDescendantOrgUnitIds(child.id), orgScopeIds);
+      const [stats, pValues] = await Promise.all([
+        this.prisma.energyStats.findMany({
+          where: {
+            orgUnitId: { in: descendants },
+            periodType,
+            period,
+          },
+        }),
+        this.prisma.productionValue.findMany({
+          where: {
+            orgUnitId: { in: descendants },
+            periodType,
+            period,
+            status: RecordStatus.CONFIRMED,
+          },
+        }),
+      ]);
       const totalTce = stats.reduce((sum, s) => sum + s.totalTce, 0);
+      const totalProductionValue = pValues.reduce((sum, p) => sum + p.value, 0);
       ranking.push({
         orgUnitId: child.id,
         orgUnitName: child.name,
         totalTce,
+        totalProductionValue,
       });
     }
 

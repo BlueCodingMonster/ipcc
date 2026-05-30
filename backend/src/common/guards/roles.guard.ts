@@ -14,9 +14,9 @@ export class RolesGuard implements CanActivate {
     ]);
     if (!requiredRoles || requiredRoles.length === 0) return true;
     const { user } = context.switchToHttp().getRequest();
-    if (!user) throw new ForbiddenException('Access denied');
+    if (!user) throw new ForbiddenException('拒绝访问，请先登录');
     const hasRole = requiredRoles.some((role) => user.roles?.includes(role));
-    if (!hasRole) throw new ForbiddenException('Insufficient role permissions');
+    if (!hasRole) throw new ForbiddenException('角色权限不足');
     return true;
   }
 }

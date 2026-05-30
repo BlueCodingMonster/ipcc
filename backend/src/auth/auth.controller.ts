@@ -1,4 +1,4 @@
-﻿import { Body, Controller, Get, Post } from '@nestjs/common';
+import { Body, Controller, Get, Post, Req } from '@nestjs/common';
 import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { AuthService } from './auth.service';
 import { LoginDto } from './dto/login.dto';
@@ -14,7 +14,10 @@ export class AuthController {
   @Public()
   @Post('login')
   @ApiOperation({ summary: 'User login - returns JWT token' })
-  async login(@Body() dto: LoginDto) { return this.authService.login(dto); }
+  async login(@Body() dto: LoginDto, @Req() req: any) {
+    const ip = req.ip || req.headers?.['x-forwarded-for'] || '';
+    return this.authService.login(dto, ip);
+  }
 
   @Get('profile')
   @ApiBearerAuth('JWT')

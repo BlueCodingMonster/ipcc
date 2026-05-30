@@ -1,0 +1,96 @@
+## Latest page snapshot
+uid=3_0 RootWebArea "企业能碳管理中心" url="http://127.0.0.1:5173/alert/rules"
+  uid=3_1 complementary
+    uid=3_2 image "thunderbolt"
+    uid=3_3 StaticText "能碳管理中心"
+    uid=3_4 StaticText "XX集团股份有限公司"
+    uid=3_5 menu orientation="vertical"
+      uid=3_6 menuitem "dashboard 综合看板"
+      uid=3_7 menuitem "thunderbolt 能耗管理" expandable expanded haspopup="menu"
+      uid=3_8 menu orientation="vertical"
+        uid=3_9 menuitem "能耗数据录入"
+        uid=3_10 menuitem "能耗统计分析"
+        uid=3_11 menuitem "产值数据录入"
+        uid=3_12 menuitem "节能目标考核"
+      uid=3_13 menuitem "environment 碳排管理" expandable expanded haspopup="menu"
+      uid=3_14 menu orientation="vertical"
+        uid=3_15 menuitem "碳排核算"
+        uid=3_16 menuitem "排放因子管理"
+      uid=3_17 menuitem "bell 预警中心" expandable expanded haspopup="menu"
+      uid=3_18 menu orientation="vertical"
+        uid=3_19 menuitem "预警消息列表"
+        uid=3_20 menuitem "预警规则配置"
+      uid=3_21 menuitem "bar-chart 报表中心"
+      uid=3_22 menuitem "setting 系统管理" expandable expanded haspopup="menu"
+      uid=3_23 menu orientation="vertical"
+        uid=3_24 menuitem "组织架构"
+        uid=3_25 menuitem "能源配置"
+        uid=3_26 menuitem "用户权限管理"
+        uid=3_27 menuitem "设备台账"
+        uid=3_28 menuitem "操作审计日志"
+        uid=3_29 menuitem "仪表采集管理"
+        uid=3_30 menuitem "企业基础信息"
+    uid=3_31 image "bars"
+  uid=3_32 banner
+    uid=3_33 image "bell"
+    uid=3_34 image "user"
+    uid=3_35 StaticText "系统管理员"
+    uid=3_36 StaticText " "
+    uid=3_37 StaticText "/"
+    uid=3_38 StaticText " "
+    uid=3_39 StaticText "ADMIN"
+  uid=3_40 main
+    uid=3_41 complementary
+      uid=3_42 StaticText "组织架构筛选"
+      uid=3_43 textbox "for screen reader"
+      uid=3_44 tree orientation="vertical"
+        uid=3_45 treeitem "caret-down 集团本部 集团" expandable expanded level="1" selectable
+        uid=3_46 treeitem "caret-down 华北分公司 公司" expandable expanded level="1" selectable
+        uid=3_47 treeitem "caret-down 北京工厂 工厂" expandable expanded level="1" selectable
+        uid=3_48 treeitem "总装车间 车间" expandable level="1" selectable
+        uid=3_49 treeitem "涂装车间 车间" expandable level="1" selectable
+        uid=3_50 treeitem "天津工厂 工厂" expandable level="1" selectable
+        uid=3_51 treeitem "caret-down 华东分公司 公司" expandable expanded level="1" selectable
+        uid=3_52 treeitem "上海工厂 工厂" expandable level="1" selectable
+    uid=3_53 main
+      uid=3_54 heading "预警规则配置 — 集团本部" level="2"
+      uid=3_55 StaticText "针对各级组织单元设定电力、天然气、水能等不同能源品类的消费突增与突降异常值警报规则。"
+      uid=3_56 button "plus 配置新能耗规则"
+      uid=3_57 StaticText "监控品类"
+      uid=3_58 StaticText "突增触发条件"
+      uid=3_59 StaticText "突降触发条件"
+      uid=3_60 StaticText "监控状态"
+      uid=3_61 StaticText "操作"
+      uid=3_62 image "暂无数据"
+      uid=3_63 StaticText "当前组织未配置任何预警阀值"
+      uid=3_64 button "plus 立即添加"
+  uid=4_0 generic
+    uid=4_1 dialog "sliders 新增预警监测规则" modal
+      uid=4_2 generic "Close sliders 新增预警监测规则 * 监测能源品类 请选择能源品类   * 突增触发阈值 info-circle Increase Value Decrease Value 3.0 倍 * 突降触发阈值 info-circle Increase Value Decrease Value 0.20 比率 是否立即启用规则 激活监测 挂起监测 取 消 确认保存" focusable focused
+        uid=4_3 button "Close"
+        uid=4_4 image "sliders"
+        uid=4_5 StaticText "新增预警监测规则"
+        uid=4_6 StaticText "*"
+        uid=4_7 StaticText "监测能源品类"
+        uid=4_8 combobox "* 监测能源品类" autocomplete="list" expandable haspopup="listbox" required
+        uid=4_9 StaticText "请选择能源品类"
+        uid=4_6 StaticText " "
+        uid=4_6 StaticText "*"
+        uid=4_10 StaticText "突增触发阈值"
+        uid=4_11 image "info-circle"
+        uid=4_12 button "Increase Value"
+        uid=4_13 button "Decrease Value"
+        uid=4_14 spinbutton "* 突增触发阈值 info-circle" required value="3" valuemax="0" valuemin="1" valuetext="3.0"
+        uid=4_15 StaticText "倍"
+        uid=4_6 StaticText "*"
+        uid=4_16 StaticText "突降触发阈值"
+        uid=4_17 image "info-circle"
+        uid=4_18 button "Increase Value"
+        uid=4_19 button "Decrease Value"
+        uid=4_20 spinbutton "* 突降触发阈值 info-circle" required value="0.20000000298023224" valuemax="0.9900000095367432" valuemin="0.009999999776482582" valuetext="0.20"
+        uid=4_21 StaticText "比率"
+        uid=4_22 StaticText "是否立即启用规则"
+        uid=4_23 switch "是否立即启用规则" checked
+        uid=4_24 button "取 消"
+        uid=4_25 button "确认保存"
+      uid=4_26 generic
